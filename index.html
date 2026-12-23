@@ -313,6 +313,50 @@ main { padding-bottom: 84px !important; }
 }
 .brand-upload-row input[type="file"] { display: none; }
 
+
+/* Unified Collapsible Facebook-style Settings Accordion (v3.6) */
+.fb-acc-list { display: flex; flex-direction: column; gap: 10px; }
+.fb-acc {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  overflow: hidden;
+}
+.fb-acc > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  color: #0f172a;
+}
+.fb-acc > summary::-webkit-details-marker { display: none; }
+.fb-acc > summary .fb-arrow {
+  margin-inline-start: auto;
+  color: #64748b;
+  font-size: 16px;
+  transition: transform 0.18s ease;
+}
+.fb-acc[open] > summary .fb-arrow { transform: rotate(90deg); }
+.fb-acc[open] > summary { border-bottom: 1px solid #f1f5f9; }
+.fb-acc-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fb-acc-body label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #334155; }
+.fb-acc-body input, .fb-acc-body select {
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
 </style>
 <title>Islamic Academy</title>
 </head>
@@ -595,82 +639,107 @@ main { padding-bottom: 84px !important; }
   <!-- SETTINGS -->
   <section class="page hidden" id="settings">
     <div class="page-title"><div><p class="eyebrow">SETTINGS</p><h1 data-i18n="settingsTitle">প্রতিষ্ঠান সেটিংস</h1></div></div>
-    <div class="fb-menu" id="fbSettingsMenu">
-      <div class="fb-card" style="cursor:default">
-        <span class="fb-ico">🌐</span>
-        <span style="width:100%"><b>ভাষা পরিবর্তন</b>
-          <select id="fbLangSel" style="margin-top:4px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;width:100%">
-            <option value="bn">বাংলা (Bangla)</option>
-            <option value="en">English</option>
-            <option value="ar">العربية (Arabic)</option>
-            <option value="ur">اردو (Urdu)</option>
-            <option value="hi">हिन्दी (Hindi)</option>
-          </select>
-        </span>
-      </div>
-      <button type="button" class="fb-card" id="fbActivityBtn">
-        <span class="fb-ico">🕒</span>
-        <span><b>অ্যাক্টিভিটি লগ</b><small>সাম্প্রতিক কাজের ইতিহাস দেখুন</small></span>
-      </button>
-      <button type="button" class="fb-card" id="fbPrivacyMaskBtn">
-        <span class="fb-ico">👁</span>
-        <span><b>টাকা লুকানো মোড</b><small id="privacyMaskStatus">বন্ধ</small></span>
-      </button>
-      <button type="button" class="fb-card" id="fbNotifQuickBtn">
+    <div class="fb-acc-list">
+
+      <details class="fb-acc">
+        <summary><span class="fb-ico">🏫</span><span><b>প্রতিষ্ঠান ও তথ্য</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">নাম, ঠিকানা ও ফোন</small></span><span class="fb-arrow">›</span></summary>
+        <div class="fb-acc-body">
+          <label><span data-i18n="instNameLabel">প্রতিষ্ঠানের নাম</span><input id="instituteName" value="Islamic Academy" placeholder="Islamic Academy"></label>
+          <label><span data-i18n="instAddrLabel">ঠিকানা ও ফোন (রসিদ ও রেজাল্ট কার্ডের জন্য)</span><input id="instituteAddress" placeholder="Address & phone"></label>
+          <label><span data-i18n="defLangLabel">প্রাথমিক ভাষা</span><select id="defaultLanguage"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="hi">हिन्दी</option></select></label>
+          <button class="primary" id="saveSettings" data-i18n="saveSettings">সেটিংস সংরক্ষণ</button>
+        </div>
+      </details>
+
+      <details class="fb-acc">
+        <summary><span class="fb-ico">📷</span><span><b>প্রোফাইল ও কভার ছবি</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">লোগো ও ব্যানার পরিবর্তন</small></span><span class="fb-arrow">›</span></summary>
+        <div class="fb-acc-body">
+          <div class="brand-upload-row">
+            <label>📷 <span>লোগো পরিবর্তন</span><input type="file" id="uploadLogoInput" accept="image/*"></label>
+            <label>🖼 <span>কভার ছবি পরিবর্তন</span><input type="file" id="uploadCoverInput" accept="image/*"></label>
+            <button type="button" class="small-btn" id="resetBrandImgBtn">ডিফল্ট ছবি</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="fb-acc">
+        <summary><span class="fb-ico">🔒</span><span><b>নিরাপত্তা ও গোপনীয়তা</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">PIN লক, টাকা লুকানো ও লগ</small></span><span class="fb-arrow">›</span></summary>
+        <div class="fb-acc-body">
+          <h3 data-i18n="pinTitle" style="margin:0;font-size:14px">অ্যাপ লক (PIN নিরাপত্তা)</h3>
+          <p class="muted" id="pinStatusText" style="margin:0;font-size:13px">বর্তমানে PIN লক বন্ধ আছে।</p>
+          <div class="settings-row">
+            <button class="secondary" id="setPinBtn" type="button" data-i18n="setPin">PIN সেট / পরিবর্তন</button>
+            <button class="danger-btn hidden" id="removePinBtn" type="button" data-i18n="removePin">PIN বন্ধ করুন</button>
+          </div>
+          <hr style="margin:4px 0;border:0;border-top:1px solid #e2e8f0">
+          <button type="button" class="fb-card" id="fbPrivacyMaskBtn">
+            <span class="fb-ico">👁</span>
+            <span><b>টাকা লুকানো মোড</b><small id="privacyMaskStatus">বন্ধ</small></span>
+          </button>
+          <button type="button" class="fb-card" id="fbActivityBtn">
+            <span class="fb-ico">🕒</span>
+            <span><b>অ্যাক্টিভিটি লগ</b><small>সাম্প্রতিক কাজের ইতিহাস দেখুন</small></span>
+          </button>
+        </div>
+      </details>
+
+      <details class="fb-acc">
+        <summary><span class="fb-ico">🌐</span><span><b>ভাষা ও তারিখ</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">বাংলা, English, العربية, اردو, हिन्दी</small></span><span class="fb-arrow">›</span></summary>
+        <div class="fb-acc-body">
+          <label><b>ভাষা পরিবর্তন</b>
+            <select id="fbLangSel">
+              <option value="bn">বাংলা (Bangla)</option>
+              <option value="en">English</option>
+              <option value="ar">العربية (Arabic)</option>
+              <option value="ur">اردو (Urdu)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </label>
+          <label><b>হিজরি তারিখ সমন্বয়</b>
+            <select id="hijriOffsetSel">
+              <option value="-1">-1</option>
+              <option value="0">0</option>
+              <option value="1">+1</option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <button type="button" class="fb-card" id="fbNotifQuickBtn" style="padding:14px 16px">
         <span class="fb-ico">🔔</span>
         <span><b>নোটিফিকেশন কেন্দ্র</b><small>বকেয়া ও রিমাইন্ডার দেখুন</small></span>
+        <span style="margin-inline-start:auto;color:#64748b;font-size:16px">›</span>
       </button>
-      <div class="fb-card" style="cursor:default">
-        <span class="fb-ico">🌙</span>
-        <span style="width:100%"><b>হিজরি তারিখ সমন্বয়</b>
-          <select id="hijriOffsetSel" style="margin-top:4px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;width:100%">
-            <option value="-1">-1</option>
-            <option value="0">0</option>
-            <option value="1">+1</option>
-          </select>
-        </span>
-      </div>
+
+      <details class="fb-acc">
+        <summary><span class="fb-ico">💾</span><span><b>ডেটা ব্যাকআপ ও পুনরুদ্ধার</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">JSON ব্যাকআপ ও রিস্টোর</small></span><span class="fb-arrow">›</span></summary>
+        <div class="fb-acc-body">
+          <h3 data-i18n="backupTitle" style="margin:0;font-size:14px">ডেটা ব্যাকআপ ও পুনরুদ্ধার</h3>
+          <p class="muted" id="lastBackupLabel" style="margin:0;font-size:13px">শেষ ব্যাকআপ: এখনো নেওয়া হয়নি</p>
+          <div class="settings-row">
+            <button class="primary" id="exportData" type="button" data-i18n="downloadBackup">ব্যাকআপ ডাউনলোড (JSON)</button>
+          </div>
+          <label class="file-label"><span data-i18n="restoreBackup">ব্যাকআপ থেকে পুনরুদ্ধার</span><input type="file" id="importData" accept="application/json"></label>
+        </div>
+      </details>
+
+      <details class="fb-acc">
+        <summary><span class="fb-ico">☁️</span><span><b>অ্যাপ ইনস্টল ও সার্ভার</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">PWA ইনস্টল ও ক্লাউড URL</small></span><span class="fb-arrow">›</span></summary>
+        <div class="fb-acc-body">
+          <h3 data-i18n="pwaTitle" style="margin:0;font-size:14px">মোবাইলে অ্যাপ ইনস্টল (PWA)</h3>
+          <div class="install-box">
+            <p id="installStatus" style="margin:0 0 8px;font-size:13px">Chrome থেকে খুললে সরাসরি হোম স্ক্রিনে ইনস্টল করুন। Safari-তে <b>Share → Add to Home Screen</b> নির্বাচন করুন।</p>
+            <button class="primary hidden" id="installSettingsBtn" type="button">⬇ ইনস্টল</button>
+          </div>
+          <hr style="margin:4px 0;border:0;border-top:1px solid #e2e8f0">
+          <h3 style="margin:0;font-size:14px">অনলাইন সার্ভার সেটিংস</h3>
+          <div class="cloud-box">
+            <label style="color:#1e3a8a">ক্লাউড প্রোজেক্ট URL (ঐচ্ছিক)<input id="cloudUrl" placeholder="https://your-project.supabase.co"></label>
+          </div>
+        </div>
+      </details>
+
     </div>
-    <article class="panel" style="margin-bottom:14px">
-      <div class="panel-head"><h2>প্রোফাইল ও কভার ছবি</h2></div>
-      <div class="brand-upload-row">
-        <label>📷 লোগো পরিবর্তন<input type="file" id="uploadLogoInput" accept="image/*"></label>
-        <label>🖼 কভার ছবি পরিবর্তন<input type="file" id="uploadCoverInput" accept="image/*"></label>
-        <button type="button" class="small-btn" id="resetBrandImgBtn">ডিফল্ট ছবি</button>
-      </div>
-    </article>
-    <article class="panel settings-panel">
-      <label><span data-i18n="instNameLabel">প্রতিষ্ঠানের নাম</span><input id="instituteName" value="Islamic Academy" placeholder="যেমন: আল-নূর ইসলামিক একাডেমি"></label>
-      <label><span data-i18n="instAddrLabel">ঠিকানা ও ফোন (রসিদ ও রেজাল্ট কার্ডের জন্য)</span><input id="instituteAddress" placeholder="যেমন: সদর রোড, কক্সবাজার • ০১৭XXXXXXXX"></label>
-      <label><span data-i18n="defLangLabel">প্রাথমিক ভাষা</span><select id="defaultLanguage"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="hi">हिन्दी</option></select></label>
-      <button class="primary" id="saveSettings" data-i18n="saveSettings">সেটিংস সংরক্ষণ</button>
-      <hr>
-      <h2 data-i18n="pinTitle">অ্যাপ লক (PIN নিরাপত্তা)</h2>
-      <p class="muted" id="pinStatusText" style="margin:0">বর্তমানে PIN লক বন্ধ আছে।</p>
-      <div class="settings-row">
-        <button class="secondary" id="setPinBtn" type="button" data-i18n="setPin">PIN সেট / পরিবর্তন</button>
-        <button class="danger-btn hidden" id="removePinBtn" type="button" data-i18n="removePin">PIN বন্ধ করুন</button>
-      </div>
-      <hr>
-      <h2 data-i18n="pwaTitle">মোবাইলে অ্যাপ ইনস্টল (PWA)</h2>
-      <div class="install-box">
-        <p id="installStatus" style="margin:0 0 8px">অ্যান্ড্রয়েড (Chrome) থেকে খুললে নিচের বাটন দিয়ে সরাসরি হোম স্ক্রিনে ইনস্টল করুন। আইফোনে (Safari) <b>Share → Add to Home Screen</b> নির্বাচন করুন।</p>
-        <button class="primary hidden" id="installSettingsBtn" type="button">⬇ মোবাইলে অ্যাপ ইনস্টল করুন</button>
-      </div>
-      <hr>
-      <h2 data-i18n="backupTitle">ডেটা ব্যাকআপ ও পুনরুদ্ধার</h2>
-      <p class="muted" id="lastBackupLabel" style="margin:0">শেষ ব্যাকআপ: এখনো নেওয়া হয়নি</p>
-      <div class="settings-row">
-        <button class="primary" id="exportData" type="button" data-i18n="downloadBackup">ব্যাকআপ ডাউনলোড (JSON)</button>
-      </div>
-      <label class="file-label"><span data-i18n="restoreBackup">ব্যাকআপ থেকে পুনরুদ্ধার</span><input type="file" id="importData" accept="application/json"></label>
-      <hr>
-      <h2>অনলাইন সার্ভার ও রোল-ভিত্তিক লগইন (প্রস্তুতি)</h2>
-      <div class="cloud-box">
-        <p style="margin:0 0 8px">একাধিক ফোন/কম্পিউটারে প্রিন্সিপাল, শিক্ষক, হিসাবরক্ষক ও অভিভাবকের জন্য একসাথে ব্যবহার করতে <b>Firebase</b> বা <b>Supabase</b> যুক্ত করতে হয়। এখানে আপনার ক্লাউড প্রোজেক্ট URL সংরক্ষণ করে রাখতে পারবেন (বর্তমানে অফলাইন লোকাল মোডে চলছে)।</p>
-        <label style="color:#1e3a8a">ক্লাউড প্রোজেক্ট URL (ঐচ্ছিক)<input id="cloudUrl" placeholder="https://your-project.supabase.co"></label>
-      </div>
-    </article>
   </section>
 </main>
 </div>
@@ -1175,6 +1244,18 @@ const TERM_MAP = {
   "ডিফল্ট ছবি": { en: "Reset Default", ar: "استعادة الافتراضي" , ur: "ڈیفالٹ تصویر", hi: "डिफ़ॉल्ट फोटो" },
   "কোনো অ্যাক্টিভিটি নেই।": { en: "No activity recorded yet.", ar: "لا يوجد نشاط مسجل بعد." },
   "লগ মুছুন": { en: "Clear Log", ar: "مسح السجل" },
+  "প্রতিষ্ঠান ও তথ্য": { en: "Institute Info", ar: "معلومات المؤسسة", ur: "ادارے کی معلومات", hi: "संस्थान की जानकारी" },
+  "নাম, ঠিকানা ও ফোন": { en: "Name, address & phone", ar: "الاسم والعنوان والهاتف", ur: "نام، پتہ اور فون", hi: "नाम, पता और फोन" },
+  "লোগো ও ব্যানার পরিবর্তন": { en: "Change logo & banner", ar: "تغيير الشعار والغلاف", ur: "لوگو اور بینر تبدیل کریں", hi: "लोगो और बैनर बदलें" },
+  "নিরাপত্তা ও গোপনীয়তা": { en: "Security & Privacy", ar: "الأمان والخصوصية", ur: "سیکیورٹی اور پرائیویسی", hi: "सुरक्षा और गोपनीयता" },
+  "PIN লক, টাকা লুকানো ও লগ": { en: "PIN lock, hide amounts & log", ar: "قفل PIN وإخفاء المبالغ والسجل", ur: "PIN لاک، رقم چھپائیں اور لاگ", hi: "PIN लॉक, राशि छुपाएं व लॉग" },
+  "ভাষা ও তারিখ": { en: "Language & Date", ar: "اللغة والتاريخ", ur: "زبان اور تاریخ", hi: "भाषा और तारीख" },
+  "ডেটা ব্যাকআপ ও পুনরুদ্ধার": { en: "Data Backup & Restore", ar: "النسخ الاحتياطي والاستعادة", ur: "ڈیٹا بیک اپ اور بحالی", hi: "डेटा बैकअप व रिस्टोर" },
+  "JSON ব্যাকআপ ও রিস্টোর": { en: "JSON backup & restore", ar: "نسخ احتياطي JSON", ur: "JSON بیک اپ اور بحالی", hi: "JSON बैकअप व रिस्टोर" },
+  "অ্যাপ ইনস্টল ও সার্ভার": { en: "App Install & Server", ar: "تثبيت التطبيق والخادم", ur: "ایپ انسٹال اور سرور", hi: "ऐप इंस्टॉल व सर्वर" },
+  "PWA ইনস্টল ও ক্লাউড URL": { en: "PWA install & cloud URL", ar: "تثبيت PWA ورابط السحابة", ur: "PWA انسٹال اور کلاؤڈ URL", hi: "PWA इंस्टॉल व क्लाउड URL" },
+  "অনলাইন সার্ভার সেটিংস": { en: "Online Server Settings", ar: "إعدادات الخادم", ur: "آن لائن سرور سیٹنگز", hi: "ऑनलाइन सर्वर सेटिंग्स" },
+  "ক্লাউড প্রোজেক্ট URL (ঐচ্ছিক)": { en: "Cloud Project URL (optional)", ar: "رابط المشروع السحابي", ur: "کلاؤڈ پروجیکٹ URL", hi: "क्लाउड प्रोजेक्ट URL" },
   "সাধারণ": { en: "General", ar: "عام" },
   "জন": { en: "", ar: "" }
 };
