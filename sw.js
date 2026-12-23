@@ -1,10 +1,11 @@
-const CACHE_NAME = "islamic-academy-cache-v2.1";
+const CACHE_NAME = "islamic-academy-cache-v2.2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./cover.jpg"
 ];
 
 self.addEventListener("install", event => {
