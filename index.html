@@ -357,6 +357,54 @@ main { padding-bottom: 84px !important; }
   font-size: 14px;
 }
 
+
+.gov-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #d1fae5;
+  background: #f0fdf4;
+  color: #065f46;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.gov-link small { display: block; font-size: 11px; font-weight: 400; color: #047857; }
+
+
+.gov-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.gov-card-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  border: 1px solid #d1fae5;
+  background: #ffffff;
+  color: #065f46;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(15,106,74,0.06);
+}
+.gov-card-3:active { transform: scale(0.98); }
+.gov-card-3 .g-ico {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: #ecfdf5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+}
+.gov-card-3 b { font-size: 15px; color: #0f172a; }
+.gov-card-3 small { font-size: 12px; color: #047857; }
+
 </style>
 <title>Islamic Academy</title>
 </head>
@@ -407,6 +455,7 @@ main { padding-bottom: 84px !important; }
   <button class="nav" data-page="quran">۞ <span data-i18n="navQuran">কুরআন ও হিফজ</span></button>
   <button class="nav" data-page="hostel">⌂ <span data-i18n="navHostel">আবাসিক ও মিল</span></button>
   <button class="nav" data-page="notices">⚑ <span data-i18n="navNotices">নোটিশ</span></button>
+  <button class="nav" data-page="govServices" type="button">🏛 <span>সরকারি সেবা</span></button>
   <button class="nav" data-page="settings">⚙ <span data-i18n="navSettings">সেটিংস</span></button>
   <div class="side-foot">PWA সংস্করণ • v2.0</div>
 </aside>
@@ -636,6 +685,28 @@ main { padding-bottom: 84px !important; }
     <p id="noticeEmpty" class="empty" data-i18n="emptyNotice">এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</p>
   </section>
 
+    <!-- GOV SERVICES (STANDALONE PAGE v3.8) -->
+  <section class="page hidden" id="govServices">
+    <div class="page-title"><div><p class="eyebrow">GOV SERVICES</p><h1>সরকারি সেবা</h1></div></div>
+    <div class="gov-grid-3">
+      <a class="gov-card-3" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">📄</span>
+        <b>জন্ম নিবন্ধন যাচাই</b>
+        <small>everify.bdris.gov.bd</small>
+      </a>
+      <a class="gov-card-3" href="https://services.nidw.gov.bd/nid-pub/" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">🪪</span>
+        <b>NID অনলাইন ডাউনলোড</b>
+        <small>services.nidw.gov.bd</small>
+      </a>
+      <a class="gov-card-3" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">📜</span>
+        <b>মৃত্যু সার্টিফিকেট</b>
+        <small>everify.bdris.gov.bd</small>
+      </a>
+    </div>
+  </section>
+
   <!-- SETTINGS -->
   <section class="page hidden" id="settings">
     <div class="page-title"><div><p class="eyebrow">SETTINGS</p><h1 data-i18n="settingsTitle">প্রতিষ্ঠান সেটিংস</h1></div></div>
@@ -723,7 +794,7 @@ main { padding-bottom: 84px !important; }
         </div>
       </details>
 
-      <details class="fb-acc">
+<details class="fb-acc">
         <summary><span class="fb-ico">☁️</span><span><b>অ্যাপ ইনস্টল ও সার্ভার</b><small style="display:block;font-weight:400;font-size:11px;color:#64748b">PWA ইনস্টল ও ক্লাউড URL</small></span><span class="fb-arrow">›</span></summary>
         <div class="fb-acc-body">
           <h3 data-i18n="pwaTitle" style="margin:0;font-size:14px">মোবাইলে অ্যাপ ইনস্টল (PWA)</h3>
@@ -1256,6 +1327,15 @@ const TERM_MAP = {
   "PWA ইনস্টল ও ক্লাউড URL": { en: "PWA install & cloud URL", ar: "تثبيت PWA ورابط السحابة", ur: "PWA انسٹال اور کلاؤڈ URL", hi: "PWA इंस्टॉल व क्लाउड URL" },
   "অনলাইন সার্ভার সেটিংস": { en: "Online Server Settings", ar: "إعدادات الخادم", ur: "آن لائن سرور سیٹنگز", hi: "ऑनलाइन सर्वर सेटिंग्स" },
   "ক্লাউড প্রোজেক্ট URL (ঐচ্ছিক)": { en: "Cloud Project URL (optional)", ar: "رابط المشروع السحابي", ur: "کلاؤڈ پروجیکٹ URL", hi: "क्लाउड प्रोजेक्ट URL" },
+  "সরকারি অনলাইন সেবা": { en: "Gov Online Services", ar: "الخدمات الحكومية", ur: "سرکاری آن لائن خدمات", hi: "सरकारी ऑनलाइन सेवाएं" },
+  "জন্ম নিবন্ধন, NID ও মৃত্যু সনদ": { en: "Birth, NID & Death verify", ar: "الميلاد والهوية والوفاة", ur: "پیدائش، NID اور موت کی تصدیق", hi: "जन्म, NID व मृत्यु सत्यापन" },
+  "জন্ম নিবন্ধন যাচাই": { en: "Birth Certificate Verify", ar: "التحقق من شهادة الميلاد", ur: "پیدائشی سرٹیفکیٹ کی تصدیق", hi: "जन्म प्रमाण पत्र सत्यापन" },
+  "জন্ম ও মৃত্যু নিবন্ধন আবেদন": { en: "Birth & Death Registration", ar: "تسجيل الميلاد والوفاة", ur: "پیدائش و موت کی رجسٹریشن", hi: "जन्म व मृत्यु पंजीकरण" },
+  "মৃত্যু সনদ যাচাই": { en: "Death Certificate Verify", ar: "التحقق من شهادة الوفاة", ur: "موت سرٹیفکیٹ کی تصدیق", hi: "मृत्यु प्रमाण पत्र सत्यापन" },
+  "NID অনলাইন সেবা ও ডাউনলোড": { en: "NID Online & Download", ar: "خدمات الهوية الوطنية", ur: "NID آن لائن اور ڈاؤن لوڈ", hi: "NID ऑनलाइन और डाउनलोड" },
+  "সরকারি সেবা": { en: "Gov Services", ar: "الخدمات الحكومية", ur: "سرکاری خدمات", hi: "सरकारी सेवाएं" },
+  "NID অনলাইন ডাউনলোড": { en: "NID Online Download", ar: "تحميل الهوية الوطنية", ur: "NID آن لائن ڈاؤن لوڈ", hi: "NID ऑनलाइन डाउनलोड" },
+  "মৃত্যু সার্টিফিকেট": { en: "Death Certificate", ar: "شهادة الوفاة", ur: "موت سرٹیفکیٹ", hi: "मृत्यु प्रमाण पत्र" },
   "সাধারণ": { en: "General", ar: "عام" },
   "জন": { en: "", ar: "" }
 };
@@ -2901,6 +2981,8 @@ if ($("fbLangSel")) {
     renderAll();
   };
 }
+
+
 
 // Init
 ensureBaseHistory();
