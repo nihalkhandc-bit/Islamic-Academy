@@ -180,7 +180,9 @@ dialog::backdrop{background:#102b1b88}
 .bottom-nav {
   position: fixed;
   left: 0; right: 0; bottom: 0;
-  z-index: 40;
+  z-index: 25;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -549,6 +551,14 @@ main { padding-bottom: 84px !important; }
 </dialog>
 <div id="toast" role="status"></div>
 
+<nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation">
+  <button type="button" data-bnav="dashboard" class="active"><span class="bn-ico">▦</span><span data-i18n="bnavHome">হোম</span></button>
+  <button type="button" data-bnav="students"><span class="bn-ico">♙</span><span data-i18n="bnavStudents">শিক্ষার্থী</span></button>
+  <button type="button" data-bnav="attendance"><span class="bn-ico">✓</span><span data-i18n="bnavAttendance">হাজিরা</span></button>
+  <button type="button" data-bnav="fees"><span class="bn-ico">৳</span><span data-i18n="bnavFees">ফি ও বেতন</span></button>
+  <button type="button" data-bnav="more"><span class="bn-ico">☰</span><span data-i18n="bnavMore">আরও</span></button>
+</nav>
+
 <script>
 const KEY = "islamic_academy_v1";
 const emptyData = {
@@ -867,6 +877,55 @@ const TERM_MAP = {
   "নিষ্ক্রিয়": { en: "Inactive", ar: "غير نشط" },
   "সম্পাদনা": { en: "Edit", ar: "تعديل" },
   "মুছুন": { en: "Delete", ar: "حذف" },
+  "শিক্ষার্থীর নাম": { en: "Student Name", ar: "اسم الطالب" },
+  "শিক্ষাধারা": { en: "Education Stream", ar: "المسار التعليمي" },
+  "বিভাগ সমূহ / শাখা": { en: "Department / Track", ar: "القسم / الفرع" },
+  "বিভাগ সমূহ": { en: "Departments", ar: "الأقسام" },
+  "স্কুল শাখা": { en: "School Track", ar: "فرع المدرسة" },
+  "শ্রেণি / জামাত": { en: "Class / Jamat", ar: "الصف / الجماعة" },
+  "কওমি জামাত": { en: "Qawmi Jamat", ar: "الصف القومي" },
+  "উচ্চমাধ্যমিক (HSC) শ্রেণি": { en: "HSC Class", ar: "صف الثانوية العليا" },
+  "উচ্চশিক্ষার স্তর": { en: "Higher Education Level", ar: "المستوى الجامعي" },
+  "শ্রেণি": { en: "Class", ar: "الصف" },
+  "রোল নম্বর": { en: "Roll Number", ar: "رقم الجلوس" },
+  "মাসিক বেতন (টাকা)": { en: "Monthly Fee (BDT)", ar: "الرسوم الشهرية" },
+  "অভিভাবকের মোবাইল": { en: "Guardian Mobile", ar: "رقم ولي الأمر" },
+  "আবাসিক অবস্থা": { en: "Residence Status", ar: "حالة السكن" },
+  "অবস্থা": { en: "Status", ar: "الحالة" },
+  "অনাবাসিক": { en: "Non-Resident", ar: "غير مقيم" },
+  "আবাসিক": { en: "Resident", ar: "مقيم" },
+  "নতুন শিক্ষার্থী যোগ করুন": { en: "Add New Student", ar: "إضافة طالب جديد" },
+  "শিক্ষার্থীর তথ্য সম্পাদনা": { en: "Edit Student Info", ar: "تعديل بيانات الطالب" },
+  "সংরক্ষণ": { en: "Save", ar: "حفظ" },
+  "বাতিল": { en: "Cancel", ar: "إلغاء" },
+  "ইবতেদায়ি": { en: "Ibtedayi", ar: "الابتدائية" },
+  "মুতাফাররিকা": { en: "Mutafarriqa", ar: "متفرقة" },
+  "দাহুম": { en: "Dahum", ar: "دهم" },
+  "নাহুম": { en: "Nahum", ar: "نهم" },
+  "হাশতুম": { en: "Hashtum", ar: "هشتم" },
+  "হাফতুম": { en: "Haftum", ar: "هفتم" },
+  "শাশুম": { en: "Shashum", ar: "ششم" },
+  "পাঞ্জুম": { en: "Panjum", ar: "بنجم" },
+  "চাহারুম": { en: "Chaharum", ar: "جهارم" },
+  "ছিউম": { en: "Sium", ar: "سيوم" },
+  "দউম": { en: "Daum", ar: "دوم" },
+  "কামালাইন": { en: "Kamalain", ar: "كاملين" },
+  "দাওরায়ে হাদিস": { en: "Dawrah-e-Hadith", ar: "دورة الحديث" },
+  "উপস্থিত": { en: "Present", ar: "حاضر" },
+  "অনুপস্থিত": { en: "Absent", ar: "غائب" },
+  "ছুটি": { en: "Leave", ar: "إجازة" },
+  "জমা": { en: "Paid", ar: "مدفوع" },
+  "বকেয়া": { en: "Due", ar: "مستحق" },
+  "আয়": { en: "Income", ar: "دخل" },
+  "ব্যয়": { en: "Expense", ar: "مصروف" },
+  "রসিদ": { en: "Receipt", ar: "إيصال" },
+  "প্রিন্ট": { en: "Print", ar: "طباعة" },
+  "বন্ধ করুন": { en: "Close", ar: "إغلاق" },
+  "মাসিক বেতন": { en: "Monthly Fee", ar: "الرسوم الشهرية" },
+  "ভর্তি ফি": { en: "Admission Fee", ar: "رسوم القبول" },
+  "পরীক্ষার ফি": { en: "Exam Fee", ar: "رسوم الامتحان" },
+  "অন্যান্য": { en: "Other", ar: "أخرى" },
+  "সাধারণ": { en: "General", ar: "عام" },
   "জন": { en: "", ar: "" }
 };
 function tTerm(bnText) {
@@ -907,7 +966,25 @@ function applyLanguage(lang) {
   $("language").value = l;
   $("defaultLanguage").value = l;
   const loc = l === "ar" ? "ar-SA" : l === "en" ? "en-GB" : "bn-BD";
+  // Translate #studentFilter dropdown options
+  const sf = $("studentFilter");
+  if (sf) {
+    const map = {
+      "": "সব শিক্ষাধারা",
+      "মাদরাসা": "মাদরাসা",
+      "স্কুল": "স্কুল",
+      "কলেজ": "কলেজ",
+      "ইউনিভার্সিটি": "ইউনিভার্সিটি"
+    };
+    Array.from(sf.options).forEach(opt => {
+      if (map[opt.value] !== undefined) {
+        const bnKey = map[opt.value];
+        opt.textContent = l === "bn" ? bnKey : (TERM_MAP[bnKey]?.[l] ?? bnKey);
+      }
+    });
+  }
   updateClockBadge();
+  if (typeof translateSubtree === "function") translateSubtree(document.body, l);
 }
 
 // Grade / GPA helper (Bangladesh 5.00 scale)
@@ -1000,7 +1077,7 @@ $("accountMonth").value = currentMonth();
 // Modal engine
 let currentModalSave = null;
 function resetModalActions() {
-  $("modalActions").innerHTML = `<button type="button" id="modalCancel">বাতিল</button><button class="primary" type="submit" id="modalSave">সংরক্ষণ</button>`;
+  $("modalActions").innerHTML = `<button type="button" id="modalCancel">${esc(tTerm("বাতিল"))}</button><button class="primary" type="submit" id="modalSave">${esc(tTerm("সংরক্ষণ"))}</button>`;
   $("modalCancel").onclick = closeModalClean;
 }
 function closeModalClean() {
@@ -2213,6 +2290,108 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 
+// ==================== BOTTOM NAVIGATION BAR (v3.3) ====================
+function syncBottomNav(page) {
+  document.querySelectorAll("#bottomNav [data-bnav]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.bnav === page);
+  });
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("#bottomNav [data-bnav]");
+  if (!btn) return;
+  e.preventDefault();
+  const target = btn.dataset.bnav;
+  if (target === "more") {
+    const sb = $("sidebar");
+    const ov = $("overlay");
+    if (sb) {
+      const willOpen = !sb.classList.contains("open");
+      sb.classList.toggle("open", willOpen);
+      if (ov) ov.classList.toggle("show", willOpen);
+    }
+    return;
+  }
+  go(target);
+  syncBottomNav(target);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ==================== GLOBAL AUTO-TRANSLATOR (v3.3) ====================
+const _origText = new WeakMap();
+const _origPh = new WeakMap();
+let _autoTranslating = false;
+
+function _translateOneString(raw, lang) {
+  const trimmed = raw.trim();
+  if (!trimmed || lang === "bn") return null;
+  if (TERM_MAP[trimmed]?.[lang] !== undefined) {
+    return raw.replace(trimmed, TERM_MAP[trimmed][lang]);
+  }
+  return null;
+}
+
+function translateSubtree(root, lang) {
+  if (!root || _autoTranslating) return;
+  const l = lang || (typeof data !== "undefined" && data?.settings?.language) || "bn";
+  _autoTranslating = true;
+  try {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+        if (p.closest("#today")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      const current = node.nodeValue || "";
+      if (!_origText.has(node)) {
+        if (!current.trim()) continue;
+        if (TERM_MAP[current.trim()]) _origText.set(node, current);
+        else continue;
+      }
+      const orig = _origText.get(node);
+      if (l === "bn") {
+        if (node.nodeValue !== orig) node.nodeValue = orig;
+      } else {
+        const tr = _translateOneString(orig, l);
+        if (tr !== null && node.nodeValue !== tr) node.nodeValue = tr;
+      }
+    }
+    if (root.querySelectorAll) {
+      root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+        if (el.hasAttribute("data-i18n-placeholder")) return;
+        const cur = el.getAttribute("placeholder") || "";
+        if (!_origPh.has(el) && TERM_MAP[cur.trim()]) _origPh.set(el, cur);
+        const orig = _origPh.get(el);
+        if (!orig) return;
+        const next = l === "bn" ? orig : (_translateOneString(orig, l) ?? orig);
+        if (el.getAttribute("placeholder") !== next) el.setAttribute("placeholder", next);
+      });
+    }
+  } finally {
+    _autoTranslating = false;
+  }
+}
+
+if (typeof MutationObserver !== "undefined") {
+  const _i18nObserver = new MutationObserver(mutations => {
+    if (_autoTranslating) return;
+    const l = (typeof data !== "undefined" && data?.settings?.language) || "bn";
+    if (l === "bn") return;
+    for (const m of mutations) {
+      m.addedNodes.forEach(n => {
+        if (n.nodeType === 1) translateSubtree(n, l);
+        else if (n.nodeType === 3 && n.parentElement) translateSubtree(n.parentElement, l);
+      });
+    }
+  });
+  _i18nObserver.observe(document.body, { childList: true, subtree: true });
+}
+
 // Init
 ensureBaseHistory();
 applyLanguage(data.settings.language || "bn");
@@ -2223,13 +2402,7 @@ if (data.settings.pinHash) {
 }
 </script>
 
-<nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation">
-  <button type="button" data-bnav="dashboard" class="active"><span class="bn-ico">▦</span><span data-i18n="bnavHome">হোম</span></button>
-  <button type="button" data-bnav="students"><span class="bn-ico">♙</span><span data-i18n="bnavStudents">শিক্ষার্থী</span></button>
-  <button type="button" data-bnav="attendance"><span class="bn-ico">✓</span><span data-i18n="bnavAttendance">হাজিরা</span></button>
-  <button type="button" data-bnav="fees"><span class="bn-ico">৳</span><span data-i18n="bnavFees">ফি ও বেতন</span></button>
-  <button type="button" data-bnav="more"><span class="bn-ico">☰</span><span data-i18n="bnavMore">আরও</span></button>
-</nav>
+
 
 </body>
 </html>
