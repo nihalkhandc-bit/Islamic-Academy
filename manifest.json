@@ -1,0 +1,10 @@
+{
+  "version": "1.3.0",
+  "app_name": "Islamic Academy",
+  "files": [
+    {
+      "path": "education_levels.json",
+      "sha256": "5b678b4ae4f97597ee8c0cf6cca315f23838cfa8cc40d7453c57fa963a3a977a"
+    }
+  ]
+}
