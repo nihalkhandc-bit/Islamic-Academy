@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.nihalkhandc_bit.twa",
+      "sha256_cert_fingerprints": [
+        "F5:17:F4:E4:7A:A3:31:32:AA:09:86:BC:84:4C:2F:11:77:52:7C:30:C6:87:59:81:2C:5C:BC:11:0E:E3:F2:66"
+      ]
+    }
+  }
+]
