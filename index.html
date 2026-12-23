@@ -221,6 +221,98 @@ main { padding-bottom: 84px !important; }
 }
 .dash-notice-item:last-child { border-bottom: 0; }
 
+
+/* Facebook-style Settings, Bell & Activity Log (v3.4) */
+.notif-btn {
+  position: relative;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  margin-inline-end: 6px;
+}
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fb-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.fb-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.fb-card:active { transform: scale(0.98); }
+.fb-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #0f6a4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.fb-card b { display: block; font-size: 14px; color: #0f172a; }
+.fb-card small { display: block; font-size: 11px; color: #64748b; }
+.act-row {
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 13px;
+}
+.act-row:last-child { border-bottom: 0; }
+.brand-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.brand-upload-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #0f6a4a;
+  color: #0f6a4a;
+  background: #ecfdf5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.brand-upload-row input[type="file"] { display: none; }
+
 </style>
 <title>Islamic Academy</title>
 </head>
@@ -246,10 +338,13 @@ main { padding-bottom: 84px !important; }
     <div><b id="brandName">Islamic Academy</b><small id="brandSub">প্রতিষ্ঠান ব্যবস্থাপনা</small></div>
   </div>
   <button class="install-top hidden" id="installTopBtn" type="button">⬇ <span data-i18n="installBtn">ইনস্টল</span></button>
+  <button type="button" class="notif-btn" id="notifBellBtn" aria-label="Notifications">🔔<span class="notif-badge hidden" id="notifBadge">0</span></button>
   <select id="language" aria-label="Language">
     <option value="bn">বাংলা</option>
     <option value="en">English</option>
     <option value="ar">العربية</option>
+    <option value="ur">اردو</option>
+    <option value="hi">हिन्दी</option>
   </select>
 </header>
 <div class="overlay" id="overlay"></div>
@@ -500,10 +595,54 @@ main { padding-bottom: 84px !important; }
   <!-- SETTINGS -->
   <section class="page hidden" id="settings">
     <div class="page-title"><div><p class="eyebrow">SETTINGS</p><h1 data-i18n="settingsTitle">প্রতিষ্ঠান সেটিংস</h1></div></div>
+    <div class="fb-menu" id="fbSettingsMenu">
+      <div class="fb-card" style="cursor:default">
+        <span class="fb-ico">🌐</span>
+        <span style="width:100%"><b>ভাষা পরিবর্তন</b>
+          <select id="fbLangSel" style="margin-top:4px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;width:100%">
+            <option value="bn">বাংলা (Bangla)</option>
+            <option value="en">English</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </span>
+      </div>
+      <button type="button" class="fb-card" id="fbActivityBtn">
+        <span class="fb-ico">🕒</span>
+        <span><b>অ্যাক্টিভিটি লগ</b><small>সাম্প্রতিক কাজের ইতিহাস দেখুন</small></span>
+      </button>
+      <button type="button" class="fb-card" id="fbPrivacyMaskBtn">
+        <span class="fb-ico">👁</span>
+        <span><b>টাকা লুকানো মোড</b><small id="privacyMaskStatus">বন্ধ</small></span>
+      </button>
+      <button type="button" class="fb-card" id="fbNotifQuickBtn">
+        <span class="fb-ico">🔔</span>
+        <span><b>নোটিফিকেশন কেন্দ্র</b><small>বকেয়া ও রিমাইন্ডার দেখুন</small></span>
+      </button>
+      <div class="fb-card" style="cursor:default">
+        <span class="fb-ico">🌙</span>
+        <span style="width:100%"><b>হিজরি তারিখ সমন্বয়</b>
+          <select id="hijriOffsetSel" style="margin-top:4px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;width:100%">
+            <option value="-1">-1</option>
+            <option value="0">0</option>
+            <option value="1">+1</option>
+          </select>
+        </span>
+      </div>
+    </div>
+    <article class="panel" style="margin-bottom:14px">
+      <div class="panel-head"><h2>প্রোফাইল ও কভার ছবি</h2></div>
+      <div class="brand-upload-row">
+        <label>📷 লোগো পরিবর্তন<input type="file" id="uploadLogoInput" accept="image/*"></label>
+        <label>🖼 কভার ছবি পরিবর্তন<input type="file" id="uploadCoverInput" accept="image/*"></label>
+        <button type="button" class="small-btn" id="resetBrandImgBtn">ডিফল্ট ছবি</button>
+      </div>
+    </article>
     <article class="panel settings-panel">
       <label><span data-i18n="instNameLabel">প্রতিষ্ঠানের নাম</span><input id="instituteName" value="Islamic Academy" placeholder="যেমন: আল-নূর ইসলামিক একাডেমি"></label>
       <label><span data-i18n="instAddrLabel">ঠিকানা ও ফোন (রসিদ ও রেজাল্ট কার্ডের জন্য)</span><input id="instituteAddress" placeholder="যেমন: সদর রোড, কক্সবাজার • ০১৭XXXXXXXX"></label>
-      <label><span data-i18n="defLangLabel">প্রাথমিক ভাষা</span><select id="defaultLanguage"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option></select></label>
+      <label><span data-i18n="defLangLabel">প্রাথমিক ভাষা</span><select id="defaultLanguage"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="hi">हिन्दी</option></select></label>
       <button class="primary" id="saveSettings" data-i18n="saveSettings">সেটিংস সংরক্ষণ</button>
       <hr>
       <h2 data-i18n="pinTitle">অ্যাপ লক (PIN নিরাপত্তা)</h2>
@@ -730,6 +869,94 @@ const I18N = {
     emptyDue: "لا يوجد طلاب نشطون.", emptyAccount: "لا توجد قيود لهذا الشهر.",
     emptyExam: "لا توجد درجات بعد.", emptyQuran: "لا توجد سجلات حفظ بعد.",
     emptyHostel: "لا توجد سجلات سكن بعد.", emptyLeave: "لا توجد سجلات إجازة بعد.", emptyNotice: "لا توجد إعلانات بعد."
+  },
+  ur: {
+    brandSub: "ادارہ مینجمنٹ", installBtn: "انسٹال", mainMenu: "مین مینو", navStreams: "تعلیمی شعبے",
+    bnavHome: "ہوم", bnavStudents: "طلبہ", bnavAttendance: "حاضری", bnavFees: "فیس", bnavMore: "مزید",
+    recentNotices: "حالیہ اعلانات", dueAlertTitle: "باقی فیس الرٹ",
+    noNoticeYet: "ابھی کوئی اعلان نہیں۔", noDueYet: "اس ماہ کوئی فیس باقی نہیں۔",
+    teachersLabel: "اساتذہ", personUnit: "", emptyRecentStudents: "ابھی کوئی طالب علم شامل نہیں ہوا۔",
+    navDashboard: "ڈیش بورڈ", navStudents: "طلبہ", navTeachers: "اساتذہ و عملہ", navAttendance: "حاضری",
+    navFees: "فیس اور ادائیگی", navAccounts: "آمدن و خرچ", navExams: "امتحانات و نتائج", navQuran: "حفظ و ناظرہ",
+    navHostel: "ہوسٹل اور چھٹی", navNotices: "نوٹس بورڈ", navSettings: "سیٹنگز اور پرائیویسی",
+    greeting: "السلام علیکم", dashTitle: "ادارے کا ڈیش بورڈ", dashSub: "آج کی سرگرمیوں کا جائزہ لیں۔",
+    statStudents: "فعال طلبہ", statPresent: "آج حاضر", todayAttendance: "آج کی حاضری",
+    statPaid: "اس ماہ وصولی", feeReceived: "کل جمع فیس", statDue: "ماہانہ بقایا", feeDueHint: "موجودہ ماہ کی فیس",
+    quickActions: "فوری کام", qAddStudent: "＋ نیا طالب علم", qAttendance: "✓ حاضری لیں", qFee: "৳ فیس اور رسید",
+    qAccount: "▤ آمدن / خرچ", qExam: "✎ رزلٹ کارڈ", qQuran: "۞ حفظ اپڈیٹ",
+    recentStudents: "حالیہ طلبہ", viewAll: "سب دیکھیں", backupNow: "ابھی بیک اپ لیں",
+    localNotice: "اہم: تمام ڈیٹا اس ڈیوائس کے براؤزر میں محفوظ ہوتا ہے۔ باقاعدہ JSON بیک اپ رکھیں۔",
+    studentsTitle: "طلبہ کا انتظام", addStudent: "＋ نیا طالب علم", searchStudent: "نام، آئی ڈی، جماعت یا موبائل سے تلاش کریں",
+    teachersTitle: "اساتذہ اور عملہ", addTeacher: "＋ نیا استاد", tabList: "فہرست", tabTeacherAtt: "اساتذہ کی حاضری",
+    attendanceTitle: "حاضری کا نظام", tabDailyAtt: "روزانہ حاضری", tabAttReport: "ماہانہ رپورٹ", saveAttendance: "حاضری محفوظ کریں",
+    feesTitle: "فیس اور رسید", addPayment: "＋ فیس جمع کریں", totalPaid: "کل وصولی", monthPaid: "اس ماہ", txCount: "رسیدیں",
+    tabPayHistory: "ادائیگی کی تاریخ", tabDueList: "بقایا فہرست",
+    accountsTitle: "آمدن اور خرچ", addAccount: "＋ نیا اندراج", accIncome: "کل آمدن", accExpense: "کل خرچ", accBalance: "موجودہ بیلنس",
+    examsTitle: "امتحانات اور نتائج", addExam: "＋ نمبر شامل کریں", btnResultCard: "رزلٹ کارڈ",
+    quranTitle: "حفظ اور ناظرہ ٹریکنگ", addQuran: "＋ نیا اندراج",
+    hostelTitle: "ہوسٹل اور چھٹی", addHostel: "＋ سیٹ تفویض", addLeave: "＋ چھٹی کی درخواست",
+    hostelAllocHeading: "ہوسٹل سیٹیں", leaveHeading: "چھٹی کا ریکارڈ",
+    noticesTitle: "نوٹس بورڈ", addNotice: "＋ نیا اعلان",
+    settingsTitle: "سیٹنگز اور پرائیویسی", instNameLabel: "ادارے کا نام", instAddrLabel: "پتہ اور فون",
+    defLangLabel: "بنیادی زبان", saveSettings: "سیٹنگز محفوظ کریں", pinTitle: "ایپ لاک (PIN)",
+    setPin: "PIN سیٹ / تبدیل کریں", removePin: "PIN ہٹائیں", pwaTitle: "موبائل ایپ انسٹال (PWA)",
+    backupTitle: "بیک اپ اور بحالی", downloadBackup: "بیک اپ ڈاؤن لوڈ (JSON)", restoreBackup: "بیک اپ سے بحال کریں",
+    lockPrompt: "ان لاک کرنے کے لیے PIN درج کریں", unlock: "ان لاک",
+    thId: "آئی ڈی", thName: "نام", thStream: "شعبہ", thClass: "جماعت / کلاس", thFee: "ماہانہ فیس", thStatus: "حالت",
+    thAction: "عمل", thRole: "عہدہ / مضمون", thPhone: "موبائل", thSalary: "ماہانہ تنخواہ", thPresentDays: "حاضر",
+    thAbsentDays: "غیر حاضر", thRate: "شرح حاضری", thDate: "تاریخ", thStudent: "طالب علم", thCategory: "مد / ماہ",
+    thAmount: "رقم", thReceipt: "رسید", thPaid: "جمع", thDue: "باقی", thType: "قسم", thNote: "تفصیل",
+    thExam: "امتحان", thSubject: "مضمون", thMarks: "حاصل / کل", thGrade: "گریڈ / GPA", thSection: "شعبہ",
+    thSabaq: "سبق / سبقی / منزل", thPara: "پارہ پیشرفت", thRating: "جائزہ", thBuilding: "عمارت / کمرہ",
+    thSeatRent: "کرایہ", thMeals: "کھانا", thTotal: "کل", thOutDate: "جانے کی تاریخ", thReturnDate: "واپسی کی تاریخ", thReason: "وجہ",
+    emptyStudent: "کوئی طالب علم نہیں ملا۔", emptyTeacher: "ابھی کوئی استاد نہیں ہے۔", emptyAttReport: "کوئی رپورٹ نہیں ہے۔",
+    emptyPayment: "کوئی ادائیگی نہیں۔", emptyDue: "کوئی بقایا نہیں۔", emptyAccount: "کوئی اندراج نہیں۔",
+    emptyExam: "کوئی نتیجہ نہیں۔", emptyQuran: "کوئی حفظ ریکارڈ نہیں۔", emptyHostel: "کوئی سیٹ تفویض نہیں۔",
+    emptyLeave: "کوئی چھٹی نہیں۔", emptyNotice: "کوئی نوٹس نہیں۔"
+  },
+  hi: {
+    brandSub: "संस्थान प्रबंधन", installBtn: "इंस्टॉल", mainMenu: "मुख्य मेनू", navStreams: "शिक्षा धाराएं",
+    bnavHome: "होम", bnavStudents: "छात्र", bnavAttendance: "हाजिरी", bnavFees: "फीस", bnavMore: "अधिक",
+    recentNotices: "ताजा सूचनाएं", dueAlertTitle: "बकाया फीस अलर्ट",
+    noNoticeYet: "अभी कोई सूचना नहीं है।", noDueYet: "इस महीने कोई फीस बकाया नहीं है।",
+    teachersLabel: "शिक्षक", personUnit: "", emptyRecentStudents: "अभी कोई छात्र नहीं जोड़ा गया।",
+    navDashboard: "डैशबोर्ड", navStudents: "छात्र", navTeachers: "शिक्षक व स्टाफ", navAttendance: "हाजिरी",
+    navFees: "फीस और भुगतान", navAccounts: "आय-व्यय खाता", navExams: "परीक्षा और परिणाम", navQuran: "हिफ़्ज़ और नाज़िरा",
+    navHostel: "हॉस्टल और छुट्टी", navNotices: "नोटिस बोर्ड", navSettings: "सेटिंग्स और प्राइवेसी",
+    greeting: "अस्सलामु अलैकुम", dashTitle: "संस्थान डैशबोर्ड", dashSub: "आज की गतिविधियों का अवलोकन करें।",
+    statStudents: "सक्रिय छात्र", statPresent: "आज उपस्थित", todayAttendance: "आज की हाजिरी",
+    statPaid: "इस माह वसूली", feeReceived: "कुल प्राप्त फीस", statDue: "मासिक बकाया", feeDueHint: "चालू माह की फीस",
+    quickActions: "त्वरित कार्य", qAddStudent: "＋ नया छात्र", qAttendance: "✓ हाजिरी लें", qFee: "৳ फीस व रसीद",
+    qAccount: "▤ आय-व्यय लिखें", qExam: "✎ रिजल्ट कार्ड", qQuran: "۞ हिफ़्ज़ अपडेट",
+    recentStudents: "हाल के छात्र", viewAll: "सभी देखें", backupNow: "अभी बैकअप लें",
+    localNotice: "महत्वपूर्ण: डेटा इस डिवाइस के ब्राउज़र में सहेजा जाता है। नियमित JSON बैकअप रखें।",
+    studentsTitle: "छात्र प्रबंधन", addStudent: "＋ नया छात्र", searchStudent: "नाम, आईडी, कक्षा या मोबाइल से खोजें",
+    teachersTitle: "शिक्षक और स्टाफ", addTeacher: "＋ नया शिक्षक", tabList: "सूची", tabTeacherAtt: "शिक्षक हाजिरी",
+    attendanceTitle: "हाजिरी प्रणाली", tabDailyAtt: "दैनिक हाजिरी", tabAttReport: "मासिक रिपोर्ट", saveAttendance: "हाजिरी सहेजें",
+    feesTitle: "फीस और रसीद", addPayment: "＋ फीस जमा करें", totalPaid: "कुल जमा", monthPaid: "इस माह", txCount: "रसीदें",
+    tabPayHistory: "भुगतान इतिहास", tabDueList: "बकाया सूची",
+    accountsTitle: "आय और व्यय", addAccount: "＋ नई प्रविष्टि", accIncome: "कुल आय", accExpense: "कुल व्यय", accBalance: "वर्तमान बैलेंस",
+    examsTitle: "परीक्षा और परिणाम", addExam: "＋ अंक जोड़ें", btnResultCard: "रिजल्ट कार्ड",
+    quranTitle: "हिफ़्ज़ और नाज़िरा ट्रैकिंग", addQuran: "＋ नई प्रविष्टि",
+    hostelTitle: "हॉस्टल और छुट्टी", addHostel: "＋ सीट आवंटन", addLeave: "＋ छुट्टी आवेदन",
+    hostelAllocHeading: "हॉस्टल सीटें", leaveHeading: "छुट्टी रिकॉर्ड",
+    noticesTitle: "नोटिस बोर्ड", addNotice: "＋ नई सूचना",
+    settingsTitle: "सेटिंग्स और प्राइवेसी", instNameLabel: "संस्थान का नाम", instAddrLabel: "पता और फोन",
+    defLangLabel: "डिफ़ॉल्ट भाषा", saveSettings: "सेटिंग्स सहेजें", pinTitle: "ऐप लॉक (PIN)",
+    setPin: "PIN सेट / बदलें", removePin: "PIN हटाएं", pwaTitle: "मोबाइल ऐप इंस्टॉल (PWA)",
+    backupTitle: "बैकअप और रिस्टोर", downloadBackup: "बैकअप डाउनलोड (JSON)", restoreBackup: "बैकअप से रिस्टोर करें",
+    lockPrompt: "अनलॉक करने के लिए PIN दर्ज करें", unlock: "अनलॉक",
+    thId: "आईडी", thName: "नाम", thStream: "धारा", thClass: "कक्षा / जमात", thFee: "मासिक फीस", thStatus: "स्थिति",
+    thAction: "कार्य", thRole: "पद / विषय", thPhone: "मोबाइल", thSalary: "मासिक वेतन", thPresentDays: "उपस्थित",
+    thAbsentDays: "अनुपस्थित", thRate: "उपस्थिति दर", thDate: "तारीख", thStudent: "छात्र", thCategory: "मद / माह",
+    thAmount: "राशि", thReceipt: "रसीद", thPaid: "जमा", thDue: "बकाया", thType: "प्रकार", thNote: "विवरण",
+    thExam: "परीक्षा", thSubject: "विषय", thMarks: "प्राप्तांक / पूर्णांक", thGrade: "ग्रेड / GPA", thSection: "विभाग",
+    thSabaq: "सबक़ / सबक़ी / मंज़िल", thPara: "पारा प्रगति", thRating: "मूल्यांकन", thBuilding: "भवन / कमरा",
+    thSeatRent: "किराया", thMeals: "भोजन", thTotal: "कुल", thOutDate: "जाने की तारीख", thReturnDate: "वापसी तारीख", thReason: "कारण",
+    emptyStudent: "कोई छात्र नहीं मिला।", emptyTeacher: "अभी कोई शिक्षक नहीं है।", emptyAttReport: "कोई रिपोर्ट नहीं है।",
+    emptyPayment: "कोई भुगतान नहीं।", emptyDue: "कोई बकाया नहीं।", emptyAccount: "कोई प्रविष्टि नहीं।",
+    emptyExam: "कोई परिणाम नहीं।", emptyQuran: "कोई हिफ़्ज़ रिकॉर्ड नहीं।", emptyHostel: "कोई सीट आवंटित नहीं।",
+    emptyLeave: "कोई छुट्टी नहीं।", emptyNotice: "कोई सूचना नहीं।"
   }
 };
 
@@ -804,13 +1031,19 @@ function getBanglaDate(now, lang) {
   const bDay = d + 1;
   if (lang === "en") return `${bDay} ${monthsEn[m]}, ${bYear} BS`;
   if (lang === "ar") return `${bDay.toLocaleString("ar-EG")} ${monthsEn[m]} ${bYear.toLocaleString("ar-EG").replace(/,/g, "")} (بنغالي)`;
+  if (lang === "ur") return `${bDay} ${monthsEn[m]}, ${bYear} بنگالی`;
+  if (lang === "hi") return `${bDay} ${monthsEn[m]}, ${bYear} बंगाली`;
   return `${bDay.toLocaleString("bn-BD")} ${monthsBn[m]}, ${bYear.toLocaleString("bn-BD").replace(/,/g, "")} বঙ্গাব্দ`;
 }
 
 function getHijriDate(now, lang) {
+  const _off = Number((typeof data !== "undefined" && data?.settings?.hijriOffset) || 0);
+  if (_off) now = new Date(now.getTime() + _off * 86400000);
   const mBn = ["মুহাররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি", "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান", "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"];
   const mEn = ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"];
   const mAr = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+  const mUr = ["محرم", "صفر", "ربیع الاول", "ربیع الثانی", "جمادی الاول", "جمادی الثانی", "رجب", "شعبان", "رمضان", "شوال", "ذوالقعدہ", "ذوالحجہ"];
+  const mHi = ["मुहर्रम", "सफ़र", "रबी-उल-अव्वल", "रबी-उस-सानी", "जमादि-उल-अव्वल", "जमादि-उस-सानी", "रजब", "शाबान", "रमज़ान", "शव्वाल", "ज़िलक़द", "ज़िलहिज"];
   let hDay = 0, hMonth = 0, hYear = 0;
   try {
     const parts = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(now);
@@ -833,27 +1066,29 @@ function getHijriDate(now, lang) {
   const idx = hMonth - 1;
   if (lang === "en") return `${hDay} ${mEn[idx]}, ${hYear} AH`;
   if (lang === "ar") return `${hDay.toLocaleString("ar-EG")} ${mAr[idx]} ${hYear.toLocaleString("ar-EG").replace(/,/g, "")} هـ`;
+  if (lang === "ur") return `${hDay} ${mUr[idx]}, ${hYear} ہجری`;
+  if (lang === "hi") return `${hDay} ${mHi[idx]}, ${hYear} हिजरी`;
   return `${hDay.toLocaleString("bn-BD")} ${mBn[idx]}, ${hYear.toLocaleString("bn-BD").replace(/,/g, "")} হিজরি`;
 }
 
 // Universal term translator so dynamic stream/department/class labels follow active language
 const TERM_MAP = {
-  "সব শিক্ষাধারা": { en: "All Streams", ar: "جميع المسارات" },
-  "মাদরাসা": { en: "Madrasah", ar: "المدرسة الدينية" },
-  "স্কুল": { en: "School", ar: "المدرسة" },
-  "কলেজ": { en: "College", ar: "الكلية" },
-  "ইউনিভার্সিটি": { en: "University", ar: "الجامعة" },
-  "সব বিভাগ": { en: "All Departments", ar: "جميع الأقسام" },
+  "সব শিক্ষাধারা": { en: "All Streams", ar: "جميع المسارات" , ur: "تمام شعبے", hi: "सभी धाराएं" },
+  "মাদরাসা": { en: "Madrasah", ar: "المدرسة الدينية" , ur: "مدرسہ", hi: "मदरसा" },
+  "স্কুল": { en: "School", ar: "المدرسة" , ur: "اسکول", hi: "स्कूल" },
+  "কলেজ": { en: "College", ar: "الكلية" , ur: "کالج", hi: "कॉलेज" },
+  "ইউনিভার্সিটি": { en: "University", ar: "الجامعة" , ur: "یونیورسٹی", hi: "यूनिवर्सिटी" },
+  "সব বিভাগ": { en: "All Departments", ar: "جميع الأقسام" , ur: "تمام شعبے", hi: "सभी विभाग" },
   "সব স্কুল": { en: "All School", ar: "الكل" },
   "সব": { en: "All", ar: "الكل" },
-  "নূরানী বিভাগ": { en: "Noorani Dept.", ar: "قسم النوراني" },
-  "নাজেরা": { en: "Nazera", ar: "الناظرة" },
-  "হেফজ বিভাগ": { en: "Hifz Dept.", ar: "قسم التحفيظ" },
-  "তাজবিদ": { en: "Tajwid", ar: "التجويد" },
-  "ইফতা": { en: "Ifta", ar: "الإفتاء" },
-  "কিতাব বিভাগ": { en: "Kitab Dept.", ar: "قسم الكتب" },
-  "প্রাইমারি স্কুল": { en: "Primary School", ar: "المدرسة الابتدائية" },
-  "হাই স্কুল": { en: "High School", ar: "المدرسة الثانوية" },
+  "নূরানী বিভাগ": { en: "Noorani Dept.", ar: "قسم النوراني" , ur: "نورانی شعبہ", hi: "नूरानी विभाग" },
+  "নাজেরা": { en: "Nazera", ar: "الناظرة" , ur: "ناظرہ", hi: "नाज़िरा" },
+  "হেফজ বিভাগ": { en: "Hifz Dept.", ar: "قسم التحفيظ" , ur: "حفظ شعبہ", hi: "हिफ़्ज़ विभाग" },
+  "তাজবিদ": { en: "Tajwid", ar: "التجويد" , ur: "تجوید", hi: "तजवीद" },
+  "ইফতা": { en: "Ifta", ar: "الإفتاء" , ur: "افتاء", hi: "इफ़्ता" },
+  "কিতাব বিভাগ": { en: "Kitab Dept.", ar: "قسم الكتب" , ur: "کتاب شعبہ", hi: "किताब विभाग" },
+  "প্রাইমারি স্কুল": { en: "Primary School", ar: "المدرسة الابتدائية" , ur: "پرائمری اسکول", hi: "प्राइमरी स्कूल" },
+  "হাই স্কুল": { en: "High School", ar: "المدرسة الثانوية" , ur: "ہائی اسکول", hi: "हाई स्कूल" },
   "উচ্চমাধ্যমিক (HSC)": { en: "Higher Secondary (HSC)", ar: "الثانوية العليا" },
   "শিশু শ্রেণি": { en: "Nursery", ar: "روضة" },
   "১ম শ্রেণি": { en: "Class 1", ar: "الصف ١" },
@@ -875,8 +1110,8 @@ const TERM_MAP = {
   "স্নাতকোত্তর (মাস্টার্স)": { en: "Masters", ar: "الماجستير" },
   "সক্রিয়": { en: "Active", ar: "نشط" },
   "নিষ্ক্রিয়": { en: "Inactive", ar: "غير نشط" },
-  "সম্পাদনা": { en: "Edit", ar: "تعديل" },
-  "মুছুন": { en: "Delete", ar: "حذف" },
+  "সম্পাদনা": { en: "Edit", ar: "تعديل" , ur: "ترمیم", hi: "संपादित करें" },
+  "মুছুন": { en: "Delete", ar: "حذف" , ur: "حذف کریں", hi: "हटाएं" },
   "শিক্ষার্থীর নাম": { en: "Student Name", ar: "اسم الطالب" },
   "শিক্ষাধারা": { en: "Education Stream", ar: "المسار التعليمي" },
   "বিভাগ সমূহ / শাখা": { en: "Department / Track", ar: "القسم / الفرع" },
@@ -896,8 +1131,8 @@ const TERM_MAP = {
   "আবাসিক": { en: "Resident", ar: "مقيم" },
   "নতুন শিক্ষার্থী যোগ করুন": { en: "Add New Student", ar: "إضافة طالب جديد" },
   "শিক্ষার্থীর তথ্য সম্পাদনা": { en: "Edit Student Info", ar: "تعديل بيانات الطالب" },
-  "সংরক্ষণ": { en: "Save", ar: "حفظ" },
-  "বাতিল": { en: "Cancel", ar: "إلغاء" },
+  "সংরক্ষণ": { en: "Save", ar: "حفظ" , ur: "محفوظ کریں", hi: "सहेजें" },
+  "বাতিল": { en: "Cancel", ar: "إلغاء" , ur: "منسوخ", hi: "रद्द करें" },
   "ইবতেদায়ি": { en: "Ibtedayi", ar: "الابتدائية" },
   "মুতাফাররিকা": { en: "Mutafarriqa", ar: "متفرقة" },
   "দাহুম": { en: "Dahum", ar: "دهم" },
@@ -925,6 +1160,21 @@ const TERM_MAP = {
   "ভর্তি ফি": { en: "Admission Fee", ar: "رسوم القبول" },
   "পরীক্ষার ফি": { en: "Exam Fee", ar: "رسوم الامتحان" },
   "অন্যান্য": { en: "Other", ar: "أخرى" },
+  "ভাষা পরিবর্তন": { en: "Language", ar: "اللغة", ur: "زبان", hi: "भाषा" },
+  "অ্যাক্টিভিটি লগ": { en: "Activity Log", ar: "سجل النشاط", ur: "سرگرمی کا ریکارڈ", hi: "गतिविधि लॉग" },
+  "সাম্প্রতিক কাজের ইতিহাস দেখুন": { en: "View recent actions history", ar: "عرض سجل الأنشطة الأخيرة" , ur: "حالیہ کاموں کی تاریخ دیکھیں", hi: "हाल की गतिविधियों का इतिहास देखें" },
+  "টাকা লুকানো মোড": { en: "Hide Amounts Mode", ar: "إخفاء المبالغ" , ur: "رقم چھپانے کا موڈ", hi: "राशि छुपाएं मोड" },
+  "বন্ধ": { en: "Off", ar: "إيقاف" , ur: "بند", hi: "बंद" },
+  "চালু": { en: "On", ar: "تفعيل" , ur: "چالو", hi: "चालू" },
+  "নোটিফিকেশন কেন্দ্র": { en: "Notifications", ar: "الإشعارات" , ur: "اطلاعات کا مرکز", hi: "सूचना केंद्र" },
+  "বকেয়া ও রিমাইন্ডার দেখুন": { en: "View dues & reminders", ar: "عرض المستحقات والتذكيرات" , ur: "بقایا اور یاد دہانیاں دیکھیں", hi: "बकाया व रिमाइंडर देखें" },
+  "হিজরি তারিখ সমন্বয়": { en: "Hijri Date Adjust", ar: "ضبط التاريخ الهجري" , ur: "ہجری تاریخ ایڈجسٹ", hi: "हिजरी तारीख समायोजन" },
+  "প্রোফাইল ও কভার ছবি": { en: "Profile & Cover Photo", ar: "صورة الملف والغلاف" , ur: "پروفائل اور کور تصویر", hi: "प्रोफ़ाइल व कवर फोटो" },
+  "লোগো পরিবর্তন": { en: "Change Logo", ar: "تغيير الشعار" , ur: "لوگو تبدیل کریں", hi: "लोगो बदलें" },
+  "কভার ছবি পরিবর্তন": { en: "Change Cover", ar: "تغيير الغلاف" , ur: "کور تصویر تبدیل کریں", hi: "कवर फोटो बदलें" },
+  "ডিফল্ট ছবি": { en: "Reset Default", ar: "استعادة الافتراضي" , ur: "ڈیفالٹ تصویر", hi: "डिफ़ॉल्ट फोटो" },
+  "কোনো অ্যাক্টিভিটি নেই।": { en: "No activity recorded yet.", ar: "لا يوجد نشاط مسجل بعد." },
+  "লগ মুছুন": { en: "Clear Log", ar: "مسح السجل" },
   "সাধারণ": { en: "General", ar: "عام" },
   "জন": { en: "", ar: "" }
 };
@@ -939,7 +1189,7 @@ function updateClockBadge() {
   if (!el) return;
   const now = new Date();
   const l = data.settings.language || "bn";
-  const loc = l === "ar" ? "ar-SA" : l === "en" ? "en-GB" : "bn-BD";
+  const loc = l === "ar" ? "ar-SA" : l === "ur" ? "ur-PK" : l === "hi" ? "hi-IN" : l === "en" ? "en-GB" : "bn-BD";
   const timeStr = now.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
   const engDate = now.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" });
   const bnDate = getBanglaDate(now, l);
@@ -953,7 +1203,7 @@ function updateClockBadge() {
 function applyLanguage(lang) {
   const l = I18N[lang] ? lang : "bn";
   document.documentElement.lang = l;
-  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = (l === "ar" || l === "ur") ? "rtl" : "ltr";
   const dict = I18N[l];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.dataset.i18n;
@@ -965,7 +1215,8 @@ function applyLanguage(lang) {
   });
   $("language").value = l;
   $("defaultLanguage").value = l;
-  const loc = l === "ar" ? "ar-SA" : l === "en" ? "en-GB" : "bn-BD";
+  if ($("fbLangSel")) $("fbLangSel").value = l;
+  const loc = l === "ar" ? "ar-SA" : l === "ur" ? "ur-PK" : l === "hi" ? "hi-IN" : l === "en" ? "en-GB" : "bn-BD";
   // Translate #studentFilter dropdown options
   const sf = $("studentFilter");
   if (sf) {
@@ -2031,6 +2282,8 @@ function renderAll() {
     if (dueList.length) {
       const txt = _lang === "en" ? `${dueList.length} student(s) have pending tuition fees this month.`
         : _lang === "ar" ? `${dueList.length} طلاب لديهم رسوم مستحقة هذا الشهر.`
+        : _lang === "ur" ? `${dueList.length} طلبہ کی اس ماہ فیس باقی ہے۔`
+        : _lang === "hi" ? `${dueList.length} छात्रों की इस माह की फीस बकाया है।`
         : `${numBn(dueList.length)} জন শিক্ষার্থীর চলতি মাসের বেতন বাকি আছে।`;
       $("dashDueAlert").innerHTML = `<div class="dash-notice-item"><strong style="color:#b91c1c">${money(monthDue)}</strong><br><small>${esc(txt)}</small></div>`;
     } else {
@@ -2390,6 +2643,182 @@ if (typeof MutationObserver !== "undefined") {
     }
   });
   _i18nObserver.observe(document.body, { childList: true, subtree: true });
+}
+
+// ==================== FACEBOOK-STYLE FEATURES (v3.4) ====================
+function logActivity(text) {
+  if (!Array.isArray(data.activityLog)) data.activityLog = [];
+  data.activityLog.unshift({
+    text: String(text || ""),
+    time: new Date().toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+  });
+  if (data.activityLog.length > 100) data.activityLog = data.activityLog.slice(0, 100);
+}
+
+function getNotificationsList() {
+  const l = data.settings.language || "bn";
+  const items = [];
+  const ym = today().slice(0, 7);
+  const activeStudents = (data.students || []).filter(s => (s.status || "সক্রিয়") === "সক্রিয়");
+  const dueStudents = activeStudents.filter(s => {
+    const paid = (data.payments || [])
+      .filter(p => p.studentId === s.id && p.kind === "মাসিক বেতন" && (p.forMonth || String(p.date || "").slice(0, 7)) === ym)
+      .reduce((a, p) => a + Number(p.amount || 0), 0);
+    return Number(s.monthlyFee || 0) > paid;
+  });
+  if (dueStudents.length) {
+    items.push({
+      title: l === "en" ? `${dueStudents.length} student(s) have pending tuition` : l === "ar" ? `${dueStudents.length} طلاب لديهم رسوم مستحقة` : `${numBn(dueStudents.length)} জন শিক্ষার্থীর বেতন বকেয়া`,
+      page: "fees"
+    });
+  }
+  const hasData = (data.students || []).length || (data.payments || []).length || (data.accounts || []).length;
+  if (hasData) {
+    if (!data.settings.lastBackupDate) {
+      items.push({ title: l === "en" ? "No backup downloaded yet" : l === "ar" ? "لم يتم أخذ نسخة احتياطية بعد" : "এখনো কোনো ব্যাকআপ নেওয়া হয়নি", page: "settings" });
+    } else {
+      const diffDays = Math.floor((new Date() - new Date(data.settings.lastBackupDate)) / 86400000);
+      if (diffDays >= 7) {
+        items.push({ title: l === "en" ? `Last backup was ${diffDays} days ago` : l === "ar" ? `آخر نسخة منذ ${diffDays} أيام` : `শেষ ব্যাকআপ ${numBn(diffDays)} দিন আগে`, page: "settings" });
+      }
+    }
+  }
+  (data.notices || []).slice(-2).reverse().forEach(n => {
+    if (n.title) items.push({ title: `📢 ${n.title}`, page: "notices" });
+  });
+  return items;
+}
+
+function updateNotifBadge() {
+  const b = $("notifBadge");
+  if (!b) return;
+  const list = getNotificationsList();
+  b.textContent = String(list.length);
+  b.classList.toggle("hidden", list.length === 0);
+}
+
+function openNotificationsModal() {
+  const list = getNotificationsList();
+  const l = data.settings.language || "bn";
+  const body = list.length
+    ? list.map(it => `<div class="act-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(it.title)}</span><button type="button" class="small-btn" data-notif-go="${esc(it.page)}">${l === "en" ? "Open" : l === "ar" ? "فتح" : "দেখুন"}</button></div>`).join("")
+    : `<p class="empty">${l === "en" ? "All caught up! No notifications." : l === "ar" ? "لا توجد إشعارات حالياً." : "নতুন কোনো নোটিফিকেশন নেই।"}</p>`;
+  showPrintable(tTerm("নোটিফিকেশন কেন্দ্র"), body);
+  document.querySelectorAll("[data-notif-go]").forEach(btn => {
+    btn.onclick = () => { closeModalClean(); go(btn.dataset.notifGo); };
+  });
+}
+
+function openActivityLog() {
+  const logs = data.activityLog || [];
+  const body = logs.length
+    ? logs.map(a => `<div class="act-row"><b>${esc(a.text)}</b><br><small style="color:#64748b">${esc(a.time)}</small></div>`).join("")
+    : `<p class="empty">${esc(tTerm("কোনো অ্যাক্টিভিটি নেই।"))}</p>`;
+  showPrintable(tTerm("অ্যাক্টিভিটি লগ"), body, logs.length ? `<button type="button" class="small-btn danger-btn" id="clearActLogBtn">${esc(tTerm("লগ মুছুন"))}</button>` : "");
+  const cb = $("clearActLogBtn");
+  if (cb) cb.onclick = () => { data.activityLog = []; save(); closeModalClean(); toast("লগ মুছে ফেলা হয়েছে"); };
+}
+
+function applyCustomBranding() {
+  const logoSrc = data.settings.customLogo || "./icon-192.png";
+  const coverSrc = data.settings.customCover || "./cover.jpg";
+  document.querySelectorAll(".logo img, .hero-avatar img, .lock-logo img").forEach(img => { img.src = logoSrc; });
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    hero.style.backgroundImage = `linear-gradient(135deg, rgba(11,79,56,0.88), rgba(15,106,74,0.82)), url("${coverSrc}")`;
+    hero.style.backgroundSize = "cover";
+    hero.style.backgroundPosition = "center";
+  }
+}
+
+function handleBrandImageUpload(file, key, maxW) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      data.settings[key] = canvas.toDataURL("image/jpeg", 0.82);
+      logActivity(key === "customLogo" ? "প্রতিষ্ঠানের লোগো আপডেট" : "কভার ছবি আপডেট");
+      save();
+      applyCustomBranding();
+      toast("ছবি আপডেট হয়েছে");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyPrivacyMaskUI() {
+  const masked = Boolean(data.settings.privacyMask);
+  const st = $("privacyMaskStatus");
+  if (st) st.textContent = tTerm(masked ? "চালু" : "বন্ধ");
+  if (masked) {
+    ["statPaid", "statDue", "dashIncome", "dashExpense", "dashBalance"].forEach(id => {
+      if ($(id)) $(id).textContent = "••••";
+    });
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("#notifBellBtn") || e.target.closest("#fbNotifQuickBtn")) { openNotificationsModal(); }
+  else if (e.target.closest("#fbActivityBtn")) { openActivityLog(); }
+  else if (e.target.closest("#fbPrivacyMaskBtn")) {
+    data.settings.privacyMask = !data.settings.privacyMask;
+    logActivity(data.settings.privacyMask ? "টাকা লুকানো মোড চালু" : "টাকা লুকানো মোড বন্ধ");
+    save();
+    renderAll();
+    applyPrivacyMaskUI();
+  } else if (e.target.closest("#resetBrandImgBtn")) {
+    delete data.settings.customLogo;
+    delete data.settings.customCover;
+    logActivity("ডিফল্ট লোগো ও কভার রিসেট");
+    save();
+    applyCustomBranding();
+    toast("ডিফল্ট ছবি ফিরিয়ে আনা হয়েছে");
+  }
+});
+
+if ($("uploadLogoInput")) $("uploadLogoInput").onchange = e => handleBrandImageUpload(e.target.files[0], "customLogo", 320);
+if ($("uploadCoverInput")) $("uploadCoverInput").onchange = e => handleBrandImageUpload(e.target.files[0], "customCover", 1200);
+if ($("hijriOffsetSel")) {
+  $("hijriOffsetSel").value = String(data.settings.hijriOffset || 0);
+  $("hijriOffsetSel").onchange = e => {
+    data.settings.hijriOffset = Number(e.target.value || 0);
+    logActivity(`হিজরি তারিখ সমন্বয়: ${e.target.value} দিন`);
+    save();
+    updateClockBadge();
+    toast("হিজরি তারিখ আপডেট হয়েছে");
+  };
+}
+
+// Hook branding, notification badge, and privacy mask into renderAll()
+const _origRenderAll = typeof renderAll === "function" ? renderAll : null;
+if (_origRenderAll) {
+  renderAll = function() {
+    _origRenderAll();
+    applyCustomBranding();
+    updateNotifBadge();
+    applyPrivacyMaskUI();
+    if ($("hijriOffsetSel")) $("hijriOffsetSel").value = String(data.settings.hijriOffset || 0);
+  };
+}
+
+
+if ($("fbLangSel")) {
+  $("fbLangSel").value = data.settings.language || "bn";
+  $("fbLangSel").onchange = e => {
+    const l = e.target.value;
+    data.settings.language = l;
+    logActivity(`ভাষা পরিবর্তন: ${l.toUpperCase()}`);
+    applyLanguage(l);
+    save();
+    renderAll();
+  };
 }
 
 // Init
