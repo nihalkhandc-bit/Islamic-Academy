@@ -88,6 +88,14 @@ h3{font-size:15px;margin:0 0 6px}
 .cloud-box{background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:12px;padding:13px 15px;color:#1e3a8a;line-height:1.65}
 .toolbar{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
 .toolbar input[type="search"],.toolbar input:not([type="date"]):not([type="month"]){flex:1;min-width:170px}
+.stream-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-bottom:16px}
+.stream-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;transition:.15s;box-shadow:0 3px 10px rgba(20,65,42,.04);display:grid;gap:4px}
+.stream-card:hover{border-color:var(--green2);background:#f4faf6}
+.stream-card.active{background:var(--green);border-color:var(--green);color:#fff}
+.stream-card b{font-size:13.5px}
+.stream-card small{font-size:11.5px;color:var(--muted)}
+.stream-card.active small{color:#d8f3e3}
+.stream-icon{font-size:20px;line-height:1.2}
 .subtabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .subtab{padding:8px 14px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:13px;color:#4f6156}
 .subtab.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
@@ -205,6 +213,7 @@ dialog::backdrop{background:#102b1b88}
   <div class="side-label" data-i18n="mainMenu">প্রধান মেনু</div>
   <button class="nav active" data-page="dashboard">▦ <span data-i18n="navDashboard">ড্যাশবোর্ড</span></button>
   <button class="nav" data-page="students">♙ <span data-i18n="navStudents">শিক্ষার্থী</span></button>
+  <button class="nav" id="navStreamsBtn" type="button">◈ <span>শিক্ষাধারা</span></button>
   <button class="nav" data-page="teachers">◈ <span data-i18n="navTeachers">শিক্ষক ও স্টাফ</span></button>
   <button class="nav" data-page="attendance">✓ <span data-i18n="navAttendance">হাজিরা</span></button>
   <button class="nav" data-page="fees">৳ <span data-i18n="navFees">বেতন ও ফি</span></button>
@@ -274,9 +283,12 @@ dialog::backdrop{background:#102b1b88}
         <button class="primary" id="addStudentBtn" data-i18n="addStudent">＋ নতুন শিক্ষার্থী</button>
       </div>
     </div>
+    <div id="streamCards" class="stream-grid"></div>
+    <div id="subTrackCards" class="subtabs hidden"></div>
+    <div id="qawmiDeptCards" class="subtabs hidden" style="margin-top:-6px"></div>
     <div class="toolbar">
       <input type="search" id="studentSearch" data-i18n-placeholder="searchStudent" placeholder="নাম, আইডি, শ্রেণি বা মোবাইল দিয়ে খুঁজুন">
-      <select id="studentFilter"><option value="">সব শিক্ষাধারা</option><option>জেনারেল</option><option>কওমি</option><option>হিফজ</option></select>
+      <select id="studentFilter"><option value="">সব শিক্ষাধারা</option><option value="মাদরাসা">মাদরাসা</option><option value="স্কুল">স্কুল</option><option value="কলেজ">কলেজ</option><option value="ইউনিভার্সিটি">ইউনিভার্সিটি</option></select>
     </div>
     <div class="table-wrap"><table><thead><tr><th data-i18n="thId">আইডি</th><th data-i18n="thName">নাম</th><th data-i18n="thStream">শিক্ষাধারা</th><th data-i18n="thClass">শ্রেণি/জামাত</th><th data-i18n="thFee">মাসিক বেতন</th><th data-i18n="thStatus">অবস্থা</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="studentRows"></tbody></table></div>
     <p id="studentEmpty" class="empty" data-i18n="emptyStudent">কোনো শিক্ষার্থী পাওয়া যায়নি।</p>
@@ -813,7 +825,8 @@ window.addEventListener("popstate", e => {
   go(target, false);
   isHandlingPop = false;
 });
-document.querySelectorAll(".nav").forEach(b => b.onclick = () => go(b.dataset.page));
+document.querySelectorAll(".nav[data-page]").forEach(b => b.onclick = () => go(b.dataset.page));
+if ($("navStreamsBtn")) $("navStreamsBtn").onclick = () => { $("studentFilter").value = ""; selectedSubTrack = ""; selectedClassFilter = ""; go("students"); };
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 $("menuBtn").onclick = () => {
   const open = $("sidebar").classList.toggle("open");
@@ -930,11 +943,106 @@ function studentPhone(rec) {
 }
 
 // ==================== STUDENTS ====================
+const MADRASAH_DEPTS = ["নূরানী বিভাগ", "নাজেরা", "হেফজ বিভাগ", "তাজবিদ", "ইফতা", "কিতাব বিভাগ"];
+const NOORANI_CLASSES = ["শিশু শ্রেণি", "১ম শ্রেণি", "২য় শ্রেণি", "৩য় শ্রেণি", "৪র্থ শ্রেণি", "৫ম শ্রেণি"];
+const QAWMI_JAMATS = [
+  "ইবতেদায়ি", "মুতাফাররিকা", "দাহুম", "নাহুম", "হাশতুম", "হাফতুম",
+  "শাশুম", "পাঞ্জুম", "চাহারুম", "ছিউম", "দউম", "কামালাইন", "দাওরায়ে হাদিস"
+];
+const SCHOOL_PRIMARY_CLASSES = ["শিশু শ্রেণি", "১ম শ্রেণি", "২য় শ্রেণি", "৩য় শ্রেণি", "৪র্থ শ্রেণি", "৫ম শ্রেণি"];
+const SCHOOL_HIGH_CLASSES = ["৬ষ্ঠ শ্রেণি", "৭ম শ্রেণি", "৮ম শ্রেণি", "৯ম শ্রেণি", "১০ম শ্রেণি"];
+const COLLEGE_CLASSES = ["একাদশ শ্রেণি", "দ্বাদশ শ্রেণি"];
+const UNIVERSITY_CLASSES = ["স্নাতক (১ম বর্ষ)", "স্নাতক (২য় বর্ষ)", "স্নাতক (৩য় বর্ষ)", "স্নাতক (৪র্থ বর্ষ)", "স্নাতকোত্তর (মাস্টার্স)"];
+
+const SUB_TRACKS = {
+  "মাদরাসা": MADRASAH_DEPTS,
+  "স্কুল": ["প্রাইমারি স্কুল", "হাই স্কুল"]
+};
+const MAIN_STREAMS = [
+  { key: "", label: "সব শিক্ষাধারা", icon: "◈" },
+  { key: "মাদরাসা", label: "মাদরাসা", icon: "🕌" },
+  { key: "স্কুল", label: "স্কুল", icon: "🏫" },
+  { key: "কলেজ", label: "কলেজ", icon: "🎓" },
+  { key: "ইউনিভার্সিটি", label: "ইউনিভার্সিটি", icon: "🏛" }
+];
+let selectedSubTrack = "";
+let selectedClassFilter = "";
+
+function normalizeMadrasahDept(v) {
+  const d = (v || "").trim();
+  if (d === "নূরানী" || d === "নূরানী বিভাগ") return "নূরানী বিভাগ";
+  if (d === "হিফজ" || d === "হেফজ" || d === "হেফজ বিভাগ") return "হেফজ বিভাগ";
+  if (d === "ইফতা / দাওরা" || d === "ইফতা") return "ইফতা";
+  if (d === "কিতাব / অন্যান্য" || d === "কিতাব বিভাগ") return "কিতাব বিভাগ";
+  if (d === "নাজেরা" || d === "তাজবিদ") return d;
+  return "";
+}
+
+function getClassOptions(main, sub) {
+  if (main === "মাদরাসা") {
+    if (sub === "নূরানী বিভাগ") return NOORANI_CLASSES;
+    if (sub === "কিতাব বিভাগ") return QAWMI_JAMATS;
+    return ["সাধারণ"];
+  }
+  if (main === "স্কুল") {
+    if (sub === "প্রাইমারি স্কুল") return SCHOOL_PRIMARY_CLASSES;
+    if (sub === "হাই স্কুল") return SCHOOL_HIGH_CLASSES;
+    return [...SCHOOL_PRIMARY_CLASSES, ...SCHOOL_HIGH_CLASSES];
+  }
+  if (main === "কলেজ") return COLLEGE_CLASSES;
+  if (main === "ইউনিভার্সিটি") return UNIVERSITY_CLASSES;
+  return [];
+}
+
+function parseStudentStream(s) {
+  const st = (s.stream || "").trim();
+  const sub = (s.subStream || "").trim();
+  const dept = (s.dept || "").trim();
+  if (st === "মাদরাসা") {
+    const resolved = normalizeMadrasahDept(dept) || normalizeMadrasahDept(sub) || (MADRASAH_DEPTS.includes(sub) ? sub : "");
+    return { main: "মাদরাসা", sub: resolved || "কিতাব বিভাগ" };
+  }
+  if (st === "কওমি" || normalizeMadrasahDept(st)) {
+    const resolved = normalizeMadrasahDept(st) || normalizeMadrasahDept(dept) || normalizeMadrasahDept(sub) || "কিতাব বিভাগ";
+    return { main: "মাদরাসা", sub: resolved };
+  }
+  if (st === "আলিয়া") {
+    return { main: "মাদরাসা", sub: normalizeMadrasahDept(dept) || "কিতাব বিভাগ" };
+  }
+  if (st === "স্কুল") {
+    return { main: "স্কুল", sub: sub || "প্রাইমারি স্কুল" };
+  }
+  if (st === "প্রাইমারি স্কুল" || st === "হাই স্কুল") {
+    return { main: "স্কুল", sub: st };
+  }
+  if (st === "কেজি") {
+    return { main: "স্কুল", sub: "প্রাইমারি স্কুল" };
+  }
+  if (st === "কলেজ" || st === "ইউনিভার্সিটি") {
+    return { main: st, sub: "" };
+  }
+  return { main: st || "মাদরাসা", sub: normalizeMadrasahDept(sub) || "" };
+}
+
 function addOrEditStudent(existing = null) {
+  const parsed = existing
+    ? parseStudentStream(existing)
+    : { main: $("studentFilter").value || "মাদরাসা", sub: selectedSubTrack || "" };
+  const initSubOptions = SUB_TRACKS[parsed.main] || ["—"];
+  const initSubVal = SUB_TRACKS[parsed.main]
+    ? (initSubOptions.includes(parsed.sub) ? parsed.sub : initSubOptions[0])
+    : "—";
+  const baseClassOpts = getClassOptions(parsed.main, initSubVal === "—" ? "" : initSubVal);
+  const existingCls = existing?.className || selectedClassFilter || baseClassOpts[0] || "";
+  const initClassOpts = existingCls && !baseClassOpts.includes(existingCls)
+    ? [existingCls, ...baseClassOpts]
+    : baseClassOpts;
+
   openModal(existing ? "শিক্ষার্থীর তথ্য সম্পাদনা" : "নতুন শিক্ষার্থী যোগ করুন", [
     { label: "শিক্ষার্থীর নাম", name: "name", required: true, value: existing?.name || "" },
-    { label: "শিক্ষাধারা", name: "stream", type: "select", options: ["জেনারেল", "কওমি", "হিফজ"], value: existing?.stream || "জেনারেল" },
-    { label: "শ্রেণি / জামাত", name: "className", placeholder: "যেমন: পঞ্চম / নাজেরা", required: true, value: existing?.className || "" },
+    { label: "শিক্ষাধারা", name: "stream", type: "select", options: ["মাদরাসা", "স্কুল", "কলেজ", "ইউনিভার্সিটি"], value: parsed.main },
+    { label: "বিভাগ সমূহ / শাখা", name: "subStream", type: "select", options: initSubOptions, value: initSubVal },
+    { label: "শ্রেণি / জামাত", name: "className", type: "select", options: initClassOpts, value: existingCls },
     { label: "রোল নম্বর", name: "roll", value: existing?.roll || "" },
     { label: "মাসিক বেতন (টাকা)", name: "monthlyFee", type: "number", min: 0, value: existing?.monthlyFee ?? 0 },
     { label: "অভিভাবকের মোবাইল", name: "phone", type: "tel", placeholder: "017XXXXXXXX", value: existing?.phone || "" },
@@ -943,31 +1051,171 @@ function addOrEditStudent(existing = null) {
   ], o => {
     const fee = Number(o.monthlyFee || 0);
     if (fee < 0) { toast("মাসিক বেতন ০ বা তার বেশি হতে হবে"); return false; }
+    const hasSub = Boolean(SUB_TRACKS[o.stream]);
+    const cleanSub = hasSub && o.subStream !== "—" ? o.subStream : "";
+    const clsVal = o.className || (cleanSub || o.stream);
     if (existing) {
-      Object.assign(existing, o, { monthlyFee: fee });
+      Object.assign(existing, o, { subStream: cleanSub, dept: "", className: clsVal, monthlyFee: fee });
       toast("শিক্ষার্থীর তথ্য আপডেট হয়েছে");
     } else {
       const id = "IA-" + new Date().getFullYear() + "-" + String(Date.now()).slice(-6);
-      data.students.push({ id, ...o, monthlyFee: fee, created: today() });
+      data.students.push({ id, ...o, subStream: cleanSub, dept: "", className: clsVal, monthlyFee: fee, created: today() });
       toast("শিক্ষার্থী যোগ হয়েছে");
     }
     save();
     return true;
   });
+
+  const streamSel = document.querySelector('#modalBody select[name="stream"]');
+  const subSel = document.querySelector('#modalBody select[name="subStream"]');
+  const clsSel = document.querySelector('#modalBody select[name="className"]');
+  const subLabel = subSel?.closest("label");
+  const clsLabel = clsSel?.closest("label");
+
+  function syncModalFields() {
+    if (!streamSel || !subSel || !clsSel) return;
+    const main = streamSel.value;
+    const opts = SUB_TRACKS[main];
+    if (opts) {
+      const prevSub = subSel.value;
+      subSel.innerHTML = opts.map(v => `<option value="${esc(v)}" ${v === prevSub ? "selected" : ""}>${esc(v)}</option>`).join("");
+      if (!opts.includes(subSel.value)) subSel.value = opts[0];
+      if (subLabel) {
+        subLabel.classList.remove("hidden");
+        const sp = subLabel.querySelector("span");
+        if (sp) sp.textContent = main === "মাদরাসা" ? "বিভাগ সমূহ" : "স্কুল শাখা";
+      }
+    } else {
+      subSel.innerHTML = `<option value="—" selected>—</option>`;
+      if (subLabel) subLabel.classList.add("hidden");
+    }
+
+    const sub = opts ? subSel.value : "";
+    const clsOpts = getClassOptions(main, sub);
+    const hideCls = main === "মাদরাসা" && !["নূরানী বিভাগ", "কিতাব বিভাগ"].includes(sub);
+    if (clsLabel) {
+      clsLabel.classList.toggle("hidden", hideCls);
+      const sp = clsLabel.querySelector("span");
+      if (sp) {
+        if (main === "মাদরাসা" && sub === "কিতাব বিভাগ") sp.textContent = "কওমি জামাত";
+        else if (main === "কলেজ") sp.textContent = "উচ্চমাধ্যমিক (HSC) শ্রেণি";
+        else if (main === "ইউনিভার্সিটি") sp.textContent = "উচ্চশিক্ষার স্তর";
+        else sp.textContent = "শ্রেণি";
+      }
+    }
+    const prevCls = clsSel.value;
+    clsSel.innerHTML = clsOpts.map(v => `<option value="${esc(v)}" ${v === prevCls ? "selected" : ""}>${esc(v)}</option>`).join("");
+    if (!clsOpts.includes(clsSel.value) && clsOpts.length) clsSel.value = clsOpts[0];
+  }
+
+  if (streamSel) streamSel.onchange = syncModalFields;
+  if (subSel) subSel.onchange = syncModalFields;
+  syncModalFields();
 }
 $("addStudentBtn").onclick = () => addOrEditStudent(null);
 
+function renderStreamCards() {
+  const active = $("studentFilter").value;
+  if (!active) {
+    selectedSubTrack = "";
+    selectedClassFilter = "";
+  }
+  $("streamCards").innerHTML = MAIN_STREAMS.map(st => {
+    const count = data.students.filter(s => !st.key || parseStudentStream(s).main === st.key).length;
+    return `<button type="button" class="stream-card ${active === st.key ? "active" : ""}" data-pick-stream="${esc(st.key)}">
+      <span class="stream-icon">${st.icon}</span>
+      <b>${esc(st.label)}</b>
+      <small>${numBn(count)} জন</small>
+    </button>`;
+  }).join("");
+  document.querySelectorAll("[data-pick-stream]").forEach(btn => {
+    btn.onclick = () => {
+      $("studentFilter").value = btn.dataset.pickStream;
+      selectedSubTrack = "";
+      selectedClassFilter = "";
+      renderStudents();
+    };
+  });
+
+  // Row 2: বিভাগ সমূহ (মাদরাসা) or স্কুল শাখা (স্কুল)
+  const subBox = $("subTrackCards");
+  const clsBox = $("qawmiDeptCards");
+  const tracks = SUB_TRACKS[active];
+  if (tracks) {
+    const mainStudents = data.students.filter(s => parseStudentStream(s).main === active);
+    const allLabel = active === "মাদরাসা" ? "সব বিভাগ" : `সব ${active}`;
+    const items = [{ key: "", label: `${allLabel} (${numBn(mainStudents.length)})` }].concat(
+      tracks.map(t => {
+        const c = mainStudents.filter(s => parseStudentStream(s).sub === t).length;
+        return { key: t, label: `${t} (${numBn(c)})` };
+      })
+    );
+    subBox.innerHTML = items.map(it =>
+      `<button type="button" class="subtab ${selectedSubTrack === it.key ? "active" : ""}" data-subtrack="${esc(it.key)}">${esc(it.label)}</button>`
+    ).join("");
+    subBox.classList.remove("hidden");
+    subBox.querySelectorAll("[data-subtrack]").forEach(b => {
+      b.onclick = () => {
+        selectedSubTrack = b.dataset.subtrack;
+        selectedClassFilter = "";
+        renderStudents();
+      };
+    });
+  } else {
+    subBox.classList.add("hidden");
+  }
+
+  // Row 3: শ্রেণি / জামাত chips
+  let clsList = [];
+  if (active === "মাদরাসা" && selectedSubTrack === "নূরানী বিভাগ") clsList = NOORANI_CLASSES;
+  else if (active === "মাদরাসা" && selectedSubTrack === "কিতাব বিভাগ") clsList = QAWMI_JAMATS;
+  else if (active === "কলেজ") clsList = COLLEGE_CLASSES;
+  else if (active === "ইউনিভার্সিটি") clsList = UNIVERSITY_CLASSES;
+
+  if (clsList.length) {
+    const scoped = data.students.filter(s => {
+      const p = parseStudentStream(s);
+      if (p.main !== active) return false;
+      if (selectedSubTrack && p.sub !== selectedSubTrack) return false;
+      return true;
+    });
+    const cItems = [{ key: "", label: `সব (${numBn(scoped.length)})` }].concat(
+      clsList.map(cl => {
+        const c = scoped.filter(s => s.className === cl).length;
+        return { key: cl, label: `${cl} (${numBn(c)})` };
+      })
+    );
+    clsBox.innerHTML = cItems.map(it =>
+      `<button type="button" class="subtab ${selectedClassFilter === it.key ? "active" : ""}" data-clsfilter="${esc(it.key)}">${esc(it.label)}</button>`
+    ).join("");
+    clsBox.classList.remove("hidden");
+    clsBox.querySelectorAll("[data-clsfilter]").forEach(b => {
+      b.onclick = () => { selectedClassFilter = b.dataset.clsfilter; renderStudents(); };
+    });
+  } else {
+    clsBox.classList.add("hidden");
+  }
+}
+
 function renderStudents() {
+  renderStreamCards();
   const q = $("studentSearch").value.toLowerCase();
   const f = $("studentFilter").value;
-  const rows = data.students.filter(s =>
-    (!f || s.stream === f) && [s.name, s.id, s.className, s.phone || ""].join(" ").toLowerCase().includes(q)
-  );
-  $("studentRows").innerHTML = rows.map(s => `
+  const rows = data.students.filter(s => {
+    const p = parseStudentStream(s);
+    if (f && p.main !== f) return false;
+    if (selectedSubTrack && SUB_TRACKS[f] && p.sub !== selectedSubTrack) return false;
+    if (selectedClassFilter && s.className !== selectedClassFilter) return false;
+    return [s.name, s.id, s.className, p.main, p.sub, s.phone || ""].join(" ").toLowerCase().includes(q);
+  });
+  $("studentRows").innerHTML = rows.map(s => {
+    const p = parseStudentStream(s);
+    const subLine = p.sub || (p.main === "কলেজ" ? "উচ্চমাধ্যমিক (HSC)" : "");
+    return `
     <tr>
       <td>${esc(s.id)}</td>
       <td><b>${esc(s.name)}</b><br><small>${esc(s.phone || "")}</small></td>
-      <td>${esc(s.stream)}</td>
+      <td>${esc(p.main)}${subLine ? `<br><small>${esc(subLine)}</small>` : ""}</td>
       <td>${esc(s.className)} · ${esc(s.roll || "—")}</td>
       <td>${money(s.monthlyFee || 0)}</td>
       <td><span class="tag ${s.status === "নিষ্ক্রিয়" ? "bad" : ""}">${esc(s.status || "সক্রিয়")}</span></td>
@@ -976,7 +1224,8 @@ function renderStudents() {
         <button class="small-btn" data-edit-student="${esc(s.id)}">সম্পাদনা</button>
         <button class="small-btn danger-btn" data-delete-student="${esc(s.id)}">মুছুন</button>
       </div></td>
-    </tr>`).join("");
+    </tr>`;
+  }).join("");
   $("studentEmpty").classList.toggle("hidden", rows.length > 0);
   document.querySelectorAll("[data-edit-student]").forEach(b => b.onclick = () => {
     const s = findStudent(b.dataset.editStudent);
@@ -1000,7 +1249,7 @@ function renderStudents() {
   });
 }
 $("studentSearch").oninput = renderStudents;
-$("studentFilter").onchange = renderStudents;
+$("studentFilter").onchange = () => { selectedSubTrack = ""; selectedClassFilter = ""; renderStudents(); };
 
 // ==================== TEACHERS ====================
 function addOrEditTeacher(existing = null) {
