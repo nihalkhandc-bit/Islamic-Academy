@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#145c3b">
+<meta name="description" content="ইসলামিক একাডেমি প্রতিষ্ঠান ব্যবস্থাপনা অ্যাপ (PWA v2.0)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Islamic Academy">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+:root{
+  --green:#145c3b;--green2:#1e7a50;--ink:#17251d;--muted:#68776e;
+  --line:#e2eae4;--bg:#f4f7f5;--white:#fff;--danger:#b42318;--danger-bg:#fef3f2;
+  --warn-bg:#fff8e8;--warn-line:#f1dfb6;--warn-ink:#6b5627;
+  --blue-bg:#eff6ff;--blue:#1d4ed8;
+  --shadow:0 8px 24px rgba(20,65,42,.06)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali",system-ui,sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:10px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--muted);font-size:11px;display:block}
+.logo{height:38px;width:38px;background:var(--green);border-radius:11px;color:#fff;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.topbar select{width:auto;padding:7px 9px}
+.install-top{background:#eaf4ee;color:var(--green);border-color:#cfe5d7;font-weight:600;padding:7px 11px;font-size:12px;white-space:nowrap}
+.menu-btn{display:none;background:none;border:0;font-size:22px;padding:6px 8px}
+select,input,textarea,button{font:inherit}
+button,select,input,textarea{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+button{cursor:pointer}
+button:hover{filter:brightness(.97)}
+a.small-btn{text-decoration:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.shell{display:flex;min-height:calc(100vh - 66px)}
+aside{width:248px;background:#fff;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;overflow-y:auto}
+[dir=rtl] aside{border-right:0;border-left:1px solid var(--line)}
+.side-label{font-size:11px;color:#93a198;padding:4px 12px 8px}
+.nav{border:0;text-align:left;background:transparent;padding:10px 12px;border-radius:9px;color:#4f6156;display:flex;gap:11px;align-items:center;font-size:13.5px}
+.nav.active,.nav:hover{background:#eaf4ee;color:var(--green);font-weight:700}
+.side-foot{margin-top:auto;color:#96a39b;font-size:11px;padding:14px 10px 4px}
+main{padding:24px;max-width:1520px;width:100%;margin:0 auto}
+.page-title,.welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.title-actions{display:flex;gap:8px;flex-wrap:wrap}
+.eyebrow{color:var(--green2);font-size:11px;font-weight:700;letter-spacing:.08em;margin:0 0 4px}
+h1{font-size:24px;margin:0;font-weight:700}
+h2{font-size:16px;margin:0}
+h3{font-size:15px;margin:0 0 6px}
+.muted,small{color:var(--muted)}
+.welcome p{margin:5px 0 0}
+.date{color:var(--muted);background:#fff;padding:9px 13px;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stat span,.stat small{display:block;color:var(--muted);font-size:12.5px}
+.stat strong{display:block;font-size:24px;color:var(--green);margin:6px 0}
+.stat strong.danger-txt{color:var(--danger)}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick button{background:#f4f8f5;border-color:#e5eee7;text-align:left;padding:12px;font-weight:500;font-size:13px}
+.primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+.secondary{background:#eaf4ee;color:var(--green);border-color:#cce3d4;font-weight:600}
+.danger-btn{color:var(--danger);background:var(--danger-bg);border-color:#fecdca}
+.wa-btn{color:#156d3d;background:#ecfdf3;border-color:#abefc6}
+.link{border:0;color:var(--green);background:transparent;padding:4px}
+.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:11px;padding:12px 14px;color:var(--warn-ink);line-height:1.65;margin-top:14px}
+.backup-banner{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:11px;padding:12px 14px;color:var(--warn-ink);display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.install-box{background:#eef7f1;border:1px solid #c9e4d2;border-radius:12px;padding:13px 15px;color:#17472f;line-height:1.65}
+.cloud-box{background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:12px;padding:13px 15px;color:#1e3a8a;line-height:1.65}
+.toolbar{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.toolbar input[type="search"],.toolbar input:not([type="date"]):not([type="month"]){flex:1;min-width:170px}
+.subtabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.subtab{padding:8px 14px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:13px;color:#4f6156}
+.subtab.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;min-width:660px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+th{background:#f7faf8;color:#5e6e64;font-size:12px}
+td{font-size:13px}
+.actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.empty{color:#849189;text-align:center;padding:22px}
+.tag{display:inline-block;background:#eaf4ee;color:var(--green);padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+.tag.bad{background:var(--danger-bg);color:var(--danger)}
+.tag.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.tag.blue{background:var(--blue-bg);color:var(--blue)}
+.small-btn{padding:5px 9px;font-size:12px}
+.attendance-list{display:grid;gap:8px}
+.attendance-row{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.attendance-row label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:500}
+.attendance-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--green)}
+.progress-wrap{width:110px;background:#e5ece7;border-radius:99px;height:8px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}
+.progress-bar{height:100%;background:var(--green2);border-radius:99px}
+.notice-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:10px}
+.notice-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.notice-card p{margin:6px 0 8px;white-space:pre-line;line-height:1.6}
+.settings-panel{max-width:740px;display:grid;gap:15px}
+.settings-panel label,.field{display:grid;gap:6px;font-weight:600;font-size:13px}
+.settings-panel input,.settings-panel select,.field input,.field select,.field textarea{width:100%;font-weight:400}
+.settings-row{display:flex;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:rgba(16,43,27,.35);z-index:5;display:none}
+.overlay.show{display:block}
+dialog{border:0;border-radius:16px;width:min(560px,calc(100% - 20px));padding:0;box-shadow:0 20px 80px #102b1b44}
+dialog::backdrop{background:#102b1b88}
+.modal-head,.modal-actions{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}
+.modal-actions{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end}
+.icon-btn{font-size:22px;border:0;padding:2px 9px}
+.modal-content{padding:16px 18px;display:grid;gap:12px}
+.modal-actions button,.modal-actions a{min-width:86px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183e2b;color:#fff;padding:10px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s;z-index:40;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+/* Lock Screen */
+#lockScreen{position:fixed;inset:0;background:linear-gradient(150deg,#0f472d,#1e7a50);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-card{background:#fff;border-radius:18px;padding:28px 24px;width:min(360px,100%);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);display:grid;gap:14px}
+.lock-card .logo{margin:0 auto;width:54px;height:54px;font-size:28px}
+.lock-card input{text-align:center;font-size:22px;letter-spacing:8px;padding:12px}
+/* Printable Receipt / Result Card */
+.print-doc{padding:20px;background:#fff;color:#111}
+.print-header{text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:14px}
+.print-header h2{font-size:20px;color:var(--green);margin:0 0 4px}
+.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-bottom:14px}
+.print-doc table{min-width:0;border:1px solid #cbd5cf}
+.print-doc th,.print-doc td{padding:8px 10px;white-space:normal;border:1px solid #d5ddd8}
+.print-foot{display:flex;justify-content:space-between;margin-top:26px;font-size:12px;color:#444}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;position:static!important;width:100%!important;padding:0!important}
+  .no-print{display:none!important}
+}
+@media(max-width:880px){
+  .menu-btn{display:block}
+  aside{position:fixed;z-index:6;top:66px;bottom:0;left:0;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
+  [dir=rtl] aside{left:auto;right:0;transform:translateX(105%)}
+  aside.open{transform:translateX(0)}
+  main{padding:16px 12px 44px}
+  .stats,.stats.three{grid-template-columns:repeat(2,1fr)}
+  .grid-two{grid-template-columns:1fr}
+  h1{font-size:21px}
+}
+@media(max-width:460px){
+  .topbar{padding:0 10px;gap:7px}
+  .brand b{font-size:14px}
+  .brand small{display:none}
+  .stat strong{font-size:20px}
+  .page-title{flex-direction:column;align-items:stretch}
+  .title-actions button{flex:1}
+  .print-grid{grid-template-columns:1fr}
+}
+[dir=rtl] body{font-family:"Noto Naskh Arabic","Noto Sans Bengali",sans-serif}
+[dir=rtl] .nav,[dir=rtl] .quick button,[dir=rtl] th,[dir=rtl] td{text-align:right}
+</style>
+<title>Islamic Academy</title>
+</head>
+<body>
+
+<div id="lockScreen" class="hidden">
+  <div class="lock-card">
+    <div class="logo">✦</div>
+    <h2 id="lockBrand">Islamic Academy</h2>
+    <p class="muted" style="margin:0" data-i18n="lockPrompt">অ্যাপ আনলক করতে PIN লিখুন</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
+    <button class="primary" id="unlockBtn" data-i18n="unlock">আনলক</button>
+    <small id="pinError" style="color:var(--danger)"></small>
+  </div>
+</div>
+
+<div id="printArea" class="hidden"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div><b id="brandName">Islamic Academy</b><small id="brandSub">প্রতিষ্ঠান ব্যবস্থাপনা</small></div>
+  </div>
+  <button class="install-top hidden" id="installTopBtn" type="button">⬇ <span data-i18n="installBtn">ইনস্টল</span></button>
+  <select id="language" aria-label="Language">
+    <option value="bn">বাংলা</option>
+    <option value="en">English</option>
+    <option value="ar">العربية</option>
+  </select>
+</header>
+<div class="overlay" id="overlay"></div>
+
+<div class="shell">
+<aside id="sidebar">
+  <div class="side-label" data-i18n="mainMenu">প্রধান মেনু</div>
+  <button class="nav active" data-page="dashboard">▦ <span data-i18n="navDashboard">ড্যাশবোর্ড</span></button>
+  <button class="nav" data-page="students">♙ <span data-i18n="navStudents">শিক্ষার্থী</span></button>
+  <button class="nav" data-page="teachers">◈ <span data-i18n="navTeachers">শিক্ষক ও স্টাফ</span></button>
+  <button class="nav" data-page="attendance">✓ <span data-i18n="navAttendance">হাজিরা</span></button>
+  <button class="nav" data-page="fees">৳ <span data-i18n="navFees">বেতন ও ফি</span></button>
+  <button class="nav" data-page="accounts">▤ <span data-i18n="navAccounts">আয়-ব্যয় হিসাব</span></button>
+  <button class="nav" data-page="exams">✎ <span data-i18n="navExams">পরীক্ষা ও ফলাফল</span></button>
+  <button class="nav" data-page="quran">۞ <span data-i18n="navQuran">কুরআন ও হিফজ</span></button>
+  <button class="nav" data-page="hostel">⌂ <span data-i18n="navHostel">আবাসিক ও মিল</span></button>
+  <button class="nav" data-page="notices">⚑ <span data-i18n="navNotices">নোটিশ</span></button>
+  <button class="nav" data-page="settings">⚙ <span data-i18n="navSettings">সেটিংস</span></button>
+  <div class="side-foot">PWA সংস্করণ • v2.0</div>
+</aside>
+
+<main id="main">
+  <!-- DASHBOARD -->
+  <section class="page" id="dashboard">
+    <div id="backupBanner" class="backup-banner hidden">
+      <span id="backupBannerText"></span>
+      <button class="primary small-btn" id="quickBackupBtn" type="button" data-i18n="backupNow">এখনই ব্যাকআপ</button>
+    </div>
+    <div class="welcome">
+      <div>
+        <p class="eyebrow" data-i18n="greeting">আসসালামু আলাইকুম</p>
+        <h1 data-i18n="dashTitle">প্রতিষ্ঠানের ড্যাশবোর্ড</h1>
+        <p class="muted" data-i18n="dashSub">আজকের কার্যক্রম এক নজরে দেখুন।</p>
+      </div>
+      <div class="date" id="today"></div>
+    </div>
+    <div class="stats">
+      <article class="stat"><span data-i18n="statStudents">সক্রিয় শিক্ষার্থী</span><strong id="statStudents">০</strong><small data-i18n="statTeachersSub" id="statTeachersSmall">শিক্ষক: ০ জন</small></article>
+      <article class="stat"><span data-i18n="statPresent">আজ উপস্থিত</span><strong id="statPresent">০</strong><small data-i18n="todayAttendance">আজকের হাজিরা</small></article>
+      <article class="stat"><span data-i18n="statPaid">চলতি মাসে আদায়</span><strong id="statPaid">৳০</strong><small data-i18n="feeReceived">মোট ফি জমা</small></article>
+      <article class="stat"><span data-i18n="statDue">মাসিক বকেয়া</span><strong id="statDue" class="danger-txt">৳০</strong><small data-i18n="feeDueHint">চলতি মাসের বেতন</small></article>
+    </div>
+    <div class="grid-two">
+      <article class="panel">
+        <div class="panel-head"><h2 data-i18n="quickActions">দ্রুত কাজ</h2></div>
+        <div class="quick">
+          <button data-go="students" data-i18n="qAddStudent">＋ শিক্ষার্থী ভর্তি</button>
+          <button data-go="attendance" data-i18n="qAttendance">✓ হাজিরা নিন</button>
+          <button data-go="fees" data-i18n="qFee">৳ ফি ও রসিদ</button>
+          <button data-go="accounts" data-i18n="qAccount">▤ আয়-ব্যয় লিখুন</button>
+          <button data-go="exams" data-i18n="qExam">✎ রেজাল্ট কার্ড</button>
+          <button data-go="quran" data-i18n="qQuran">۞ হিফজ আপডেট</button>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h2 data-i18n="recentStudents">সাম্প্রতিক শিক্ষার্থী</h2><button class="link" data-go="students" data-i18n="viewAll">সব দেখুন</button></div>
+        <div id="recentStudents" class="empty">এখনো কোনো শিক্ষার্থী যোগ করা হয়নি।</div>
+      </article>
+    </div>
+    <div class="stats three">
+      <article class="stat"><span data-i18n="accIncome">মোট আয় (ফি সহ)</span><strong id="dashIncome">৳০</strong></article>
+      <article class="stat"><span data-i18n="accExpense">মোট ব্যয়</span><strong id="dashExpense" class="danger-txt">৳০</strong></article>
+      <article class="stat"><span data-i18n="accBalance">নিট ব্যালেন্স</span><strong id="dashBalance">৳০</strong></article>
+    </div>
+    <p class="notice" data-i18n="localNotice">গুরুত্বপূর্ণ: এই অ্যাপে তথ্য আপনার এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। নিয়মিত JSON ব্যাকআপ রাখুন। একাধিক ডিভাইসে রিয়েল-টাইম ব্যবহারের জন্য অনলাইন সার্ভার/ডাটাবেজ (Firebase/Supabase) যুক্ত করতে হবে।</p>
+  </section>
+
+  <!-- STUDENTS -->
+  <section class="page hidden" id="students">
+    <div class="page-title">
+      <div><p class="eyebrow">STUDENT MANAGEMENT</p><h1 data-i18n="studentsTitle">শিক্ষার্থী ব্যবস্থাপনা</h1></div>
+      <div class="title-actions">
+        <button class="primary" id="addStudentBtn" data-i18n="addStudent">＋ নতুন শিক্ষার্থী</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="studentSearch" data-i18n-placeholder="searchStudent" placeholder="নাম, আইডি, শ্রেণি বা মোবাইল দিয়ে খুঁজুন">
+      <select id="studentFilter"><option value="">সব শিক্ষাধারা</option><option>জেনারেল</option><option>কওমি</option><option>হিফজ</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="thId">আইডি</th><th data-i18n="thName">নাম</th><th data-i18n="thStream">শিক্ষাধারা</th><th data-i18n="thClass">শ্রেণি/জামাত</th><th data-i18n="thFee">মাসিক বেতন</th><th data-i18n="thStatus">অবস্থা</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+    <p id="studentEmpty" class="empty" data-i18n="emptyStudent">কোনো শিক্ষার্থী পাওয়া যায়নি।</p>
+  </section>
+
+  <!-- TEACHERS -->
+  <section class="page hidden" id="teachers">
+    <div class="page-title">
+      <div><p class="eyebrow">TEACHERS & STAFF</p><h1 data-i18n="teachersTitle">শিক্ষক ও স্টাফ ব্যবস্থাপনা</h1></div>
+      <button class="primary" id="addTeacherBtn" data-i18n="addTeacher">＋ নতুন শিক্ষক/স্টাফ</button>
+    </div>
+    <div class="subtabs">
+      <button class="subtab active" data-teacher-tab="list" data-i18n="tabList">তালিকা ও বেতন</button>
+      <button class="subtab" data-teacher-tab="att" data-i18n="tabTeacherAtt">দৈনিক হাজিরা</button>
+    </div>
+    <div id="teacherTabList">
+      <div class="table-wrap"><table><thead><tr><th data-i18n="thName">নাম</th><th data-i18n="thRole">পদবি / বিষয়</th><th data-i18n="thPhone">মোবাইল</th><th data-i18n="thSalary">মাসিক বেতন</th><th data-i18n="thStatus">অবস্থা</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="teacherRows"></tbody></table></div>
+      <p id="teacherEmpty" class="empty" data-i18n="emptyTeacher">এখনো কোনো শিক্ষক/স্টাফ যোগ করা হয়নি।</p>
+    </div>
+    <div id="teacherTabAtt" class="hidden">
+      <div class="toolbar">
+        <input type="date" id="teacherAttDate">
+        <button class="primary" id="saveTeacherAtt" data-i18n="saveAttendance">হাজিরা সংরক্ষণ</button>
+      </div>
+      <div id="teacherAttList" class="attendance-list"></div>
+    </div>
+  </section>
+
+  <!-- ATTENDANCE -->
+  <section class="page hidden" id="attendance">
+    <div class="page-title"><div><p class="eyebrow">ATTENDANCE</p><h1 data-i18n="attendanceTitle">হাজিরা ও রিপোর্ট</h1></div></div>
+    <div class="subtabs">
+      <button class="subtab active" data-att-tab="daily" data-i18n="tabDailyAtt">দৈনিক হাজিরা</button>
+      <button class="subtab" data-att-tab="report" data-i18n="tabAttReport">মাসিক রিপোর্ট</button>
+    </div>
+    <div id="attTabDaily">
+      <div class="toolbar">
+        <input type="date" id="attendanceDate">
+        <select id="attendanceClass"><option value="">সব শ্রেণি</option></select>
+        <button class="primary" id="saveAttendance" data-i18n="saveAttendance">হাজিরা সংরক্ষণ</button>
+      </div>
+      <div id="attendanceList" class="attendance-list"></div>
+    </div>
+    <div id="attTabReport" class="hidden">
+      <div class="toolbar">
+        <input type="month" id="attReportMonth">
+        <select id="attReportClass"><option value="">সব শ্রেণি</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="thName">নাম</th><th data-i18n="thClass">শ্রেণি</th><th data-i18n="thPresentDays">উপস্থিত</th><th data-i18n="thAbsentDays">অনুপস্থিত</th><th data-i18n="thRate">উপস্থিতির হার</th><th data-i18n="thAction">যোগাযোগ</th></tr></thead><tbody id="attReportRows"></tbody></table></div>
+      <p id="attReportEmpty" class="empty" data-i18n="emptyAttReport">এই মাসে কোনো হাজিরার তথ্য পাওয়া যায়নি।</p>
+    </div>
+  </section>
+
+  <!-- FEES -->
+  <section class="page hidden" id="fees">
+    <div class="page-title">
+      <div><p class="eyebrow">FEES & PAYMENTS</p><h1 data-i18n="feesTitle">বেতন ও ফি ব্যবস্থাপনা</h1></div>
+      <button class="primary" id="addPaymentBtn" data-i18n="addPayment">＋ ফি জমা</button>
+    </div>
+    <div class="stats three">
+      <article class="stat"><span data-i18n="totalPaid">সর্বমোট আদায়</span><strong id="feeTotal">৳০</strong></article>
+      <article class="stat"><span data-i18n="monthPaid">নির্বাচিত মাসে আদায়</span><strong id="feeMonthTotal">৳০</strong></article>
+      <article class="stat"><span data-i18n="txCount">মোট লেনদেন</span><strong id="feeCount">০</strong></article>
+    </div>
+    <div class="subtabs">
+      <button class="subtab active" data-fee-tab="history" data-i18n="tabPayHistory">জমার তালিকা ও রসিদ</button>
+      <button class="subtab" data-fee-tab="dues" data-i18n="tabDueList">মাসভিত্তিক বকেয়া তালিকা</button>
+    </div>
+    <div id="feeTabHistory">
+      <div class="table-wrap"><table><thead><tr><th data-i18n="thDate">তারিখ</th><th data-i18n="thStudent">শিক্ষার্থী</th><th data-i18n="thCategory">খাত / মাস</th><th data-i18n="thAmount">পরিমাণ</th><th data-i18n="thReceipt">রসিদ</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+      <p id="paymentEmpty" class="empty" data-i18n="emptyPayment">এখনো কোনো ফি জমার তথ্য যোগ করা হয়নি।</p>
+    </div>
+    <div id="feeTabDues" class="hidden">
+      <div class="toolbar">
+        <input type="month" id="dueMonth">
+        <select id="dueFilter"><option value="all">সকল শিক্ষার্থী</option><option value="due">শুধু বকেয়া</option><option value="paid">পরিশোধিত</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="thStudent">শিক্ষার্থী</th><th data-i18n="thClass">শ্রেণি</th><th data-i18n="thFee">মাসিক বেতন</th><th data-i18n="thPaid">জমা</th><th data-i18n="thDue">বকেয়া</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="dueRows"></tbody></table></div>
+      <p id="dueEmpty" class="empty" data-i18n="emptyDue">কোনো সক্রিয় শিক্ষার্থী নেই।</p>
+    </div>
+  </section>
+
+  <!-- ACCOUNTS -->
+  <section class="page hidden" id="accounts">
+    <div class="page-title">
+      <div><p class="eyebrow">INCOME & EXPENSE</p><h1 data-i18n="accountsTitle">দৈনিক আয়-ব্যয় হিসাব খাতা</h1></div>
+      <div class="title-actions">
+        <button class="secondary" id="exportAccountsCsv" type="button">⬇ CSV</button>
+        <button class="primary" id="addAccountBtn" data-i18n="addAccount">＋ আয়/ব্যয় যোগ</button>
+      </div>
+    </div>
+    <div class="stats three">
+      <article class="stat"><span data-i18n="accIncome">মোট আয় (ফি সহ)</span><strong id="accIncomeTotal">৳০</strong></article>
+      <article class="stat"><span data-i18n="accExpense">মোট ব্যয়</span><strong id="accExpenseTotal" class="danger-txt">৳০</strong></article>
+      <article class="stat"><span data-i18n="accBalance">নিট ব্যালেন্স</span><strong id="accBalanceTotal">৳০</strong></article>
+    </div>
+    <div class="toolbar">
+      <input type="month" id="accountMonth">
+      <select id="accountTypeFilter"><option value="">সব ধরন</option><option value="আয়">আয়</option><option value="ব্যয়">ব্যয়</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="thDate">তারিখ</th><th data-i18n="thType">ধরন</th><th data-i18n="thCategory">খাত</th><th data-i18n="thNote">বিবরণ</th><th data-i18n="thAmount">পরিমাণ</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+    <p id="accountEmpty" class="empty" data-i18n="emptyAccount">এই মাসে কোনো আয়-ব্যয়ের এন্ট্রি নেই।</p>
+  </section>
+
+  <!-- EXAMS -->
+  <section class="page hidden" id="exams">
+    <div class="page-title">
+      <div><p class="eyebrow">EXAM & RESULTS</p><h1 data-i18n="examsTitle">পরীক্ষা ও ফলাফল</h1></div>
+      <div class="title-actions">
+        <button class="secondary" id="resultCardBtn" type="button" data-i18n="btnResultCard">▤ রেজাল্ট কার্ড</button>
+        <button class="primary" id="addExamBtn" data-i18n="addExam">＋ নম্বর যোগ</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="thDate">তারিখ</th><th data-i18n="thStudent">শিক্ষার্থী</th><th data-i18n="thExam">পরীক্ষা</th><th data-i18n="thSubject">বিষয়</th><th data-i18n="thMarks">প্রাপ্ত / পূর্ণমান</th><th data-i18n="thGrade">গ্রেড / GPA</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="examRows"></tbody></table></div>
+    <p id="examEmpty" class="empty" data-i18n="emptyExam">এখনো কোনো নম্বর যোগ করা হয়নি।</p>
+  </section>
+
+  <!-- QURAN & HIFZ -->
+  <section class="page hidden" id="quran">
+    <div class="page-title">
+      <div><p class="eyebrow">QURAN & HIFZ</p><h1 data-i18n="quranTitle">কুরআন ও হিফজ অগ্রগতি</h1></div>
+      <button class="primary" id="addQuranBtn" data-i18n="addQuran">＋ অগ্রগতি যোগ</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="thDate">তারিখ</th><th data-i18n="thStudent">শিক্ষার্থী</th><th data-i18n="thSection">বিভাগ</th><th data-i18n="thSabaq">সবক / সবক পারা / আমুখতা</th><th data-i18n="thPara">পারা অগ্রগতি</th><th data-i18n="thRating">মূল্যায়ন</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="quranRows"></tbody></table></div>
+    <p id="quranEmpty" class="empty" data-i18n="emptyQuran">এখনো কোনো অগ্রগতি যোগ করা হয়নি।</p>
+  </section>
+
+  <!-- HOSTEL & MEAL -->
+  <section class="page hidden" id="hostel">
+    <div class="page-title">
+      <div><p class="eyebrow">HOSTEL & MEALS</p><h1 data-i18n="hostelTitle">আবাসিক ও মিল ব্যবস্থাপনা</h1></div>
+      <div class="title-actions">
+        <button class="secondary" id="addLeaveBtn" type="button" data-i18n="addLeave">＋ ছুটি / গেট পাস</button>
+        <button class="primary" id="addHostelBtn" data-i18n="addHostel">＋ আবাসিক ও মিল</button>
+      </div>
+    </div>
+    <h2 style="margin-bottom:10px" data-i18n="hostelAllocHeading">সিট ও খাবার (মিল) হিসাব</h2>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="thStudent">শিক্ষার্থী</th><th data-i18n="thBuilding">ভবন / কক্ষ / সিট</th><th data-i18n="thSeatRent">সিট ভাড়া</th><th data-i18n="thMeals">মিল সংখ্যা × দর</th><th data-i18n="thTotal">মোট খরচ</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="hostelRows"></tbody></table></div>
+    <p id="hostelEmpty" class="empty" data-i18n="emptyHostel">এখনো আবাসিক তথ্য যোগ করা হয়নি।</p>
+
+    <h2 style="margin:18px 0 10px" data-i18n="leaveHeading">ছুটি ও গেট পাস রেকর্ড</h2>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="thStudent">শিক্ষার্থী</th><th data-i18n="thOutDate">যাওয়ার তারিখ</th><th data-i18n="thReturnDate">ফেরার তারিখ</th><th data-i18n="thReason">কারণ</th><th data-i18n="thStatus">অবস্থা</th><th data-i18n="thAction">কাজ</th></tr></thead><tbody id="leaveRows"></tbody></table></div>
+    <p id="leaveEmpty" class="empty" data-i18n="emptyLeave">এখনো কোনো ছুটি বা গেট পাস রেকর্ড নেই।</p>
+  </section>
+
+  <!-- NOTICES -->
+  <section class="page hidden" id="notices">
+    <div class="page-title"><div><p class="eyebrow">ANNOUNCEMENTS</p><h1 data-i18n="noticesTitle">নোটিশ বোর্ড</h1></div><button class="primary" id="addNoticeBtn" data-i18n="addNotice">＋ নতুন নোটিশ</button></div>
+    <div id="noticeList" class="notice-list"></div>
+    <p id="noticeEmpty" class="empty" data-i18n="emptyNotice">এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page hidden" id="settings">
+    <div class="page-title"><div><p class="eyebrow">SETTINGS</p><h1 data-i18n="settingsTitle">প্রতিষ্ঠান সেটিংস</h1></div></div>
+    <article class="panel settings-panel">
+      <label><span data-i18n="instNameLabel">প্রতিষ্ঠানের নাম</span><input id="instituteName" value="Islamic Academy" placeholder="যেমন: আল-নূর ইসলামিক একাডেমি"></label>
+      <label><span data-i18n="instAddrLabel">ঠিকানা ও ফোন (রসিদ ও রেজাল্ট কার্ডের জন্য)</span><input id="instituteAddress" placeholder="যেমন: সদর রোড, কক্সবাজার • ০১৭XXXXXXXX"></label>
+      <label><span data-i18n="defLangLabel">প্রাথমিক ভাষা</span><select id="defaultLanguage"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option></select></label>
+      <button class="primary" id="saveSettings" data-i18n="saveSettings">সেটিংস সংরক্ষণ</button>
+      <hr>
+      <h2 data-i18n="pinTitle">অ্যাপ লক (PIN নিরাপত্তা)</h2>
+      <p class="muted" id="pinStatusText" style="margin:0">বর্তমানে PIN লক বন্ধ আছে।</p>
+      <div class="settings-row">
+        <button class="secondary" id="setPinBtn" type="button" data-i18n="setPin">PIN সেট / পরিবর্তন</button>
+        <button class="danger-btn hidden" id="removePinBtn" type="button" data-i18n="removePin">PIN বন্ধ করুন</button>
+      </div>
+      <hr>
+      <h2 data-i18n="pwaTitle">মোবাইলে অ্যাপ ইনস্টল (PWA)</h2>
+      <div class="install-box">
+        <p id="installStatus" style="margin:0 0 8px">অ্যান্ড্রয়েড (Chrome) থেকে খুললে নিচের বাটন দিয়ে সরাসরি হোম স্ক্রিনে ইনস্টল করুন। আইফোনে (Safari) <b>Share → Add to Home Screen</b> নির্বাচন করুন।</p>
+        <button class="primary hidden" id="installSettingsBtn" type="button">⬇ মোবাইলে অ্যাপ ইনস্টল করুন</button>
+      </div>
+      <hr>
+      <h2 data-i18n="backupTitle">ডেটা ব্যাকআপ ও পুনরুদ্ধার</h2>
+      <p class="muted" id="lastBackupLabel" style="margin:0">শেষ ব্যাকআপ: এখনো নেওয়া হয়নি</p>
+      <div class="settings-row">
+        <button class="primary" id="exportData" type="button" data-i18n="downloadBackup">ব্যাকআপ ডাউনলোড (JSON)</button>
+      </div>
+      <label class="file-label"><span data-i18n="restoreBackup">ব্যাকআপ থেকে পুনরুদ্ধার</span><input type="file" id="importData" accept="application/json"></label>
+      <hr>
+      <h2>অনলাইন সার্ভার ও রোল-ভিত্তিক লগইন (প্রস্তুতি)</h2>
+      <div class="cloud-box">
+        <p style="margin:0 0 8px">একাধিক ফোন/কম্পিউটারে প্রিন্সিপাল, শিক্ষক, হিসাবরক্ষক ও অভিভাবকের জন্য একসাথে ব্যবহার করতে <b>Firebase</b> বা <b>Supabase</b> যুক্ত করতে হয়। এখানে আপনার ক্লাউড প্রোজেক্ট URL সংরক্ষণ করে রাখতে পারবেন (বর্তমানে অফলাইন লোকাল মোডে চলছে)।</p>
+        <label style="color:#1e3a8a">ক্লাউড প্রোজেক্ট URL (ঐচ্ছিক)<input id="cloudUrl" placeholder="https://your-project.supabase.co"></label>
+      </div>
+    </article>
+  </section>
+</main>
+</div>
+
+<dialog id="modal">
+  <form method="dialog" id="modalForm">
+    <div class="modal-head">
+      <h2 id="modalTitle">তথ্য যোগ করুন</h2>
+      <button class="icon-btn" type="button" id="modalClose" aria-label="বন্ধ">×</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions">
+      <button type="button" id="modalCancel">বাতিল</button>
+      <button class="primary" type="submit" id="modalSave">সংরক্ষণ</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const KEY = "islamic_academy_v1";
+const emptyData = {
+  students: [],
+  teachers: [],
+  teacherAttendance: {},
+  attendance: {},
+  payments: [],
+  accounts: [],
+  exams: [],
+  quran: [],
+  hostel: [],
+  leaves: [],
+  notices: [],
+  settings: {
+    name: "Islamic Academy",
+    address: "",
+    language: "bn",
+    pinHash: "",
+    lastBackupDate: "",
+    cloudUrl: ""
+  }
+};
+
+const I18N = {
+  bn: {
+    brandSub: "প্রতিষ্ঠান ব্যবস্থাপনা", installBtn: "ইনস্টল", mainMenu: "প্রধান মেনু",
+    navDashboard: "ড্যাশবোর্ড", navStudents: "শিক্ষার্থী", navTeachers: "শিক্ষক ও স্টাফ",
+    navAttendance: "হাজিরা", navFees: "বেতন ও ফি", navAccounts: "আয়-ব্যয় হিসাব",
+    navExams: "পরীক্ষা ও ফলাফল", navQuran: "কুরআন ও হিফজ", navHostel: "আবাসিক ও মিল",
+    navNotices: "নোটিশ", navSettings: "সেটিংস",
+    greeting: "আসসালামু আলাইকুম", dashTitle: "প্রতিষ্ঠানের ড্যাশবোর্ড", dashSub: "আজকের কার্যক্রম এক নজরে দেখুন।",
+    statStudents: "সক্রিয় শিক্ষার্থী", statPresent: "আজ উপস্থিত", todayAttendance: "আজকের হাজিরা",
+    statPaid: "চলতি মাসে আদায়", feeReceived: "মোট ফি জমা", statDue: "মাসিক বকেয়া", feeDueHint: "চলতি মাসের বেতন",
+    quickActions: "দ্রুত কাজ", qAddStudent: "＋ শিক্ষার্থী ভর্তি", qAttendance: "✓ হাজিরা নিন",
+    qFee: "৳ ফি ও রসিদ", qAccount: "▤ আয়-ব্যয় লিখুন", qExam: "✎ রেজাল্ট কার্ড", qQuran: "۞ হিফজ আপডেট",
+    recentStudents: "সাম্প্রতিক শিক্ষার্থী", viewAll: "সব দেখুন", backupNow: "এখনই ব্যাকআপ",
+    localNotice: "গুরুত্বপূর্ণ: এই অ্যাপে তথ্য আপনার এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। নিয়মিত JSON ব্যাকআপ রাখুন। একাধিক ডিভাইসে রিয়েল-টাইম ব্যবহারের জন্য অনলাইন সার্ভার/ডাটাবেজ (Firebase/Supabase) যুক্ত করতে হবে।",
+    studentsTitle: "শিক্ষার্থী ব্যবস্থাপনা", addStudent: "＋ নতুন শিক্ষার্থী", searchStudent: "নাম, আইডি, শ্রেণি বা মোবাইল দিয়ে খুঁজুন",
+    teachersTitle: "শিক্ষক ও স্টাফ ব্যবস্থাপনা", addTeacher: "＋ নতুন শিক্ষক/স্টাফ", tabList: "তালিকা ও বেতন", tabTeacherAtt: "দৈনিক হাজিরা",
+    attendanceTitle: "হাজিরা ও রিপোর্ট", tabDailyAtt: "দৈনিক হাজিরা", tabAttReport: "মাসিক রিপোর্ট", saveAttendance: "হাজিরা সংরক্ষণ",
+    feesTitle: "বেতন ও ফি ব্যবস্থাপনা", addPayment: "＋ ফি জমা", totalPaid: "সর্বমোট আদায়", monthPaid: "নির্বাচিত মাসে আদায়", txCount: "মোট লেনদেন",
+    tabPayHistory: "জমার তালিকা ও রসিদ", tabDueList: "মাসভিত্তিক বকেয়া তালিকা",
+    accountsTitle: "দৈনিক আয়-ব্যয় হিসাব খাতা", addAccount: "＋ আয়/ব্যয় যোগ", accIncome: "মোট আয় (ফি সহ)", accExpense: "মোট ব্যয়", accBalance: "নিট ব্যালেন্স",
+    examsTitle: "পরীক্ষা ও ফলাফল", addExam: "＋ নম্বর যোগ", btnResultCard: "▤ রেজাল্ট কার্ড",
+    quranTitle: "কুরআন ও হিফজ অগ্রগতি", addQuran: "＋ অগ্রগতি যোগ",
+    hostelTitle: "আবাসিক ও মিল ব্যবস্থাপনা", addHostel: "＋ আবাসিক ও মিল", addLeave: "＋ ছুটি / গেট পাস",
+    hostelAllocHeading: "সিট ও খাবার (মিল) হিসাব", leaveHeading: "ছুটি ও গেট পাস রেকর্ড",
+    noticesTitle: "নোটিশ বোর্ড", addNotice: "＋ নতুন নোটিশ",
+    settingsTitle: "প্রতিষ্ঠান সেটিংস", instNameLabel: "প্রতিষ্ঠানের নাম", instAddrLabel: "ঠিকানা ও ফোন (রসিদ ও রেজাল্ট কার্ডের জন্য)",
+    defLangLabel: "প্রাথমিক ভাষা", saveSettings: "সেটিংস সংরক্ষণ", pinTitle: "অ্যাপ লক (PIN নিরাপত্তা)",
+    setPin: "PIN সেট / পরিবর্তন", removePin: "PIN বন্ধ করুন", pwaTitle: "মোবাইলে অ্যাপ ইনস্টল (PWA)",
+    backupTitle: "ডেটা ব্যাকআপ ও পুনরুদ্ধার", downloadBackup: "ব্যাকআপ ডাউনলোড (JSON)", restoreBackup: "ব্যাকআপ থেকে পুনরুদ্ধার",
+    lockPrompt: "অ্যাপ আনলক করতে PIN লিখুন", unlock: "আনলক",
+    thId: "আইডি", thName: "নাম", thStream: "শিক্ষাধারা", thClass: "শ্রেণি/জামাত", thFee: "মাসিক বেতন", thStatus: "অবস্থা",
+    thAction: "কাজ", thRole: "পদবি / বিষয়", thPhone: "মোবাইল", thSalary: "মাসিক বেতন", thPresentDays: "উপস্থিত",
+    thAbsentDays: "অনুপস্থিত", thRate: "উপস্থিতির হার", thDate: "তারিখ", thStudent: "শিক্ষার্থী", thCategory: "খাত / মাস",
+    thAmount: "পরিমাণ", thReceipt: "রসিদ", thPaid: "জমা", thDue: "বকেয়া", thType: "ধরন", thNote: "বিবরণ",
+    thExam: "পরীক্ষা", thSubject: "বিষয়", thMarks: "প্রাপ্ত / পূর্ণমান", thGrade: "গ্রেড / GPA", thSection: "বিভাগ",
+    thSabaq: "সবক / সবক পারা / আমুখতা", thPara: "পারা অগ্রগতি", thRating: "মূল্যায়ন", thBuilding: "ভবন / কক্ষ / সিট",
+    thSeatRent: "সিট ভাড়া", thMeals: "মিল সংখ্যা × দর", thTotal: "মোট খরচ", thOutDate: "যাওয়ার তারিখ", thReturnDate: "ফেরার তারিখ", thReason: "কারণ",
+    emptyStudent: "কোনো শিক্ষার্থী পাওয়া যায়নি।", emptyTeacher: "এখনো কোনো শিক্ষক/স্টাফ যোগ করা হয়নি।",
+    emptyAttReport: "এই মাসে কোনো হাজিরার তথ্য পাওয়া যায়নি।", emptyPayment: "এখনো কোনো ফি জমার তথ্য যোগ করা হয়নি।",
+    emptyDue: "কোনো সক্রিয় শিক্ষার্থী নেই।", emptyAccount: "এই মাসে কোনো আয়-ব্যয়ের এন্ট্রি নেই।",
+    emptyExam: "এখনো কোনো নম্বর যোগ করা হয়নি।", emptyQuran: "এখনো কোনো অগ্রগতি যোগ করা হয়নি।",
+    emptyHostel: "এখনো আবাসিক তথ্য যোগ করা হয়নি।", emptyLeave: "এখনো কোনো ছুটি বা গেট পাস রেকর্ড নেই।", emptyNotice: "এখনো কোনো নোটিশ প্রকাশ করা হয়নি।"
+  },
+  en: {
+    brandSub: "Institute Management", installBtn: "Install", mainMenu: "Main Menu",
+    navDashboard: "Dashboard", navStudents: "Students", navTeachers: "Teachers & Staff",
+    navAttendance: "Attendance", navFees: "Fees & Dues", navAccounts: "Income & Expense",
+    navExams: "Exams & Results", navQuran: "Quran & Hifz", navHostel: "Hostel & Meals",
+    navNotices: "Notices", navSettings: "Settings",
+    greeting: "Assalamu Alaikum", dashTitle: "Institute Dashboard", dashSub: "Overview of today's activities.",
+    statStudents: "Active Students", statPresent: "Present Today", todayAttendance: "Today's attendance",
+    statPaid: "Collected This Month", feeReceived: "Total fees collected", statDue: "Monthly Due", feeDueHint: "Current month tuition",
+    quickActions: "Quick Actions", qAddStudent: "＋ Admit Student", qAttendance: "✓ Take Attendance",
+    qFee: "৳ Fee & Receipt", qAccount: "▤ Add Entry", qExam: "✎ Result Card", qQuran: "۞ Hifz Update",
+    recentStudents: "Recent Students", viewAll: "View All", backupNow: "Backup Now",
+    localNotice: "Important: Data is stored locally in this browser. Download JSON backups regularly. Use Firebase/Supabase for real-time multi-device sync.",
+    studentsTitle: "Student Management", addStudent: "＋ New Student", searchStudent: "Search by name, ID, class or phone",
+    teachersTitle: "Teachers & Staff", addTeacher: "＋ Add Teacher/Staff", tabList: "List & Salary", tabTeacherAtt: "Daily Attendance",
+    attendanceTitle: "Attendance & Reports", tabDailyAtt: "Daily Attendance", tabAttReport: "Monthly Report", saveAttendance: "Save Attendance",
+    feesTitle: "Fees & Payments", addPayment: "＋ Collect Fee", totalPaid: "Total Collected", monthPaid: "Selected Month", txCount: "Transactions",
+    tabPayHistory: "Payment History & Receipts", tabDueList: "Monthly Due List",
+    accountsTitle: "Income & Expense Ledger", addAccount: "＋ Add Income/Expense", accIncome: "Total Income (incl. fees)", accExpense: "Total Expense", accBalance: "Net Balance",
+    examsTitle: "Exams & Results", addExam: "＋ Add Marks", btnResultCard: "▤ Result Card",
+    quranTitle: "Quran & Hifz Progress", addQuran: "＋ Add Progress",
+    hostelTitle: "Hostel & Meals", addHostel: "＋ Hostel & Meal", addLeave: "＋ Leave / Gate Pass",
+    hostelAllocHeading: "Seat & Meal Billing", leaveHeading: "Leave & Gate Pass Log",
+    noticesTitle: "Notice Board", addNotice: "＋ New Notice",
+    settingsTitle: "Institute Settings", instNameLabel: "Institute Name", instAddrLabel: "Address & Phone (for receipts & marksheets)",
+    defLangLabel: "Default Language", saveSettings: "Save Settings", pinTitle: "App Lock (PIN Security)",
+    setPin: "Set / Change PIN", removePin: "Disable PIN", pwaTitle: "Install Mobile App (PWA)",
+    backupTitle: "Data Backup & Restore", downloadBackup: "Download Backup (JSON)", restoreBackup: "Restore from Backup",
+    lockPrompt: "Enter PIN to unlock app", unlock: "Unlock",
+    thId: "ID", thName: "Name", thStream: "Stream", thClass: "Class", thFee: "Monthly Fee", thStatus: "Status",
+    thAction: "Actions", thRole: "Role / Subject", thPhone: "Phone", thSalary: "Salary", thPresentDays: "Present",
+    thAbsentDays: "Absent", thRate: "Rate", thDate: "Date", thStudent: "Student", thCategory: "Category / Month",
+    thAmount: "Amount", thReceipt: "Receipt", thPaid: "Paid", thDue: "Due", thType: "Type", thNote: "Description",
+    thExam: "Exam", thSubject: "Subject", thMarks: "Marks / Total", thGrade: "Grade / GPA", thSection: "Section",
+    thSabaq: "Sabaq / Sabaq Para / Amukhta", thPara: "Para Progress", thRating: "Rating", thBuilding: "Building / Room / Bed",
+    thSeatRent: "Seat Rent", thMeals: "Meals × Rate", thTotal: "Total", thOutDate: "Out Date", thReturnDate: "Return Date", thReason: "Reason",
+    emptyStudent: "No students found.", emptyTeacher: "No teachers or staff added yet.",
+    emptyAttReport: "No attendance records for this month.", emptyPayment: "No fee payments recorded yet.",
+    emptyDue: "No active students.", emptyAccount: "No income or expense entries for this month.",
+    emptyExam: "No exam marks added yet.", emptyQuran: "No progress entries added yet.",
+    emptyHostel: "No hostel records added yet.", emptyLeave: "No leave or gate pass records yet.", emptyNotice: "No notices published yet."
+  },
+  ar: {
+    brandSub: "إدارة المؤسسة", installBtn: "تثبيت", mainMenu: "القائمة الرئيسية",
+    navDashboard: "لوحة التحكم", navStudents: "الطلاب", navTeachers: "المعلمون والموظفون",
+    navAttendance: "الحضور", navFees: "الرسوم", navAccounts: "الدخل والمصروفات",
+    navExams: "الامتحانات والنتائج", navQuran: "القرآن والحفظ", navHostel: "السكن والوجبات",
+    navNotices: "الإعلانات", navSettings: "الإعدادات",
+    greeting: "السلام عليكم", dashTitle: "لوحة إدارة المؤسسة", dashSub: "نظرة عامة على أنشطة اليوم.",
+    statStudents: "الطلاب النشطون", statPresent: "الحضور اليوم", todayAttendance: "حضور اليوم",
+    statPaid: "تحصيل هذا الشهر", feeReceived: "إجمالي الرسوم", statDue: "المتبقي الشهري", feeDueHint: "رسوم هذا الشهر",
+    quickActions: "إجراءات سريعة", qAddStudent: "＋ إضافة طالب", qAttendance: "✓ تسجيل الحضور",
+    qFee: "৳ الرسوم والإيصال", qAccount: "▤ إضافة قيد", qExam: "✎ بطاقة النتيجة", qQuran: "۞ تحديث الحفظ",
+    recentStudents: "الطلاب الجدد", viewAll: "عرض الكل", backupNow: "نسخ احتياطي الآن",
+    localNotice: "هام: تُحفظ البيانات محلياً في المتصفح. قم بتنزيل نسخة احتياطية JSON بانتظام.",
+    studentsTitle: "إدارة الطلاب", addStudent: "＋ طالب جديد", searchStudent: "ابحث بالاسم أو الرقم أو الصف أو الهاتف",
+    teachersTitle: "المعلمون والموظفون", addTeacher: "＋ إضافة معلم/موظف", tabList: "القائمة والرواتب", tabTeacherAtt: "الحضور اليومي",
+    attendanceTitle: "الحضور والتقارير", tabDailyAtt: "الحضور اليومي", tabAttReport: "التقرير الشهري", saveAttendance: "حفظ الحضور",
+    feesTitle: "الرسوم والمدفوعات", addPayment: "＋ تسجيل دفعة", totalPaid: "الإجمالي", monthPaid: "الشهر المحدد", txCount: "المعاملات",
+    tabPayHistory: "سجل الدفعات والإيصالات", tabDueList: "قائمة المتأخرات الشهرية",
+    accountsTitle: "دفتر الدخل والمصروفات", addAccount: "＋ إضافة دخل/مصروف", accIncome: "إجمالي الدخل", accExpense: "إجمالي المصروفات", accBalance: "الصافي",
+    examsTitle: "الامتحانات والنتائج", addExam: "＋ إضافة درجة", btnResultCard: "▤ بطاقة النتيجة",
+    quranTitle: "تقدم القرآن والحفظ", addQuran: "＋ إضافة تقدم",
+    hostelTitle: "السكن والوجبات", addHostel: "＋ سكن ووجبات", addLeave: "＋ إذن خروج/إجازة",
+    hostelAllocHeading: "حساب الغرف والوجبات", leaveHeading: "سجل الإجازات والخروج",
+    noticesTitle: "لوحة الإعلانات", addNotice: "＋ إعلان جديد",
+    settingsTitle: "إعدادات المؤسسة", instNameLabel: "اسم المؤسسة", instAddrLabel: "العنوان والهاتف",
+    defLangLabel: "اللغة الافتراضية", saveSettings: "حفظ الإعدادات", pinTitle: "قفل التطبيق (PIN)",
+    setPin: "تعيين / تغيير PIN", removePin: "إلغاء PIN", pwaTitle: "تثبيت التطبيق على الجوال",
+    backupTitle: "النسخ الاحتياطي والاستعادة", downloadBackup: "تنزيل نسخة احتياطية", restoreBackup: "استعادة النسخة",
+    lockPrompt: "أدخل رمز PIN لفتح التطبيق", unlock: "فتح",
+    thId: "الرقم", thName: "الاسم", thStream: "المسار", thClass: "الصف", thFee: "الرسوم الشهرية", thStatus: "الحالة",
+    thAction: "إجراء", thRole: "الوظيفة / المادة", thPhone: "الهاتف", thSalary: "الراتب", thPresentDays: "حاضر",
+    thAbsentDays: "غائب", thRate: "النسبة", thDate: "التاريخ", thStudent: "الطالب", thCategory: "البند / الشهر",
+    thAmount: "المبلغ", thReceipt: "إيصال", thPaid: "المدفوع", thDue: "المتبقي", thType: "النوع", thNote: "البيان",
+    thExam: "الامتحان", thSubject: "المادة", thMarks: "الدرجة / الكلي", thGrade: "التقدير / GPA", thSection: "القسم",
+    thSabaq: "السبق / المراجعة", thPara: "تقدم الأجزاء", thRating: "التقييم", thBuilding: "المبنى / الغرفة / السرير",
+    thSeatRent: "إيجار السرير", thMeals: "الوجبات × السعر", thTotal: "الإجمالي", thOutDate: "تاريخ الخروج", thReturnDate: "تاريخ العودة", thReason: "السبب",
+    emptyStudent: "لم يتم العثور على طلاب.", emptyTeacher: "لم يُضف معلمون بعد.",
+    emptyAttReport: "لا توجد سجلات حضور لهذا الشهر.", emptyPayment: "لا توجد مدفوعات بعد.",
+    emptyDue: "لا يوجد طلاب نشطون.", emptyAccount: "لا توجد قيود لهذا الشهر.",
+    emptyExam: "لا توجد درجات بعد.", emptyQuran: "لا توجد سجلات حفظ بعد.",
+    emptyHostel: "لا توجد سجلات سكن بعد.", emptyLeave: "لا توجد سجلات إجازة بعد.", emptyNotice: "لا توجد إعلانات بعد."
+  }
+};
+
+let data = load();
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+    return {
+      ...emptyData,
+      ...raw,
+      settings: { ...emptyData.settings, ...(raw.settings || {}) }
+    };
+  } catch {
+    return structuredClone(emptyData);
+  }
+}
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  renderAll();
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const currentMonth = () => today().slice(0, 7);
+const money = n => "৳" + Number(n || 0).toLocaleString("bn-BD");
+const numBn = n => Number(n || 0).toLocaleString("bn-BD");
+const uid = p => p + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+const cleanPhone = p => String(p || "").replace(/[^\d+]/g, "");
+const waNumber = p => {
+  let d = String(p || "").replace(/\D/g, "");
+  if (d.startsWith("0") && d.length === 11) d = "88" + d;
+  return d;
+};
+
+let toastTimer;
+function toast(t) {
+  $("toast").textContent = t;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
+}
+
+// PIN Hashing (SHA-256 with simple fallback)
+async function hashPin(pin) {
+  try {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("IA:" + pin));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return btoa("IA:" + pin);
+  }
+}
+
+function applyLanguage(lang) {
+  const l = I18N[lang] ? lang : "bn";
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  const dict = I18N[l];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const k = el.dataset.i18nPlaceholder;
+    if (dict[k]) el.placeholder = dict[k];
+  });
+  $("language").value = l;
+  $("defaultLanguage").value = l;
+  const loc = l === "ar" ? "ar-SA" : l === "en" ? "en-GB" : "bn-BD";
+  $("today").textContent = new Date().toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" });
+}
+
+// Grade / GPA helper (Bangladesh 5.00 scale)
+function calcGrade(mark, total) {
+  const pct = total > 0 ? (Number(mark) / Number(total)) * 100 : 0;
+  if (pct >= 80) return { grade: "A+", gpa: 5.0, pct };
+  if (pct >= 70) return { grade: "A", gpa: 4.0, pct };
+  if (pct >= 60) return { grade: "A-", gpa: 3.5, pct };
+  if (pct >= 50) return { grade: "B", gpa: 3.0, pct };
+  if (pct >= 40) return { grade: "C", gpa: 2.0, pct };
+  if (pct >= 33) return { grade: "D", gpa: 1.0, pct };
+  return { grade: "F", gpa: 0.0, pct };
+}
+
+// Sidebar & Navigation
+function closeSidebar() {
+  $("sidebar").classList.remove("open");
+  $("overlay").classList.remove("show");
+}
+function go(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  $(page).classList.remove("hidden");
+  document.querySelectorAll(".nav").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  closeSidebar();
+  renderAll();
+}
+document.querySelectorAll(".nav").forEach(b => b.onclick = () => go(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+$("menuBtn").onclick = () => {
+  const open = $("sidebar").classList.toggle("open");
+  $("overlay").classList.toggle("show", open);
+};
+$("overlay").onclick = closeSidebar;
+
+// Subtabs helper
+function bindSubtabs(attr, panels) {
+  document.querySelectorAll(`[data-${attr}]`).forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(`[data-${attr}]`).forEach(b => b.classList.toggle("active", b === btn));
+      const key = btn.getAttribute(`data-${attr}`);
+      Object.entries(panels).forEach(([k, elId]) => $(elId).classList.toggle("hidden", k !== key));
+      renderAll();
+    };
+  });
+}
+bindSubtabs("teacher-tab", { list: "teacherTabList", att: "teacherTabAtt" });
+bindSubtabs("att-tab", { daily: "attTabDaily", report: "attTabReport" });
+bindSubtabs("fee-tab", { history: "feeTabHistory", dues: "feeTabDues" });
+
+// Default date/month inputs
+$("attendanceDate").value = today();
+$("teacherAttDate").value = today();
+$("attReportMonth").value = currentMonth();
+$("dueMonth").value = currentMonth();
+$("accountMonth").value = currentMonth();
+
+// Modal engine
+let currentModalSave = null;
+function resetModalActions() {
+  $("modalActions").innerHTML = `<button type="button" id="modalCancel">বাতিল</button><button class="primary" type="submit" id="modalSave">সংরক্ষণ</button>`;
+  $("modalCancel").onclick = () => $("modal").close();
+}
+$("modalClose").onclick = () => $("modal").close();
+$("modalForm").onsubmit = e => {
+  e.preventDefault();
+  if (!$("modalForm").reportValidity()) return;
+  const obj = Object.fromEntries(new FormData($("modalForm")).entries());
+  if (currentModalSave && currentModalSave(obj)) $("modal").close();
+};
+
+function openModal(title, fields, onSave) {
+  resetModalActions();
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = '<div class="modal-content">' + fields.map(f => {
+    const val = f.value ?? "";
+    const attrs = [
+      `name="${esc(f.name)}"`,
+      f.required ? "required" : "",
+      f.min !== undefined ? `min="${f.min}"` : "",
+      f.max !== undefined ? `max="${f.max}"` : "",
+      f.step !== undefined ? `step="${f.step}"` : "",
+      f.placeholder ? `placeholder="${esc(f.placeholder)}"` : ""
+    ].filter(Boolean).join(" ");
+    let control = "";
+    if (f.type === "select") {
+      control = `<select ${attrs}>${f.options.map(o => {
+        const optVal = typeof o === "object" ? o.value : o;
+        const optLbl = typeof o === "object" ? o.label : o;
+        return `<option value="${esc(optVal)}" ${String(optVal) === String(val) ? "selected" : ""}>${esc(optLbl)}</option>`;
+      }).join("")}</select>`;
+    } else if (f.type === "textarea") {
+      control = `<textarea ${attrs}>${esc(val)}</textarea>`;
+    } else {
+      control = `<input type="${f.type || "text"}" value="${esc(val)}" ${attrs}>`;
+    }
+    return `<label class="field"><span>${esc(f.label)}</span>${control}</label>`;
+  }).join("") + '</div>';
+  currentModalSave = onSave;
+  $("modal").showModal();
+}
+
+function showPrintable(title, htmlContent, extraButtonsHtml = "") {
+  currentModalSave = null;
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = htmlContent;
+  $("modalActions").innerHTML = `${extraButtonsHtml}<button type="button" id="printDocBtn" class="primary">🖨 প্রিন্ট / PDF</button><button type="button" id="modalClose2">বন্ধ</button>`;
+  $("modalClose2").onclick = () => $("modal").close();
+  $("printDocBtn").onclick = () => {
+    $("printArea").innerHTML = htmlContent;
+    $("printArea").classList.remove("hidden");
+    window.print();
+    setTimeout(() => $("printArea").classList.add("hidden"), 400);
+  };
+  $("modal").showModal();
+}
+
+// Helpers for student lookups
+const studentOptions = () => data.students.map(s => ({ value: s.id, label: `${s.name} (${s.id})` }));
+const findStudent = id => data.students.find(x => x.id === id);
+function studentLabel(rec) {
+  if (rec.studentId) {
+    const s = findStudent(rec.studentId);
+    if (s) return `${s.name} (${s.id})`;
+  }
+  return rec.student || "—";
+}
+function studentPhone(rec) {
+  if (rec.studentId) {
+    const s = findStudent(rec.studentId);
+    if (s?.phone) return s.phone;
+  }
+  return "";
+}
+
+// ==================== STUDENTS ====================
+function addOrEditStudent(existing = null) {
+  openModal(existing ? "শিক্ষার্থীর তথ্য সম্পাদনা" : "নতুন শিক্ষার্থী যোগ করুন", [
+    { label: "শিক্ষার্থীর নাম", name: "name", required: true, value: existing?.name || "" },
+    { label: "শিক্ষাধারা", name: "stream", type: "select", options: ["জেনারেল", "কওমি", "হিফজ"], value: existing?.stream || "জেনারেল" },
+    { label: "শ্রেণি / জামাত", name: "className", placeholder: "যেমন: পঞ্চম / নাজেরা", required: true, value: existing?.className || "" },
+    { label: "রোল নম্বর", name: "roll", value: existing?.roll || "" },
+    { label: "মাসিক বেতন (টাকা)", name: "monthlyFee", type: "number", min: 0, value: existing?.monthlyFee ?? 0 },
+    { label: "অভিভাবকের মোবাইল", name: "phone", type: "tel", placeholder: "017XXXXXXXX", value: existing?.phone || "" },
+    { label: "আবাসিক অবস্থা", name: "residence", type: "select", options: ["অনাবাসিক", "আবাসিক"], value: existing?.residence || "অনাবাসিক" },
+    { label: "অবস্থা", name: "status", type: "select", options: ["সক্রিয়", "নিষ্ক্রিয়"], value: existing?.status || "সক্রিয়" }
+  ], o => {
+    const fee = Number(o.monthlyFee || 0);
+    if (fee < 0) { toast("মাসিক বেতন ০ বা তার বেশি হতে হবে"); return false; }
+    if (existing) {
+      Object.assign(existing, o, { monthlyFee: fee });
+      toast("শিক্ষার্থীর তথ্য আপডেট হয়েছে");
+    } else {
+      const id = "IA-" + new Date().getFullYear() + "-" + String(Date.now()).slice(-6);
+      data.students.push({ id, ...o, monthlyFee: fee, created: today() });
+      toast("শিক্ষার্থী যোগ হয়েছে");
+    }
+    save();
+    return true;
+  });
+}
+$("addStudentBtn").onclick = () => addOrEditStudent(null);
+
+function renderStudents() {
+  const q = $("studentSearch").value.toLowerCase();
+  const f = $("studentFilter").value;
+  const rows = data.students.filter(s =>
+    (!f || s.stream === f) && [s.name, s.id, s.className, s.phone || ""].join(" ").toLowerCase().includes(q)
+  );
+  $("studentRows").innerHTML = rows.map(s => `
+    <tr>
+      <td>${esc(s.id)}</td>
+      <td><b>${esc(s.name)}</b><br><small>${esc(s.phone || "")}</small></td>
+      <td>${esc(s.stream)}</td>
+      <td>${esc(s.className)} · ${esc(s.roll || "—")}</td>
+      <td>${money(s.monthlyFee || 0)}</td>
+      <td><span class="tag ${s.status === "নিষ্ক্রিয়" ? "bad" : ""}">${esc(s.status || "সক্রিয়")}</span></td>
+      <td><div class="actions">
+        ${s.phone ? `<a class="small-btn" href="tel:${esc(cleanPhone(s.phone))}">📞</a>` : ""}
+        <button class="small-btn" data-edit-student="${esc(s.id)}">সম্পাদনা</button>
+        <button class="small-btn danger-btn" data-delete-student="${esc(s.id)}">মুছুন</button>
+      </div></td>
+    </tr>`).join("");
+  $("studentEmpty").classList.toggle("hidden", rows.length > 0);
+  document.querySelectorAll("[data-edit-student]").forEach(b => b.onclick = () => {
+    const s = findStudent(b.dataset.editStudent);
+    if (s) addOrEditStudent(s);
+  });
+  document.querySelectorAll("[data-delete-student]").forEach(b => b.onclick = () => {
+    const id = b.dataset.deleteStudent;
+    const s = findStudent(id);
+    if (!s) return;
+    if (confirm(`"${s.name}" এবং তার সংশ্লিষ্ট সকল রেকর্ড মুছে ফেলবেন?`)) {
+      data.students = data.students.filter(x => x.id !== id);
+      Object.keys(data.attendance).forEach(d => { delete data.attendance[d][id]; });
+      data.payments = data.payments.filter(x => x.studentId !== id && !String(x.student || "").includes(`(${id})`));
+      data.exams = data.exams.filter(x => x.studentId !== id && !String(x.student || "").includes(`(${id})`));
+      data.quran = data.quran.filter(x => x.studentId !== id && !String(x.student || "").includes(`(${id})`));
+      data.hostel = data.hostel.filter(x => x.studentId !== id && !String(x.student || "").includes(`(${id})`));
+      data.leaves = data.leaves.filter(x => x.studentId !== id);
+      save();
+      toast("শিক্ষার্থীর তথ্য মুছে ফেলা হয়েছে");
+    }
+  });
+}
+$("studentSearch").oninput = renderStudents;
+$("studentFilter").onchange = renderStudents;
+
+// ==================== TEACHERS ====================
+function addOrEditTeacher(existing = null) {
+  openModal(existing ? "শিক্ষক/স্টাফ সম্পাদনা" : "নতুন শিক্ষক / স্টাফ", [
+    { label: "নাম", name: "name", required: true, value: existing?.name || "" },
+    { label: "পদবি / বিষয়", name: "role", placeholder: "যেমন: হিফজ শিক্ষক / অফিস সহকারী", required: true, value: existing?.role || "" },
+    { label: "মোবাইল", name: "phone", type: "tel", value: existing?.phone || "" },
+    { label: "মাসিক বেতন (টাকা)", name: "salary", type: "number", min: 0, value: existing?.salary ?? 0 },
+    { label: "অবস্থা", name: "status", type: "select", options: ["সক্রিয়", "নিষ্ক্রিয়"], value: existing?.status || "সক্রিয়" }
+  ], o => {
+    const sal = Number(o.salary || 0);
+    if (existing) {
+      Object.assign(existing, o, { salary: sal });
+      toast("তথ্য আপডেট হয়েছে");
+    } else {
+      data.teachers.push({ id: uid("T"), ...o, salary: sal, created: today() });
+      toast("শিক্ষক/স্টাফ যোগ হয়েছে");
+    }
+    save();
+    return true;
+  });
+}
+$("addTeacherBtn").onclick = () => addOrEditTeacher(null);
+
+function renderTeachers() {
+  $("teacherRows").innerHTML = data.teachers.map(t => `
+    <tr>
+      <td><b>${esc(t.name)}</b></td>
+      <td>${esc(t.role)}</td>
+      <td>${esc(t.phone || "—")}</td>
+      <td>${money(t.salary || 0)}</td>
+      <td><span class="tag ${t.status === "নিষ্ক্রিয়" ? "bad" : ""}">${esc(t.status || "সক্রিয়")}</span></td>
+      <td><div class="actions">
+        ${t.phone ? `<a class="small-btn" href="tel:${esc(cleanPhone(t.phone))}">📞</a>` : ""}
+        <button class="small-btn secondary" data-pay-teacher="${esc(t.id)}">বেতন দিন</button>
+        <button class="small-btn" data-edit-teacher="${esc(t.id)}">সম্পাদনা</button>
+        <button class="small-btn danger-btn" data-del-teacher="${esc(t.id)}">মুছুন</button>
+      </div></td>
+    </tr>`).join("");
+  $("teacherEmpty").classList.toggle("hidden", data.teachers.length > 0);
+  document.querySelectorAll("[data-edit-teacher]").forEach(b => b.onclick = () => {
+    const t = data.teachers.find(x => x.id === b.dataset.editTeacher);
+    if (t) addOrEditTeacher(t);
+  });
+  document.querySelectorAll("[data-pay-teacher]").forEach(b => b.onclick = () => {
+    const t = data.teachers.find(x => x.id === b.dataset.payTeacher);
+    if (!t) return;
+    openModal("শিক্ষক/স্টাফ বেতন পরিশোধ", [
+      { label: "পরিমাণ (টাকা)", name: "amount", type: "number", min: 1, value: t.salary || 0, required: true },
+      { label: "মাস / বিবরণ", name: "note", value: `${t.name} - ${currentMonth()} বেতন`, required: true },
+      { label: "তারিখ", name: "date", type: "date", value: today(), required: true }
+    ], o => {
+      data.accounts.push({ id: uid("A"), date: o.date || today(), type: "ব্যয়", category: "শিক্ষক বেতন", note: o.note, amount: Number(o.amount) });
+      save();
+      toast("বেতন ব্যয় হিসেবে হিসাব খাতায় যোগ হয়েছে");
+      return true;
+    });
+  });
+  document.querySelectorAll("[data-del-teacher]").forEach(b => b.onclick = () => {
+    if (confirm("এই শিক্ষক/স্টাফের তথ্য মুছে ফেলবেন?")) {
+      const id = b.dataset.delTeacher;
+      data.teachers = data.teachers.filter(x => x.id !== id);
+      Object.keys(data.teacherAttendance).forEach(d => { delete data.teacherAttendance[d][id]; });
+      save();
+      toast("মুছে ফেলা হয়েছে");
+    }
+  });
+
+  // Teacher attendance
+  const td = $("teacherAttDate").value || today();
+  const activeT = data.teachers.filter(t => (t.status || "সক্রিয়") === "সক্রিয়");
+  $("teacherAttList").innerHTML = activeT.map(t => {
+    const v = data.teacherAttendance[td]?.[t.id] ?? true;
+    return `<div class="attendance-row"><span><b>${esc(t.name)}</b><br><small>${esc(t.role)}</small></span><label><input type="checkbox" data-tatt="${esc(t.id)}" ${v ? "checked" : ""}> উপস্থিত</label></div>`;
+  }).join("") || '<p class="empty">আগে সক্রিয় শিক্ষক/স্টাফ যোগ করুন।</p>';
+}
+$("teacherAttDate").onchange = renderTeachers;
+$("saveTeacherAtt").onclick = () => {
+  const d = $("teacherAttDate").value || today();
+  const boxes = document.querySelectorAll("[data-tatt]");
+  if (!boxes.length) { toast("সংরক্ষণ করার মতো শিক্ষক নেই"); return; }
+  data.teacherAttendance[d] = data.teacherAttendance[d] || {};
+  boxes.forEach(c => data.teacherAttendance[d][c.dataset.tatt] = c.checked);
+  save();
+  toast("শিক্ষকদের হাজিরা সংরক্ষিত হয়েছে");
+};
+
+// ==================== ATTENDANCE & REPORT ====================
+function renderAttendance() {
+  const cls = $("attendanceClass").value;
+  const dt = $("attendanceDate").value || today();
+  const list = data.students.filter(s => (!cls || s.className === cls) && (s.status || "সক্রিয়") === "সক্রিয়");
+  $("attendanceList").innerHTML = list.map(s => {
+    const v = data.attendance[dt]?.[s.id] ?? true;
+    const smsMsg = encodeURIComponent(`আসসালামু আলাইকুম। ${data.settings.name || "Islamic Academy"}-এ আজ (${dt}) শিক্ষার্থী ${s.name} অনুপস্থিত ছিল।`);
+    return `<div class="attendance-row">
+      <span><b>${esc(s.name)}</b><br><small>${esc(s.className)} · ${esc(s.id)}</small></span>
+      <div class="actions">
+        ${s.phone ? `<a class="small-btn" href="tel:${esc(cleanPhone(s.phone))}" title="কল">📞</a><a class="small-btn" href="sms:${esc(cleanPhone(s.phone))}?body=${smsMsg}" title="SMS">✉</a>` : ""}
+        <label><input type="checkbox" data-att="${esc(s.id)}" ${v ? "checked" : ""}> উপস্থিত</label>
+      </div>
+    </div>`;
+  }).join("") || '<p class="empty">আগে সক্রিয় শিক্ষার্থী যোগ করুন।</p>';
+
+  // Monthly Attendance Report
+  const rm = $("attReportMonth").value || currentMonth();
+  const rcls = $("attReportClass").value;
+  const datesInMonth = Object.keys(data.attendance).filter(d => d.startsWith(rm));
+  const rStudents = data.students.filter(s => (!rcls || s.className === rcls) && (s.status || "সক্রিয়") === "সক্রিয়");
+  const reportRows = rStudents.map(s => {
+    let present = 0, absent = 0;
+    datesInMonth.forEach(d => {
+      if (s.id in (data.attendance[d] || {})) {
+        if (data.attendance[d][s.id]) present++; else absent++;
+      }
+    });
+    const total = present + absent;
+    const pct = total ? Math.round((present / total) * 100) : 0;
+    const smsBody = encodeURIComponent(`আসসালামু আলাইকুম। ${rm} মাসে ${s.name}-এর উপস্থিতি: ${present} দিন, অনুপস্থিতি: ${absent} দিন (${pct}%)।`);
+    return { s, present, absent, total, pct, smsBody };
+  });
+  $("attReportRows").innerHTML = reportRows.map(r => `
+    <tr>
+      <td><b>${esc(r.s.name)}</b><br><small>${esc(r.s.id)}</small></td>
+      <td>${esc(r.s.className)}</td>
+      <td>${numBn(r.present)}</td>
+      <td>${numBn(r.absent)}</td>
+      <td>${r.total ? `<span class="tag ${r.pct < 75 ? "bad" : ""}">${numBn(r.pct)}%</span>` : "—"}</td>
+      <td><div class="actions">
+        ${r.s.phone ? `<a class="small-btn" href="tel:${esc(cleanPhone(r.s.phone))}">📞 কল</a><a class="small-btn" href="sms:${esc(cleanPhone(r.s.phone))}?body=${r.smsBody}">✉ SMS</a>` : "<small class='muted'>নম্বর নেই</small>"}
+      </div></td>
+    </tr>`).join("");
+  $("attReportEmpty").classList.toggle("hidden", reportRows.length > 0 && datesInMonth.length > 0);
+}
+$("attendanceDate").onchange = renderAttendance;
+$("attendanceClass").onchange = renderAttendance;
+$("attReportMonth").onchange = renderAttendance;
+$("attReportClass").onchange = renderAttendance;
+$("saveAttendance").onclick = () => {
+  const d = $("attendanceDate").value || today();
+  const boxes = document.querySelectorAll("[data-att]");
+  if (!boxes.length) { toast("সংরক্ষণ করার মতো শিক্ষার্থী নেই"); return; }
+  data.attendance[d] = data.attendance[d] || {};
+  boxes.forEach(c => data.attendance[d][c.dataset.att] = c.checked);
+  save();
+  toast("হাজিরা সংরক্ষণ হয়েছে");
+};
+
+// ==================== FEES, RECEIPT & DUES ====================
+function openPaymentModal(preselectStudentId = "", preselectKind = "মাসিক বেতন", preselectAmount = "", preselectMonth = "") {
+  if (!data.students.length) { toast("আগে শিক্ষার্থী যোগ করুন"); return; }
+  openModal("ফি জমা (অফলাইন)", [
+    { label: "শিক্ষার্থী", name: "studentId", type: "select", options: studentOptions(), value: preselectStudentId, required: true },
+    { label: "ফি-এর খাত", name: "kind", type: "select", options: ["মাসিক বেতন", "ভর্তি ফি", "পরীক্ষার ফি", "আবাসিক ফি", "খাবার ফি", "অন্যান্য"], value: preselectKind },
+    { label: "প্রযোজ্য মাস (YYYY-MM)", name: "forMonth", type: "month", value: preselectMonth || currentMonth(), required: true },
+    { label: "পরিমাণ (টাকা)", name: "amount", type: "number", min: 1, value: preselectAmount, required: true },
+    { label: "জমার ধরন", name: "method", type: "select", options: ["নগদ", "অফলাইন ব্যাংক জমা"] },
+    { label: "তারিখ", name: "date", type: "date", value: today(), required: true }
+  ], o => {
+    const amount = Number(o.amount);
+    if (!Number.isFinite(amount) || amount <= 0) { toast("সঠিক পরিমাণ (০-এর বেশি) লিখুন"); return false; }
+    const s = findStudent(o.studentId);
+    const rec = {
+      id: uid("P"),
+      studentId: o.studentId,
+      student: s ? `${s.name} (${s.id})` : o.studentId,
+      kind: o.kind,
+      forMonth: o.forMonth || (o.date || today()).slice(0, 7),
+      amount,
+      method: o.method,
+      date: o.date || today(),
+      receipt: "R-" + String(Date.now()).slice(-7)
+    };
+    data.payments.push(rec);
+    save();
+    toast("ফি জমার হিসাব সংরক্ষিত");
+    return true;
+  });
+}
+$("addPaymentBtn").onclick = () => openPaymentModal();
+
+function openReceiptModal(p) {
+  const name = data.settings.name || "Islamic Academy";
+  const addr = data.settings.address || "";
+  const stLabel = studentLabel(p);
+  const ph = studentPhone(p);
+  const waMsg = encodeURIComponent(
+    `*${name}*\nটাকা জমার রসিদ: ${p.receipt}\nতারিখ: ${p.date}\nশিক্ষার্থী: ${stLabel}\nখাত: ${p.kind} (${p.forMonth || p.date.slice(0, 7)})\nপরিমাণ: ৳${p.amount}\nমাধ্যম: ${p.method}\nজাযাকাল্লাহু খাইরান।`
+  );
+  const waBtn = `<a class="small-btn wa-btn" target="_blank" rel="noopener" href="https://wa.me/${ph ? waNumber(ph) : ""}?text=${waMsg}">WhatsApp শেয়ার</a>`;
+  const html = `
+    <div class="print-doc">
+      <div class="print-header">
+        <h2>${esc(name)}</h2>
+        ${addr ? `<small>${esc(addr)}</small>` : ""}
+        <div style="margin-top:6px;font-weight:700">ফি জমার রসিদ (Money Receipt)</div>
+      </div>
+      <div class="print-grid">
+        <div><b>রসিদ নং:</b> ${esc(p.receipt)}</div>
+        <div><b>তারিখ:</b> ${esc(p.date)}</div>
+        <div><b>শিক্ষার্থী:</b> ${esc(stLabel)}</div>
+        <div><b>মাধ্যম:</b> ${esc(p.method)}</div>
+      </div>
+      <table>
+        <thead><tr><th>বিবরণ / খাত</th><th>মাস</th><th>পরিমাণ</th></tr></thead>
+        <tbody>
+          <tr><td>${esc(p.kind)}</td><td>${esc(p.forMonth || String(p.date).slice(0, 7))}</td><td><b>${money(p.amount)}</b></td></tr>
+        </tbody>
+      </table>
+      <div class="print-foot"><span>প্রদানকারীর স্বাক্ষর</span><span>আদায়কারীর স্বাক্ষর</span></div>
+    </div>`;
+  showPrintable(`রসিদ — ${p.receipt}`, html, waBtn);
+}
+
+function renderFees() {
+  const dm = $("dueMonth").value || currentMonth();
+  const totalPaid = data.payments.reduce((a, p) => a + Number(p.amount || 0), 0);
+  const monthPaid = data.payments
+    .filter(p => (p.forMonth || String(p.date || "").slice(0, 7)) === dm)
+    .reduce((a, p) => a + Number(p.amount || 0), 0);
+  $("feeTotal").textContent = money(totalPaid);
+  $("feeMonthTotal").textContent = money(monthPaid);
+  $("feeCount").textContent = numBn(data.payments.length);
+
+  $("paymentRows").innerHTML = data.payments.slice().reverse().map((p, revIdx) => {
+    const idx = data.payments.length - 1 - revIdx;
+    return `<tr>
+      <td>${esc(p.date)}</td>
+      <td>${esc(studentLabel(p))}</td>
+      <td>${esc(p.kind)} <small class="muted">(${esc(p.forMonth || String(p.date).slice(0, 7))})</small></td>
+      <td><b>${money(p.amount)}</b></td>
+      <td>${esc(p.receipt)}</td>
+      <td><div class="actions">
+        <button class="small-btn secondary" data-receipt="${idx}">রসিদ</button>
+        <button class="small-btn danger-btn" data-del-payment="${idx}">মুছুন</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+  $("paymentEmpty").classList.toggle("hidden", data.payments.length > 0);
+  document.querySelectorAll("[data-receipt]").forEach(b => b.onclick = () => {
+    const p = data.payments[Number(b.dataset.receipt)];
+    if (p) openReceiptModal(p);
+  });
+  document.querySelectorAll("[data-del-payment]").forEach(b => b.onclick = () => {
+    if (confirm("এই পেমেন্ট রেকর্ডটি মুছে ফেলবেন?")) {
+      data.payments.splice(Number(b.dataset.delPayment), 1);
+      save();
+      toast("পেমেন্ট মুছে ফেলা হয়েছে");
+    }
+  });
+
+  // Monthly Due List
+  const filter = $("dueFilter").value;
+  const active = data.students.filter(s => (s.status || "সক্রিয়") === "সক্রিয়");
+  const dueRows = active.map(s => {
+    const expected = Number(s.monthlyFee || 0);
+    const paid = data.payments
+      .filter(p => p.kind === "মাসিক বেতন" && (p.forMonth || String(p.date || "").slice(0, 7)) === dm && (p.studentId === s.id || String(p.student || "").includes(`(${s.id})`)))
+      .reduce((a, p) => a + Number(p.amount || 0), 0);
+    const due = Math.max(0, expected - paid);
+    return { s, expected, paid, due };
+  }).filter(r => filter === "all" || (filter === "due" && r.due > 0) || (filter === "paid" && r.due === 0));
+
+  $("dueRows").innerHTML = dueRows.map(r => {
+    const msg = encodeURIComponent(`আসসালামু আলাইকুম। ${data.settings.name || "Islamic Academy"}-এ ${dm} মাসের ${r.s.name}-এর মাসিক বেতন বকেয়া: ৳${r.due}। অনুগ্রহ করে পরিশোধ করবেন।`);
+    return `<tr>
+      <td><b>${esc(r.s.name)}</b><br><small>${esc(r.s.id)}</small></td>
+      <td>${esc(r.s.className)}</td>
+      <td>${money(r.expected)}</td>
+      <td>${money(r.paid)}</td>
+      <td>${r.due > 0 ? `<span class="tag bad">${money(r.due)}</span>` : `<span class="tag">পরিশোধিত</span>`}</td>
+      <td><div class="actions">
+        ${r.due > 0 ? `<button class="small-btn primary" data-collect-due="${esc(r.s.id)}" data-due-amt="${r.due}">ফি নিন</button>` : ""}
+        ${r.due > 0 && r.s.phone ? `<a class="small-btn wa-btn" target="_blank" rel="noopener" href="https://wa.me/${waNumber(r.s.phone)}?text=${msg}">WA</a>` : ""}
+      </div></td>
+    </tr>`;
+  }).join("");
+  $("dueEmpty").classList.toggle("hidden", dueRows.length > 0);
+  document.querySelectorAll("[data-collect-due]").forEach(b => b.onclick = () => {
+    openPaymentModal(b.dataset.collectDue, "মাসিক বেতন", b.dataset.dueAmt, dm);
+  });
+}
+$("dueMonth").onchange = renderFees;
+$("dueFilter").onchange = renderFees;
+
+// ==================== ACCOUNTS (INCOME & EXPENSE) ====================
+$("addAccountBtn").onclick = () => openModal("আয় / ব্যয় এন্ট্রি যোগ", [
+  { label: "ধরন", name: "type", type: "select", options: ["আয়", "ব্যয়"] },
+  { label: "খাত", name: "category", type: "select", options: ["অনুদান", "যাকাত ফান্ড", "শিক্ষক বেতন", "বিদ্যুৎ ও পানি বিল", "বাজার ও খাবার", "ভাড়া", "মেরামত", "অন্যান্য"] },
+  { label: "পরিমাণ (টাকা)", name: "amount", type: "number", min: 1, required: true },
+  { label: "বিবরণ", name: "note", placeholder: "সংক্ষিপ্ত বিবরণ", required: true },
+  { label: "তারিখ", name: "date", type: "date", value: today(), required: true }
+], o => {
+  data.accounts.push({ id: uid("A"), date: o.date || today(), type: o.type, category: o.category, note: o.note, amount: Number(o.amount) });
+  save();
+  toast("হিসাব খাতায় সংরক্ষিত হয়েছে");
+  return true;
+});
+
+function renderAccounts() {
+  const am = $("accountMonth").value || currentMonth();
+  const tf = $("accountTypeFilter").value;
+  const feeIncomeAll = data.payments.reduce((a, p) => a + Number(p.amount || 0), 0);
+  const manualIncomeAll = data.accounts.filter(x => x.type === "আয়").reduce((a, x) => a + Number(x.amount || 0), 0);
+  const expenseAll = data.accounts.filter(x => x.type === "ব্যয়").reduce((a, x) => a + Number(x.amount || 0), 0);
+  const totalIncome = feeIncomeAll + manualIncomeAll;
+  const balance = totalIncome - expenseAll;
+
+  $("accIncomeTotal").textContent = money(totalIncome);
+  $("accExpenseTotal").textContent = money(expenseAll);
+  $("accBalanceTotal").textContent = money(balance);
+  $("dashIncome").textContent = money(totalIncome);
+  $("dashExpense").textContent = money(expenseAll);
+  $("dashBalance").textContent = money(balance);
+
+  const feeRowsMonth = data.payments
+    .filter(p => String(p.date || "").startsWith(am))
+    .map(p => ({ date: p.date, type: "আয়", category: "ফি আদায়", note: `${studentLabel(p)} (${p.kind})`, amount: p.amount, locked: true }));
+  const manualRowsMonth = data.accounts
+    .filter(x => String(x.date || "").startsWith(am))
+    .map((x, idx) => ({ ...x, origId: x.id, locked: false }));
+  const combined = [...feeRowsMonth, ...manualRowsMonth]
+    .filter(x => !tf || x.type === tf)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  $("accountRows").innerHTML = combined.map(x => `
+    <tr>
+      <td>${esc(x.date)}</td>
+      <td><span class="tag ${x.type === "ব্যয়" ? "bad" : ""}">${esc(x.type)}</span></td>
+      <td>${esc(x.category)}</td>
+      <td>${esc(x.note)}</td>
+      <td><b>${money(x.amount)}</b></td>
+      <td>${x.locked ? `<small class="muted">ফি থেকে</small>` : `<button class="small-btn danger-btn" data-del-acc="${esc(x.origId)}">মুছুন</button>`}</td>
+    </tr>`).join("");
+  $("accountEmpty").classList.toggle("hidden", combined.length > 0);
+  document.querySelectorAll("[data-del-acc]").forEach(b => b.onclick = () => {
+    if (confirm("এই হিসাব এন্ট্রিটি মুছে ফেলবেন?")) {
+      data.accounts = data.accounts.filter(x => x.id !== b.dataset.delAcc);
+      save();
+      toast("হিসাব মুছে ফেলা হয়েছে");
+    }
+  });
+}
+$("accountMonth").onchange = renderAccounts;
+$("accountTypeFilter").onchange = renderAccounts;
+
+$("exportAccountsCsv").onclick = () => {
+  const rows = [["তারিখ", "ধরন", "খাত", "বিবরণ", "পরিমাণ"]];
+  data.payments.forEach(p => rows.push([p.date, "আয়", "ফি আদায়", `${studentLabel(p)} - ${p.kind}`, p.amount]));
+  data.accounts.forEach(a => rows.push([a.date, a.type, a.category, a.note, a.amount]));
+  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = `islamic-academy-accounts-${today()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("CSV ডাউনলোড হয়েছে");
+};
+
+// ==================== EXAMS & RESULT CARD ====================
+$("addExamBtn").onclick = () => {
+  if (!data.students.length) { toast("আগে শিক্ষার্থী যোগ করুন"); return; }
+  openModal("পরীক্ষার নম্বর যোগ", [
+    { label: "শিক্ষার্থী", name: "studentId", type: "select", options: studentOptions(), required: true },
+    { label: "পরীক্ষা", name: "exam", placeholder: "অর্ধবার্ষিক পরীক্ষা", required: true },
+    { label: "বিষয়", name: "subject", required: true },
+    { label: "প্রাপ্ত নম্বর", name: "mark", type: "number", min: 0, required: true },
+    { label: "পূর্ণমান", name: "total", type: "number", min: 1, value: 100, required: true }
+  ], o => {
+    const mark = Number(o.mark), total = Number(o.total);
+    if (total <= 0) { toast("পূর্ণমান ০-এর বেশি হতে হবে"); return false; }
+    if (mark < 0 || mark > total) { toast("প্রাপ্ত নম্বর ০ থেকে পূর্ণমানের মধ্যে হতে হবে"); return false; }
+    const s = findStudent(o.studentId);
+    data.exams.push({ id: uid("E"), studentId: o.studentId, student: s ? `${s.name} (${s.id})` : o.studentId, exam: o.exam, subject: o.subject, mark, total, date: today() });
+    save();
+    toast("নম্বর যোগ হয়েছে");
+    return true;
+  });
+};
+
+$("resultCardBtn").onclick = () => {
+  if (!data.exams.length) { toast("আগে পরীক্ষার নম্বর যোগ করুন"); return; }
+  const examNames = [...new Set(data.exams.map(e => e.exam))];
+  openModal("রেজাল্ট কার্ড তৈরি করুন", [
+    { label: "শিক্ষার্থী", name: "studentId", type: "select", options: studentOptions(), required: true },
+    { label: "পরীক্ষা", name: "exam", type: "select", options: examNames, required: true }
+  ], o => {
+    const s = findStudent(o.studentId);
+    const items = data.exams.filter(x => (x.studentId === o.studentId || String(x.student || "").includes(`(${o.studentId})`)) && x.exam === o.exam);
+    if (!items.length) { toast("এই শিক্ষার্থীর জন্য উক্ত পরীক্ষার নম্বর নেই"); return false; }
+    const sumMark = items.reduce((a, x) => a + Number(x.mark), 0);
+    const sumTotal = items.reduce((a, x) => a + Number(x.total), 0);
+    const hasFail = items.some(x => calcGrade(x.mark, x.total).grade === "F");
+    const avgGpa = hasFail ? 0 : (items.reduce((a, x) => a + calcGrade(x.mark, x.total).gpa, 0) / items.length);
+    const overall = hasFail ? { grade: "F" } : calcGrade(sumMark, sumTotal);
+    const html = `
+      <div class="print-doc">
+        <div class="print-header">
+          <h2>${esc(data.settings.name || "Islamic Academy")}</h2>
+          ${data.settings.address ? `<small>${esc(data.settings.address)}</small>` : ""}
+          <div style="margin-top:6px;font-weight:700">একাডেমিক ট্রান্সক্রিপ্ট / রেজাল্ট কার্ড</div>
+        </div>
+        <div class="print-grid">
+          <div><b>শিক্ষার্থী:</b> ${esc(s ? s.name : o.studentId)}</div>
+          <div><b>পরীক্ষা:</b> ${esc(o.exam)}</div>
+          <div><b>শ্রেণি/জামাত:</b> ${esc(s?.className || "—")}</div>
+          <div><b>আইডি / রোল:</b> ${esc(s?.id || "")} ${s?.roll ? `/ ${esc(s.roll)}` : ""}</div>
+        </div>
+        <table>
+          <thead><tr><th>বিষয়</th><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th><th>গ্রেড</th><th>GPA</th></tr></thead>
+          <tbody>
+            ${items.map(x => { const g = calcGrade(x.mark, x.total); return `<tr><td>${esc(x.subject)}</td><td>${esc(x.mark)}</td><td>${esc(x.total)}</td><td>${g.grade}</td><td>${g.gpa.toFixed(2)}</td></tr>`; }).join("")}
+            <tr style="background:#f5f8f6;font-weight:700"><td>মোট / ফলাফল</td><td>${sumMark}</td><td>${sumTotal}</td><td>${overall.grade}</td><td>${avgGpa.toFixed(2)}</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px"><b>অবস্থা:</b> ${hasFail ? "অকৃতকার্য (Fail)" : "উত্তীর্ণ (Pass)"} • <b>শতকরা:</b> ${sumTotal ? ((sumMark / sumTotal) * 100).toFixed(1) : 0}%</p>
+        <div class="print-foot"><span>শ্রেণি শিক্ষক</span><span>প্রধান শিক্ষক / মুহতামিম</span></div>
+      </div>`;
+    setTimeout(() => showPrintable(`রেজাল্ট কার্ড — ${s?.name || ""}`, html), 50);
+    return true;
+  });
+};
+
+// ==================== QURAN & HIFZ ====================
+$("addQuranBtn").onclick = () => {
+  if (!data.students.length) { toast("আগে শিক্ষার্থী যোগ করুন"); return; }
+  openModal("কুরআন ও হিফজ অগ্রগতি", [
+    { label: "শিক্ষার্থী", name: "studentId", type: "select", options: studentOptions(), required: true },
+    { label: "বিভাগ", name: "section", type: "select", options: ["হিফজ", "নাজেরা", "তাজবিদ", "কিতাব"] },
+    { label: "সবক (আজকের পাঠ)", name: "lesson", required: true },
+    { label: "সবক পারা (সাতসবক)", name: "sabaqPara", placeholder: "ঐচ্ছিক" },
+    { label: "আমুখতা (পুনরাবৃত্তি)", name: "amukhta", placeholder: "ঐচ্ছিক" },
+    { label: "সম্পন্ন পারা (০–৩০)", name: "paraDone", type: "number", min: 0, max: 30, value: 0 },
+    { label: "মূল্যায়ন", name: "rating", type: "select", options: ["অতি উত্তম", "উত্তম", "মোটামুটি", "পুনরায় পড়তে হবে"] }
+  ], o => {
+    const s = findStudent(o.studentId);
+    const para = Math.max(0, Math.min(30, Number(o.paraDone || 0)));
+    data.quran.push({
+      id: uid("Q"), studentId: o.studentId, student: s ? `${s.name} (${s.id})` : o.studentId,
+      section: o.section, lesson: o.lesson, sabaqPara: o.sabaqPara || "", amukhta: o.amukhta || "",
+      paraDone: para, rating: o.rating, date: today()
+    });
+    save();
+    toast("হিফজ অগ্রগতি সংরক্ষিত");
+    return true;
+  });
+};
+
+// ==================== HOSTEL, MEALS & LEAVE ====================
+$("addHostelBtn").onclick = () => {
+  if (!data.students.length) { toast("আগে শিক্ষার্থী যোগ করুন"); return; }
+  openModal("আবাসিক ও মিল (খাবার) তথ্য", [
+    { label: "শিক্ষার্থী", name: "studentId", type: "select", options: studentOptions(), required: true },
+    { label: "ভবন", name: "building", required: true },
+    { label: "কক্ষ", name: "room", required: true },
+    { label: "সিট", name: "bed", required: true },
+    { label: "মাসিক সিট ভাড়া (টাকা)", name: "seatRent", type: "number", min: 0, value: 0 },
+    { label: "মোট মিল সংখ্যা", name: "mealCount", type: "number", min: 0, value: 0 },
+    { label: "প্রতি মিল দর (টাকা)", name: "mealRate", type: "number", min: 0, value: 50 }
+  ], o => {
+    const s = findStudent(o.studentId);
+    data.hostel = data.hostel.filter(x => x.studentId !== o.studentId && x.student !== `${s?.name} (${o.studentId})`);
+    data.hostel.push({
+      id: uid("H"), studentId: o.studentId, student: s ? `${s.name} (${s.id})` : o.studentId,
+      building: o.building, room: o.room, bed: o.bed,
+      seatRent: Number(o.seatRent || 0), mealCount: Number(o.mealCount || 0), mealRate: Number(o.mealRate || 0)
+    });
+    save();
+    toast("আবাসিক ও মিল তথ্য সংরক্ষিত");
+    return true;
+  });
+};
+
+$("addLeaveBtn").onclick = () => {
+  if (!data.students.length) { toast("আগে শিক্ষার্থী যোগ করুন"); return; }
+  openModal("ছুটি / গেট পাস রেকর্ড", [
+    { label: "শিক্ষার্থী", name: "studentId", type: "select", options: studentOptions(), required: true },
+    { label: "যাওয়ার তারিখ", name: "outDate", type: "date", value: today(), required: true },
+    { label: "সম্ভাব্য ফেরার তারিখ", name: "returnDate", type: "date", value: today(), required: true },
+    { label: "কারণ", name: "reason", required: true }
+  ], o => {
+    const s = findStudent(o.studentId);
+    data.leaves.unshift({
+      id: uid("L"), studentId: o.studentId, student: s ? `${s.name} (${s.id})` : o.studentId,
+      outDate: o.outDate, returnDate: o.returnDate, reason: o.reason, status: "ছুটিতে"
+    });
+    save();
+    toast("ছুটি / গেট পাস সংরক্ষিত");
+    return true;
+  });
+};
+
+// ==================== NOTICES ====================
+$("addNoticeBtn").onclick = () => openModal("নতুন নোটিশ", [
+  { label: "শিরোনাম", name: "title", required: true },
+  { label: "বিস্তারিত", name: "body", type: "textarea", required: true }
+], o => {
+  data.notices.unshift({ id: uid("N"), title: o.title, body: o.body, date: today() });
+  save();
+  toast("নোটিশ প্রকাশিত");
+  return true;
+});
+
+// ==================== RENDER ALL ====================
+function renderAll() {
+  const ym = currentMonth();
+  const activeStudents = data.students.filter(s => (s.status || "সক্রিয়") === "সক্রিয়");
+  const monthTuitionPaid = data.payments
+    .filter(p => p.kind === "মাসিক বেতন" && (p.forMonth || String(p.date || "").slice(0, 7)) === ym)
+    .reduce((a, p) => a + Number(p.amount || 0), 0);
+  const monthAllPaid = data.payments
+    .filter(p => (p.forMonth || String(p.date || "").slice(0, 7)) === ym)
+    .reduce((a, p) => a + Number(p.amount || 0), 0);
+  const expectedTuition = activeStudents.reduce((a, s) => a + Number(s.monthlyFee || 0), 0);
+  const monthDue = Math.max(0, expectedTuition - monthTuitionPaid);
+  const present = Object.values(data.attendance[today()] || {}).filter(Boolean).length;
+
+  $("statStudents").textContent = numBn(activeStudents.length);
+  $("statTeachersSmall").textContent = `শিক্ষক: ${numBn(data.teachers.filter(t => (t.status || "সক্রিয়") === "সক্রিয়").length)} জন`;
+  $("statPresent").textContent = numBn(present);
+  $("statPaid").textContent = money(monthAllPaid);
+  $("statDue").textContent = money(monthDue);
+
+  // Backup reminder banner (>7 days or never)
+  const hasData = data.students.length > 0 || data.payments.length > 0 || data.accounts.length > 0;
+  let needBackup = false;
+  if (hasData) {
+    if (!data.settings.lastBackupDate) {
+      needBackup = true;
+      $("backupBannerText").textContent = "আপনি এখনো কোনো ব্যাকআপ নেননি। ডেটা নিরাপদ রাখতে এখনই ব্যাকআপ ডাউনলোড করুন।";
+    } else {
+      const diffDays = Math.floor((new Date() - new Date(data.settings.lastBackupDate)) / 86400000);
+      if (diffDays >= 7) {
+        needBackup = true;
+        $("backupBannerText").textContent = `শেষ ব্যাকআপ নেওয়া হয়েছে ${numBn(diffDays)} দিন আগে। নতুন ব্যাকআপ ডাউনলোড করুন।`;
+      }
+    }
+  }
+  $("backupBanner").classList.toggle("hidden", !needBackup);
+
+  $("recentStudents").innerHTML = data.students.slice(-5).reverse().map(s =>
+    `<div class="attendance-row"><span><b>${esc(s.name)}</b><br><small>${esc(s.className)}</small></span><span class="tag">${esc(s.stream)}</span></div>`
+  ).join("") || '<div class="empty">এখনো কোনো শিক্ষার্থী যোগ করা হয়নি।</div>';
+
+  renderStudents();
+  renderTeachers();
+
+  // Preserve class filter selections
+  const classes = [...new Set(data.students.map(s => s.className).filter(Boolean))];
+  ["attendanceClass", "attReportClass"].forEach(id => {
+    const prev = $(id).value;
+    $(id).innerHTML = '<option value="">সব শ্রেণি</option>' + classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    if (classes.includes(prev)) $(id).value = prev;
+  });
+  renderAttendance();
+  renderFees();
+  renderAccounts();
+
+  // Exams
+  $("examRows").innerHTML = data.exams.slice().reverse().map((x, revIdx) => {
+    const idx = data.exams.length - 1 - revIdx;
+    const g = calcGrade(x.mark, x.total);
+    return `<tr>
+      <td>${esc(x.date)}</td>
+      <td>${esc(studentLabel(x))}</td>
+      <td>${esc(x.exam)}</td>
+      <td>${esc(x.subject)}</td>
+      <td>${esc(x.mark)} / ${esc(x.total)}</td>
+      <td><span class="tag ${g.grade === "F" ? "bad" : ""}">${g.grade} (${g.gpa.toFixed(2)})</span></td>
+      <td><button class="small-btn danger-btn" data-del-exam="${idx}">মুছুন</button></td>
+    </tr>`;
+  }).join("");
+  $("examEmpty").classList.toggle("hidden", data.exams.length > 0);
+  document.querySelectorAll("[data-del-exam]").forEach(b => b.onclick = () => {
+    if (confirm("এই পরীক্ষার নম্বরটি মুছে ফেলবেন?")) {
+      data.exams.splice(Number(b.dataset.delExam), 1); save(); toast("নম্বর মুছে ফেলা হয়েছে");
+    }
+  });
+
+  // Quran & Hifz
+  $("quranRows").innerHTML = data.quran.slice().reverse().map((x, revIdx) => {
+    const idx = data.quran.length - 1 - revIdx;
+    const para = Number(x.paraDone || 0);
+    const pct = Math.round((para / 30) * 100);
+    return `<tr>
+      <td>${esc(x.date)}</td>
+      <td>${esc(studentLabel(x))}</td>
+      <td><span class="tag blue">${esc(x.section)}</span></td>
+      <td style="white-space:normal;min-width:190px">
+        <b>সবক:</b> ${esc(x.lesson)}
+        ${x.sabaqPara ? `<br><small><b>সবক পারা:</b> ${esc(x.sabaqPara)}</small>` : ""}
+        ${x.amukhta ? `<br><small><b>আমুখতা:</b> ${esc(x.amukhta)}</small>` : ""}
+      </td>
+      <td><div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div><small>${numBn(para)}/৩০</small></td>
+      <td>${esc(x.rating)}</td>
+      <td><button class="small-btn danger-btn" data-del-quran="${idx}">মুছুন</button></td>
+    </tr>`;
+  }).join("");
+  $("quranEmpty").classList.toggle("hidden", data.quran.length > 0);
+  document.querySelectorAll("[data-del-quran]").forEach(b => b.onclick = () => {
+    if (confirm("এই অগ্রগতির তথ্যটি মুছে ফেলবেন?")) {
+      data.quran.splice(Number(b.dataset.delQuran), 1); save(); toast("তথ্য মুছে ফেলা হয়েছে");
+    }
+  });
+
+  // Hostel & Meals
+  $("hostelRows").innerHTML = data.hostel.map((x, idx) => {
+    const rent = Number(x.seatRent || 0);
+    const meals = Number(x.mealCount || 0);
+    const rate = Number(x.mealRate || 0);
+    const total = rent + meals * rate;
+    return `<tr>
+      <td>${esc(studentLabel(x))}</td>
+      <td>${esc(x.building)} / ${esc(x.room)} / ${esc(x.bed)}</td>
+      <td>${money(rent)}</td>
+      <td>${numBn(meals)} × ${money(rate)}</td>
+      <td><b>${money(total)}</b></td>
+      <td><button class="small-btn danger-btn" data-del-hostel="${idx}">মুছুন</button></td>
+    </tr>`;
+  }).join("");
+  $("hostelEmpty").classList.toggle("hidden", data.hostel.length > 0);
+  document.querySelectorAll("[data-del-hostel]").forEach(b => b.onclick = () => {
+    if (confirm("এই আবাসিক তথ্যটি মুছে ফেলবেন?")) {
+      data.hostel.splice(Number(b.dataset.delHostel), 1); save(); toast("আবাসিক তথ্য মুছে ফেলা হয়েছে");
+    }
+  });
+
+  // Leaves
+  $("leaveRows").innerHTML = data.leaves.map((l, idx) => `
+    <tr>
+      <td>${esc(studentLabel(l))}</td>
+      <td>${esc(l.outDate)}</td>
+      <td>${esc(l.returnDate)}</td>
+      <td>${esc(l.reason)}</td>
+      <td><span class="tag ${l.status === "ছুটিতে" ? "warn" : ""}">${esc(l.status)}</span></td>
+      <td><div class="actions">
+        <button class="small-btn secondary" data-toggle-leave="${idx}">${l.status === "ছুটিতে" ? "ফিরেছেন" : "ছুটিতে"}</button>
+        <button class="small-btn danger-btn" data-del-leave="${idx}">মুছুন</button>
+      </div></td>
+    </tr>`).join("");
+  $("leaveEmpty").classList.toggle("hidden", data.leaves.length > 0);
+  document.querySelectorAll("[data-toggle-leave]").forEach(b => b.onclick = () => {
+    const l = data.leaves[Number(b.dataset.toggleLeave)];
+    if (l) { l.status = l.status === "ছুটিতে" ? "ফিরেছেন" : "ছুটিতে"; save(); }
+  });
+  document.querySelectorAll("[data-del-leave]").forEach(b => b.onclick = () => {
+    if (confirm("এই ছুটি/গেট পাস রেকর্ডটি মুছে ফেলবেন?")) {
+      data.leaves.splice(Number(b.dataset.delLeave), 1); save();
+    }
+  });
+
+  // Notices
+  $("noticeList").innerHTML = data.notices.map((n, idx) =>
+    `<article class="notice-card"><div class="notice-card-head"><h3>${esc(n.title)}</h3><button class="small-btn danger-btn" data-del-notice="${idx}">মুছুন</button></div><p>${esc(n.body)}</p><small>${esc(n.date)}</small></article>`
+  ).join("");
+  $("noticeEmpty").classList.toggle("hidden", data.notices.length > 0);
+  document.querySelectorAll("[data-del-notice]").forEach(b => b.onclick = () => {
+    if (confirm("এই নোটিশটি মুছে ফেলবেন?")) {
+      data.notices.splice(Number(b.dataset.delNotice), 1); save(); toast("নোটিশ মুছে ফেলা হয়েছে");
+    }
+  });
+
+  // Settings values
+  const name = data.settings.name || "Islamic Academy";
+  $("instituteName").value = name;
+  $("instituteAddress").value = data.settings.address || "";
+  $("cloudUrl").value = data.settings.cloudUrl || "";
+  $("brandName").textContent = name;
+  $("lockBrand").textContent = name;
+  document.title = name;
+  $("lastBackupLabel").textContent = `শেষ ব্যাকআপ: ${data.settings.lastBackupDate || "এখনো নেওয়া হয়নি"}`;
+  const hasPin = !!data.settings.pinHash;
+  $("pinStatusText").textContent = hasPin ? "বর্তমানে PIN লক চালু আছে।" : "বর্তমানে PIN লক বন্ধ আছে।";
+  $("removePinBtn").classList.toggle("hidden", !hasPin);
+}
+
+// ==================== SETTINGS, PIN & BACKUP ====================
+$("saveSettings").onclick = () => {
+  data.settings.name = $("instituteName").value.trim() || "Islamic Academy";
+  data.settings.address = $("instituteAddress").value.trim();
+  data.settings.cloudUrl = $("cloudUrl").value.trim();
+  data.settings.language = $("defaultLanguage").value || "bn";
+  applyLanguage(data.settings.language);
+  save();
+  toast("সেটিংস সংরক্ষিত হয়েছে");
+};
+
+$("language").onchange = () => {
+  const l = $("language").value;
+  data.settings.language = l;
+  localStorage.setItem(KEY, JSON.stringify(data));
+  applyLanguage(l);
+  toast(l === "ar" ? "تم تغيير اللغة" : l === "en" ? "Language changed" : "ভাষা পরিবর্তিত হয়েছে");
+};
+
+$("setPinBtn").onclick = () => openModal("অ্যাপ লক PIN সেট করুন", [
+  { label: "নতুন PIN (৪–৬ সংখ্যা)", name: "pin", type: "password", placeholder: "যেমন: 1234", required: true },
+  { label: "পুনরায় PIN লিখুন", name: "pin2", type: "password", placeholder: "আবার লিখুন", required: true }
+], o => {
+  if (!/^\d{4,6}$/.test(o.pin)) { toast("PIN অবশ্যই ৪ থেকে ৬ সংখ্যার হতে হবে"); return false; }
+  if (o.pin !== o.pin2) { toast("দুটি PIN এক নয়"); return false; }
+  hashPin(o.pin).then(h => { data.settings.pinHash = h; save(); toast("PIN লক চালু হয়েছে"); });
+  return true;
+});
+
+$("removePinBtn").onclick = () => {
+  if (confirm("অ্যাপ লক PIN বন্ধ করবেন?")) {
+    data.settings.pinHash = "";
+    save();
+    toast("PIN লক বন্ধ হয়েছে");
+  }
+};
+
+$("unlockBtn").onclick = async () => {
+  const h = await hashPin($("pinInput").value.trim());
+  if (h === data.settings.pinHash) {
+    $("lockScreen").classList.add("hidden");
+    $("pinInput").value = "";
+    $("pinError").textContent = "";
+  } else {
+    $("pinError").textContent = "ভুল PIN! আবার চেষ্টা করুন।";
+  }
+};
+$("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("unlockBtn").click(); });
+
+function doBackupDownload() {
+  data.settings.lastBackupDate = today();
+  localStorage.setItem(KEY, JSON.stringify(data));
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "islamic-academy-backup-" + today() + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  renderAll();
+  toast("ব্যাকআপ ডাউনলোড হয়েছে");
+}
+$("exportData").onclick = doBackupDownload;
+$("quickBackupBtn").onclick = doBackupDownload;
+
+$("importData").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const x = JSON.parse(await f.text());
+    if (!Array.isArray(x.students) || !x.settings) throw Error();
+    if (confirm("বর্তমান তথ্যের পরিবর্তে ব্যাকআপের তথ্য বসবে। চালিয়ে যাবেন?")) {
+      data = { ...emptyData, ...x, settings: { ...emptyData.settings, ...(x.settings || {}) } };
+      applyLanguage(data.settings.language || "bn");
+      save();
+      toast("ব্যাকআপ পুনরুদ্ধার হয়েছে");
+    }
+  } catch {
+    toast("ব্যাকআপ ফাইলটি সঠিক নয়");
+  }
+  e.target.value = "";
+};
+
+// ==================== PWA INSTALL & SERVICE WORKER ====================
+let deferredPrompt = null;
+function showInstallButtons(show) {
+  $("installTopBtn").classList.toggle("hidden", !show);
+  $("installSettingsBtn").classList.toggle("hidden", !show);
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallButtons(true);
+});
+async function triggerInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const choice = await deferredPrompt.userChoice;
+  if (choice.outcome === "accepted") {
+    toast("অ্যাপটি ইনস্টল হচ্ছে...");
+    showInstallButtons(false);
+  }
+  deferredPrompt = null;
+}
+$("installTopBtn").onclick = triggerInstall;
+$("installSettingsBtn").onclick = triggerInstall;
+window.addEventListener("appinstalled", () => {
+  showInstallButtons(false);
+  $("installStatus").textContent = "অ্যাপটি ইতিমধ্যেই আপনার ডিভাইসে ইনস্টল করা হয়েছে!";
+  toast("অ্যাপ ইনস্টল সম্পন্ন হয়েছে");
+});
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+// Init
+applyLanguage(data.settings.language || "bn");
+renderAll();
+if (data.settings.pinHash) {
+  $("lockScreen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
