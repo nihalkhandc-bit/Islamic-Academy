@@ -36,7 +36,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Benga
 .hero-cover .eyebrow{color:#d8f3e3}
 .hero-cover h1{color:#fff}
 .hero-cover .muted{color:#e6f4ec}
-.hero-cover .date{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(4px)}
+.hero-cover .date{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(4px);text-align:right;min-width:210px;line-height:1.55;font-size:12.5px}
+[dir=rtl] .hero-cover .date{text-align:left}
+.hero-clock{font-size:18px;font-weight:700;letter-spacing:.3px;display:block;color:#fff}
+.hero-date-line{display:block;color:#e6f4ec;font-size:12px}
+@media(max-width:600px){.hero-cover .date{width:100%;text-align:left}[dir=rtl] .hero-cover .date{text-align:right}}
 .topbar select{width:auto;padding:7px 9px}
 .install-top{background:#eaf4ee;color:var(--green);border-color:#cfe5d7;font-weight:600;padding:7px 11px;font-size:12px;white-space:nowrap}
 .menu-btn{display:none;background:none;border:0;font-size:22px;padding:6px 8px}
@@ -685,6 +689,57 @@ async function hashPin(pin) {
   }
 }
 
+
+// Bangla Academy revised calendar converter
+function getBanglaDate(now, lang) {
+  const gYear = now.getFullYear();
+  const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+  const startThis = new Date(gYear, 3, 14); // 14 April
+  const bYear = now >= startThis ? gYear - 593 : gYear - 594;
+  const startDate = now >= startThis ? startThis : new Date(gYear - 1, 3, 14);
+  const diffDays = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - startDate) / 86400000);
+  const falgunDays = isLeap(startDate.getFullYear() + 1) ? 30 : 29;
+  const monthDays = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, falgunDays, 30];
+  const monthsBn = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+  const monthsEn = ["Boishakh", "Jyoishtho", "Asharh", "Shrabon", "Bhadro", "Ashwin", "Kartik", "Agrahayan", "Poush", "Magh", "Falgun", "Chaitra"];
+  let d = diffDays, m = 0;
+  while (m < 11 && d >= monthDays[m]) { d -= monthDays[m]; m++; }
+  const bDay = d + 1;
+  if (lang === "en") return `${bDay} ${monthsEn[m]}, ${bYear} BS`;
+  return `${bDay.toLocaleString("bn-BD")} ${monthsBn[m]}, ${bYear.toLocaleString("bn-BD").replace(/,/g, "")} বঙ্গাব্দ`;
+}
+
+function getHijriDate(now, lang) {
+  const loc = lang === "en" ? "en-GB-u-ca-islamic-umalqura" : lang === "ar" ? "ar-SA-u-ca-islamic-umalqura" : "bn-BD-u-ca-islamic-umalqura";
+  const format = l => new Intl.DateTimeFormat(l, { day: "numeric", month: "long", year: "numeric" }).format(now).replace("যুগ", "হিজরি");
+  try {
+    return format(loc);
+  } catch {
+    try {
+      const fb = lang === "en" ? "en-GB-u-ca-islamic" : lang === "ar" ? "ar-SA-u-ca-islamic" : "bn-BD-u-ca-islamic";
+      return format(fb);
+    } catch {
+      return "";
+    }
+  }
+}
+
+function updateClockBadge() {
+  const el = $("today");
+  if (!el) return;
+  const now = new Date();
+  const l = data.settings.language || "bn";
+  const loc = l === "ar" ? "ar-SA" : l === "en" ? "en-GB" : "bn-BD";
+  const timeStr = now.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+  const engDate = now.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" });
+  const bnDate = getBanglaDate(now, l);
+  const hijriDate = getHijriDate(now, l);
+  el.innerHTML = `<span class="hero-clock">🕒 ${esc(timeStr)}</span>`
+    + `<span class="hero-date-line">📅 ${esc(engDate)}</span>`
+    + `<span class="hero-date-line">🗓 ${esc(bnDate)}</span>`
+    + (hijriDate ? `<span class="hero-date-line">🌙 ${esc(hijriDate)}</span>` : "");
+}
+
 function applyLanguage(lang) {
   const l = I18N[lang] ? lang : "bn";
   document.documentElement.lang = l;
@@ -701,7 +756,7 @@ function applyLanguage(lang) {
   $("language").value = l;
   $("defaultLanguage").value = l;
   const loc = l === "ar" ? "ar-SA" : l === "en" ? "en-GB" : "bn-BD";
-  $("today").textContent = new Date().toLocaleDateString(loc, { year: "numeric", month: "long", day: "numeric" });
+  updateClockBadge();
 }
 
 // Grade / GPA helper (Bangladesh 5.00 scale)
@@ -1745,6 +1800,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 // Init
 ensureBaseHistory();
 applyLanguage(data.settings.language || "bn");
+setInterval(updateClockBadge, 1000);
 renderAll();
 if (data.settings.pinHash) {
   $("lockScreen").classList.remove("hidden");
