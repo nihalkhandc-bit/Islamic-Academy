@@ -175,6 +175,50 @@ dialog::backdrop{background:#102b1b88}
 }
 [dir=rtl] body{font-family:"Noto Naskh Arabic","Noto Sans Bengali",sans-serif}
 [dir=rtl] .nav,[dir=rtl] .quick button,[dir=rtl] th,[dir=rtl] td{text-align:right}
+
+/* Fixed Mobile Bottom Navigation Bar (v3.0) */
+.bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line, #e2e8f0);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(15,23,42,0.06);
+}
+.bottom-nav button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bottom-nav button .bn-ico { font-size: 18px; line-height: 1; }
+.bottom-nav button.active { color: #0f6a4a; background: #ecfdf5; }
+main { padding-bottom: 84px !important; }
+@media (min-width: 960px) {
+  .bottom-nav { display: none; }
+  main { padding-bottom: 32px !important; }
+}
+.dash-notice-item {
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 13px;
+}
+.dash-notice-item:last-child { border-bottom: 0; }
+
 </style>
 <title>Islamic Academy</title>
 </head>
@@ -213,7 +257,7 @@ dialog::backdrop{background:#102b1b88}
   <div class="side-label" data-i18n="mainMenu">প্রধান মেনু</div>
   <button class="nav active" data-page="dashboard">▦ <span data-i18n="navDashboard">ড্যাশবোর্ড</span></button>
   <button class="nav" data-page="students">♙ <span data-i18n="navStudents">শিক্ষার্থী</span></button>
-  <button class="nav" id="navStreamsBtn" type="button">◈ <span>শিক্ষাধারা</span></button>
+  <button class="nav" id="navStreamsBtn" type="button">◈ <span data-i18n="navStreams">শিক্ষাধারা</span></button>
   <button class="nav" data-page="teachers">◈ <span data-i18n="navTeachers">শিক্ষক ও স্টাফ</span></button>
   <button class="nav" data-page="attendance">✓ <span data-i18n="navAttendance">হাজিরা</span></button>
   <button class="nav" data-page="fees">৳ <span data-i18n="navFees">বেতন ও ফি</span></button>
@@ -271,6 +315,16 @@ dialog::backdrop{background:#102b1b88}
       <article class="stat"><span data-i18n="accIncome">মোট আয় (ফি সহ)</span><strong id="dashIncome">৳০</strong></article>
       <article class="stat"><span data-i18n="accExpense">মোট ব্যয়</span><strong id="dashExpense" class="danger-txt">৳০</strong></article>
       <article class="stat"><span data-i18n="accBalance">নিট ব্যালেন্স</span><strong id="dashBalance">৳০</strong></article>
+    </div>
+    <div class="grid-two">
+      <article class="panel">
+        <div class="panel-head"><h2 data-i18n="recentNotices">সাম্প্রতিক নোটিশ</h2><button class="link" data-go="notices" data-i18n="viewAll">সব দেখুন</button></div>
+        <div id="dashNotices" class="empty">কোনো নোটিশ নেই।</div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h2 data-i18n="dueAlertTitle">বকেয়া ফি সতর্কতা</h2><button class="link" data-go="fees" data-i18n="viewAll">সব দেখুন</button></div>
+        <div id="dashDueAlert" class="empty">কোনো বকেয়া নেই।</div>
+      </article>
     </div>
     <p class="notice" data-i18n="localNotice">গুরুত্বপূর্ণ: এই অ্যাপে তথ্য আপনার এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। নিয়মিত JSON ব্যাকআপ রাখুন। একাধিক ডিভাইসে রিয়েল-টাইম ব্যবহারের জন্য অনলাইন সার্ভার/ডাটাবেজ (Firebase/Supabase) যুক্ত করতে হবে।</p>
   </section>
@@ -522,6 +576,13 @@ const emptyData = {
 const I18N = {
   bn: {
     brandSub: "প্রতিষ্ঠান ব্যবস্থাপনা", installBtn: "ইনস্টল", mainMenu: "প্রধান মেনু",
+    navStreams: "শিক্ষাধারা",
+    bnavHome: "হোম", bnavStudents: "শিক্ষার্থী", bnavAttendance: "হাজিরা", bnavFees: "ফি ও বেতন", bnavMore: "আরও",
+    recentNotices: "সাম্প্রতিক নোটিশ", dueAlertTitle: "বকেয়া ফি সতর্কতা",
+    noNoticeYet: "কোনো নোটিশ নেই।", noDueYet: "এই মাসে কোনো বকেয়া নেই।",
+    teachersLabel: "শিক্ষক", personUnit: "জন",
+    emptyRecentStudents: "এখনো কোনো শিক্ষার্থী যোগ করা হয়নি।",
+
     navDashboard: "ড্যাশবোর্ড", navStudents: "শিক্ষার্থী", navTeachers: "শিক্ষক ও স্টাফ",
     navAttendance: "হাজিরা", navFees: "বেতন ও ফি", navAccounts: "আয়-ব্যয় হিসাব",
     navExams: "পরীক্ষা ও ফলাফল", navQuran: "কুরআন ও হিফজ", navHostel: "আবাসিক ও মিল",
@@ -564,6 +625,13 @@ const I18N = {
   },
   en: {
     brandSub: "Institute Management", installBtn: "Install", mainMenu: "Main Menu",
+    navStreams: "Streams",
+    bnavHome: "Home", bnavStudents: "Students", bnavAttendance: "Attendance", bnavFees: "Fees", bnavMore: "More",
+    recentNotices: "Recent Notices", dueAlertTitle: "Pending Dues",
+    noNoticeYet: "No notices yet.", noDueYet: "No pending dues this month.",
+    teachersLabel: "Teachers", personUnit: "",
+    emptyRecentStudents: "No students added yet.",
+
     navDashboard: "Dashboard", navStudents: "Students", navTeachers: "Teachers & Staff",
     navAttendance: "Attendance", navFees: "Fees & Dues", navAccounts: "Income & Expense",
     navExams: "Exams & Results", navQuran: "Quran & Hifz", navHostel: "Hostel & Meals",
@@ -606,6 +674,13 @@ const I18N = {
   },
   ar: {
     brandSub: "إدارة المؤسسة", installBtn: "تثبيت", mainMenu: "القائمة الرئيسية",
+    navStreams: "المسارات",
+    bnavHome: "الرئيسية", bnavStudents: "الطلاب", bnavAttendance: "الحضور", bnavFees: "الرسوم", bnavMore: "المزيد",
+    recentNotices: "الإعلانات الأخيرة", dueAlertTitle: "الرسوم المستحقة",
+    noNoticeYet: "لا توجد إعلانات بعد.", noDueYet: "لا توجد رسوم مستحقة هذا الشهر.",
+    teachersLabel: "المعلمون", personUnit: "",
+    emptyRecentStudents: "لم يتم إضافة طلاب بعد.",
+
     navDashboard: "لوحة التحكم", navStudents: "الطلاب", navTeachers: "المعلمون والموظفون",
     navAttendance: "الحضور", navFees: "الرسوم", navAccounts: "الدخل والمصروفات",
     navExams: "الامتحانات والنتائج", navQuran: "القرآن والحفظ", navHostel: "السكن والوجبات",
@@ -718,22 +793,86 @@ function getBanglaDate(now, lang) {
   while (m < 11 && d >= monthDays[m]) { d -= monthDays[m]; m++; }
   const bDay = d + 1;
   if (lang === "en") return `${bDay} ${monthsEn[m]}, ${bYear} BS`;
+  if (lang === "ar") return `${bDay.toLocaleString("ar-EG")} ${monthsEn[m]} ${bYear.toLocaleString("ar-EG").replace(/,/g, "")} (بنغالي)`;
   return `${bDay.toLocaleString("bn-BD")} ${monthsBn[m]}, ${bYear.toLocaleString("bn-BD").replace(/,/g, "")} বঙ্গাব্দ`;
 }
 
 function getHijriDate(now, lang) {
-  const loc = lang === "en" ? "en-GB-u-ca-islamic-umalqura" : lang === "ar" ? "ar-SA-u-ca-islamic-umalqura" : "bn-BD-u-ca-islamic-umalqura";
-  const format = l => new Intl.DateTimeFormat(l, { day: "numeric", month: "long", year: "numeric" }).format(now).replace("যুগ", "হিজরি");
+  const mBn = ["মুহাররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি", "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান", "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"];
+  const mEn = ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"];
+  const mAr = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+  let hDay = 0, hMonth = 0, hYear = 0;
   try {
-    return format(loc);
-  } catch {
-    try {
-      const fb = lang === "en" ? "en-GB-u-ca-islamic" : lang === "ar" ? "ar-SA-u-ca-islamic" : "bn-BD-u-ca-islamic";
-      return format(fb);
-    } catch {
-      return "";
-    }
+    const parts = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(now);
+    hDay = parseInt(parts.find(p => p.type === "day")?.value || "0", 10);
+    hMonth = parseInt(parts.find(p => p.type === "month")?.value || "0", 10);
+    hYear = parseInt(parts.find(p => p.type === "year")?.value || "0", 10);
+  } catch {}
+  if (!hDay || hMonth < 1 || hMonth > 12 || !hYear) {
+    // Pure mathematical Kuwaiti/tabular Hijri fallback
+    const jd = Math.floor((now.getTime() / 86400000) + 2440587.5);
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) + Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+    l = l - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+    hMonth = Math.floor((24 * l) / 709);
+    hDay = l - Math.floor((709 * hMonth) / 24);
+    hYear = 30 * n + j - 30;
   }
+  const idx = hMonth - 1;
+  if (lang === "en") return `${hDay} ${mEn[idx]}, ${hYear} AH`;
+  if (lang === "ar") return `${hDay.toLocaleString("ar-EG")} ${mAr[idx]} ${hYear.toLocaleString("ar-EG").replace(/,/g, "")} هـ`;
+  return `${hDay.toLocaleString("bn-BD")} ${mBn[idx]}, ${hYear.toLocaleString("bn-BD").replace(/,/g, "")} হিজরি`;
+}
+
+// Universal term translator so dynamic stream/department/class labels follow active language
+const TERM_MAP = {
+  "সব শিক্ষাধারা": { en: "All Streams", ar: "جميع المسارات" },
+  "মাদরাসা": { en: "Madrasah", ar: "المدرسة الدينية" },
+  "স্কুল": { en: "School", ar: "المدرسة" },
+  "কলেজ": { en: "College", ar: "الكلية" },
+  "ইউনিভার্সিটি": { en: "University", ar: "الجامعة" },
+  "সব বিভাগ": { en: "All Departments", ar: "جميع الأقسام" },
+  "সব স্কুল": { en: "All School", ar: "الكل" },
+  "সব": { en: "All", ar: "الكل" },
+  "নূরানী বিভাগ": { en: "Noorani Dept.", ar: "قسم النوراني" },
+  "নাজেরা": { en: "Nazera", ar: "الناظرة" },
+  "হেফজ বিভাগ": { en: "Hifz Dept.", ar: "قسم التحفيظ" },
+  "তাজবিদ": { en: "Tajwid", ar: "التجويد" },
+  "ইফতা": { en: "Ifta", ar: "الإفتاء" },
+  "কিতাব বিভাগ": { en: "Kitab Dept.", ar: "قسم الكتب" },
+  "প্রাইমারি স্কুল": { en: "Primary School", ar: "المدرسة الابتدائية" },
+  "হাই স্কুল": { en: "High School", ar: "المدرسة الثانوية" },
+  "উচ্চমাধ্যমিক (HSC)": { en: "Higher Secondary (HSC)", ar: "الثانوية العليا" },
+  "শিশু শ্রেণি": { en: "Nursery", ar: "روضة" },
+  "১ম শ্রেণি": { en: "Class 1", ar: "الصف ١" },
+  "২য় শ্রেণি": { en: "Class 2", ar: "الصف ٢" },
+  "৩য় শ্রেণি": { en: "Class 3", ar: "الصف ٣" },
+  "৪র্থ শ্রেণি": { en: "Class 4", ar: "الصف ٤" },
+  "৫ম শ্রেণি": { en: "Class 5", ar: "الصف ٥" },
+  "৬ষ্ঠ শ্রেণি": { en: "Class 6", ar: "الصف ٦" },
+  "৭ম শ্রেণি": { en: "Class 7", ar: "الصف ٧" },
+  "৮ম শ্রেণি": { en: "Class 8", ar: "الصف ٨" },
+  "৯ম শ্রেণি": { en: "Class 9", ar: "الصف ٩" },
+  "১০ম শ্রেণি": { en: "Class 10", ar: "الصف ١٠" },
+  "একাদশ শ্রেণি": { en: "Class 11 (HSC 1st)", ar: "الصف ١١" },
+  "দ্বাদশ শ্রেণি": { en: "Class 12 (HSC 2nd)", ar: "الصف ١٢" },
+  "স্নাতক (১ম বর্ষ)": { en: "Bachelor (1st Year)", ar: "البكالوريوس (سنة ١)" },
+  "স্নাতক (২য় বর্ষ)": { en: "Bachelor (2nd Year)", ar: "البكالوريوس (سنة ٢)" },
+  "স্নাতক (৩য় বর্ষ)": { en: "Bachelor (3rd Year)", ar: "البكالوريوس (سنة ٣)" },
+  "স্নাতক (৪র্থ বর্ষ)": { en: "Bachelor (4th Year)", ar: "البكالوريوس (سنة ٤)" },
+  "স্নাতকোত্তর (মাস্টার্স)": { en: "Masters", ar: "الماجستير" },
+  "সক্রিয়": { en: "Active", ar: "نشط" },
+  "নিষ্ক্রিয়": { en: "Inactive", ar: "غير نشط" },
+  "সম্পাদনা": { en: "Edit", ar: "تعديل" },
+  "মুছুন": { en: "Delete", ar: "حذف" },
+  "জন": { en: "", ar: "" }
+};
+function tTerm(bnText) {
+  const l = data.settings.language || "bn";
+  if (l === "bn") return bnText;
+  return TERM_MAP[bnText]?.[l] ?? bnText;
 }
 
 function updateClockBadge() {
@@ -793,6 +932,7 @@ function closeSidebar() {
 function go(page, pushHistory = true) {
   if (!$(page)) page = "dashboard";
   currentPage = page;
+  if (typeof syncBottomNav === "function") syncBottomNav(page);
   document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
   $(page).classList.remove("hidden");
   document.querySelectorAll(".nav").forEach(b => b.classList.toggle("active", b.dataset.page === page));
@@ -1124,8 +1264,8 @@ function renderStreamCards() {
     const count = data.students.filter(s => !st.key || parseStudentStream(s).main === st.key).length;
     return `<button type="button" class="stream-card ${active === st.key ? "active" : ""}" data-pick-stream="${esc(st.key)}">
       <span class="stream-icon">${st.icon}</span>
-      <b>${esc(st.label)}</b>
-      <small>${numBn(count)} জন</small>
+      <b>${esc(tTerm(st.label))}</b>
+      <small>${(data.settings.language || "bn") === "bn" ? numBn(count) + " জন" : count}</small>
     </button>`;
   }).join("");
   document.querySelectorAll("[data-pick-stream]").forEach(btn => {
@@ -1144,10 +1284,10 @@ function renderStreamCards() {
   if (tracks) {
     const mainStudents = data.students.filter(s => parseStudentStream(s).main === active);
     const allLabel = active === "মাদরাসা" ? "সব বিভাগ" : `সব ${active}`;
-    const items = [{ key: "", label: `${allLabel} (${numBn(mainStudents.length)})` }].concat(
+    const items = [{ key: "", label: `${tTerm(allLabel)} (${(data.settings.language || "bn") === "bn" ? numBn(mainStudents.length) : mainStudents.length})` }].concat(
       tracks.map(t => {
         const c = mainStudents.filter(s => parseStudentStream(s).sub === t).length;
-        return { key: t, label: `${t} (${numBn(c)})` };
+        return { key: t, label: `${tTerm(t)} (${(data.settings.language || "bn") === "bn" ? numBn(c) : c})` };
       })
     );
     subBox.innerHTML = items.map(it =>
@@ -1179,10 +1319,10 @@ function renderStreamCards() {
       if (selectedSubTrack && p.sub !== selectedSubTrack) return false;
       return true;
     });
-    const cItems = [{ key: "", label: `সব (${numBn(scoped.length)})` }].concat(
+    const cItems = [{ key: "", label: `${tTerm("সব")} (${(data.settings.language || "bn") === "bn" ? numBn(scoped.length) : scoped.length})` }].concat(
       clsList.map(cl => {
         const c = scoped.filter(s => s.className === cl).length;
-        return { key: cl, label: `${cl} (${numBn(c)})` };
+        return { key: cl, label: `${tTerm(cl)} (${(data.settings.language || "bn") === "bn" ? numBn(c) : c})` };
       })
     );
     clsBox.innerHTML = cItems.map(it =>
@@ -1215,14 +1355,14 @@ function renderStudents() {
     <tr>
       <td>${esc(s.id)}</td>
       <td><b>${esc(s.name)}</b><br><small>${esc(s.phone || "")}</small></td>
-      <td>${esc(p.main)}${subLine ? `<br><small>${esc(subLine)}</small>` : ""}</td>
-      <td>${esc(s.className)} · ${esc(s.roll || "—")}</td>
+      <td>${esc(tTerm(p.main))}${subLine ? `<br><small>${esc(tTerm(subLine))}</small>` : ""}</td>
+      <td>${esc(tTerm(s.className))} · ${esc(s.roll || "—")}</td>
       <td>${money(s.monthlyFee || 0)}</td>
-      <td><span class="tag ${s.status === "নিষ্ক্রিয়" ? "bad" : ""}">${esc(s.status || "সক্রিয়")}</span></td>
+      <td><span class="tag ${s.status === "নিষ্ক্রিয়" ? "bad" : ""}">${esc(tTerm(s.status || "সক্রিয়"))}</span></td>
       <td><div class="actions">
         ${s.phone ? `<a class="small-btn" href="tel:${esc(cleanPhone(s.phone))}">📞</a>` : ""}
-        <button class="small-btn" data-edit-student="${esc(s.id)}">সম্পাদনা</button>
-        <button class="small-btn danger-btn" data-delete-student="${esc(s.id)}">মুছুন</button>
+        <button class="small-btn" data-edit-student="${esc(s.id)}">${esc(tTerm("সম্পাদনা"))}</button>
+        <button class="small-btn danger-btn" data-delete-student="${esc(s.id)}">${esc(tTerm("মুছুন"))}</button>
       </div></td>
     </tr>`;
   }).join("");
@@ -1768,7 +1908,10 @@ function renderAll() {
   const present = Object.values(data.attendance[today()] || {}).filter(Boolean).length;
 
   $("statStudents").textContent = numBn(activeStudents.length);
-  $("statTeachersSmall").textContent = `শিক্ষক: ${numBn(data.teachers.filter(t => (t.status || "সক্রিয়") === "সক্রিয়").length)} জন`;
+  const _lang = data.settings.language || "bn";
+  const _d = I18N[_lang] || I18N.bn;
+  const _tCount = data.teachers.filter(t => (t.status || "সক্রিয়") === "সক্রিয়").length;
+  $("statTeachersSmall").textContent = _lang === "bn" ? `${_d.teachersLabel}: ${numBn(_tCount)} ${_d.personUnit}` : `${_d.teachersLabel}: ${_tCount}`;
   $("statPresent").textContent = numBn(present);
   $("statPaid").textContent = money(monthAllPaid);
   $("statDue").textContent = money(monthDue);
@@ -1791,8 +1934,32 @@ function renderAll() {
   $("backupBanner").classList.toggle("hidden", !needBackup);
 
   $("recentStudents").innerHTML = data.students.slice(-5).reverse().map(s =>
-    `<div class="attendance-row"><span><b>${esc(s.name)}</b><br><small>${esc(s.className)}</small></span><span class="tag">${esc(s.stream)}</span></div>`
-  ).join("") || '<div class="empty">এখনো কোনো শিক্ষার্থী যোগ করা হয়নি।</div>';
+    `<div class="attendance-row"><span><b>${esc(s.name)}</b><br><small>${esc(tTerm(s.className))}</small></span><span class="tag">${esc(tTerm(parseStudentStream(s).main))}</span></div>`
+  ).join("") || `<div class="empty">${esc(_d.emptyRecentStudents)}</div>`;
+
+  // Dashboard Recent Notices
+  if ($("dashNotices")) {
+    $("dashNotices").innerHTML = (data.notices || []).slice(-3).reverse().map(n =>
+      `<div class="dash-notice-item"><b>${esc(n.title || "")}</b><br><small>${esc(n.date || "")}</small></div>`
+    ).join("") || `<div class="empty">${esc(_d.noNoticeYet)}</div>`;
+  }
+  // Dashboard Due Alert
+  if ($("dashDueAlert")) {
+    const dueList = activeStudents.filter(s => {
+      const paid = data.payments
+        .filter(p => p.studentId === s.id && p.kind === "মাসিক বেতন" && (p.forMonth || String(p.date || "").slice(0, 7)) === ym)
+        .reduce((a, p) => a + Number(p.amount || 0), 0);
+      return Number(s.monthlyFee || 0) > paid;
+    });
+    if (dueList.length) {
+      const txt = _lang === "en" ? `${dueList.length} student(s) have pending tuition fees this month.`
+        : _lang === "ar" ? `${dueList.length} طلاب لديهم رسوم مستحقة هذا الشهر.`
+        : `${numBn(dueList.length)} জন শিক্ষার্থীর চলতি মাসের বেতন বাকি আছে।`;
+      $("dashDueAlert").innerHTML = `<div class="dash-notice-item"><strong style="color:#b91c1c">${money(monthDue)}</strong><br><small>${esc(txt)}</small></div>`;
+    } else {
+      $("dashDueAlert").innerHTML = `<div class="empty">${esc(_d.noDueYet)}</div>`;
+    }
+  }
 
   renderStudents();
   renderTeachers();
@@ -2055,5 +2222,14 @@ if (data.settings.pinHash) {
   $("lockScreen").classList.remove("hidden");
 }
 </script>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation">
+  <button type="button" data-bnav="dashboard" class="active"><span class="bn-ico">▦</span><span data-i18n="bnavHome">হোম</span></button>
+  <button type="button" data-bnav="students"><span class="bn-ico">♙</span><span data-i18n="bnavStudents">শিক্ষার্থী</span></button>
+  <button type="button" data-bnav="attendance"><span class="bn-ico">✓</span><span data-i18n="bnavAttendance">হাজিরা</span></button>
+  <button type="button" data-bnav="fees"><span class="bn-ico">৳</span><span data-i18n="bnavFees">ফি ও বেতন</span></button>
+  <button type="button" data-bnav="more"><span class="bn-ico">☰</span><span data-i18n="bnavMore">আরও</span></button>
+</nav>
+
 </body>
 </html>
