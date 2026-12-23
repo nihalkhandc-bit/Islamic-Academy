@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Islamic Academy">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-512.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
 :root{
@@ -705,22 +705,53 @@ function calcGrade(mark, total) {
 }
 
 // Sidebar & Navigation
+let currentPage = "dashboard";
+let isHandlingPop = false;
 function closeSidebar() {
   $("sidebar").classList.remove("open");
   $("overlay").classList.remove("show");
 }
-function go(page) {
+function go(page, pushHistory = true) {
+  if (!$(page)) page = "dashboard";
+  currentPage = page;
   document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
   $(page).classList.remove("hidden");
   document.querySelectorAll(".nav").forEach(b => b.classList.toggle("active", b.dataset.page === page));
   closeSidebar();
+  if (pushHistory && !isHandlingPop) {
+    history.pushState({ type: "page", page }, "", "#" + page);
+  }
   renderAll();
 }
+// Step-by-step Android/browser Back button support
+function ensureBaseHistory() {
+  history.replaceState({ type: "page", page: "dashboard" }, "", "#dashboard");
+}
+window.addEventListener("popstate", e => {
+  isHandlingPop = true;
+  // 1. Close open modal first
+  if ($("modal").open) {
+    $("modal").close();
+    isHandlingPop = false;
+    return;
+  }
+  // 2. Close mobile sidebar drawer if open
+  if ($("sidebar").classList.contains("open")) {
+    closeSidebar();
+    isHandlingPop = false;
+    return;
+  }
+  // 3. Navigate back to previous page or dashboard
+  const target = (e.state && e.state.page) ? e.state.page : "dashboard";
+  go(target, false);
+  isHandlingPop = false;
+});
 document.querySelectorAll(".nav").forEach(b => b.onclick = () => go(b.dataset.page));
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 $("menuBtn").onclick = () => {
   const open = $("sidebar").classList.toggle("open");
   $("overlay").classList.toggle("show", open);
+  if (open) history.pushState({ type: "sidebar", page: currentPage }, "", "#" + currentPage + "-menu");
 };
 $("overlay").onclick = closeSidebar;
 
@@ -750,14 +781,19 @@ $("accountMonth").value = currentMonth();
 let currentModalSave = null;
 function resetModalActions() {
   $("modalActions").innerHTML = `<button type="button" id="modalCancel">বাতিল</button><button class="primary" type="submit" id="modalSave">সংরক্ষণ</button>`;
-  $("modalCancel").onclick = () => $("modal").close();
+  $("modalCancel").onclick = closeModalClean;
 }
-$("modalClose").onclick = () => $("modal").close();
+function closeModalClean() {
+  if (!$("modal").open) return;
+  $("modal").close();
+  if (history.state && history.state.type === "modal") history.back();
+}
+$("modalClose").onclick = closeModalClean;
 $("modalForm").onsubmit = e => {
   e.preventDefault();
   if (!$("modalForm").reportValidity()) return;
   const obj = Object.fromEntries(new FormData($("modalForm")).entries());
-  if (currentModalSave && currentModalSave(obj)) $("modal").close();
+  if (currentModalSave && currentModalSave(obj)) closeModalClean();
 };
 
 function openModal(title, fields, onSave) {
@@ -788,6 +824,7 @@ function openModal(title, fields, onSave) {
     return `<label class="field"><span>${esc(f.label)}</span>${control}</label>`;
   }).join("") + '</div>';
   currentModalSave = onSave;
+  history.pushState({ type: "modal", page: currentPage }, "", "#" + currentPage + "-modal");
   $("modal").showModal();
 }
 
@@ -796,13 +833,14 @@ function showPrintable(title, htmlContent, extraButtonsHtml = "") {
   $("modalTitle").textContent = title;
   $("modalBody").innerHTML = htmlContent;
   $("modalActions").innerHTML = `${extraButtonsHtml}<button type="button" id="printDocBtn" class="primary">🖨 প্রিন্ট / PDF</button><button type="button" id="modalClose2">বন্ধ</button>`;
-  $("modalClose2").onclick = () => $("modal").close();
+  $("modalClose2").onclick = closeModalClean;
   $("printDocBtn").onclick = () => {
     $("printArea").innerHTML = htmlContent;
     $("printArea").classList.remove("hidden");
     window.print();
     setTimeout(() => $("printArea").classList.add("hidden"), 400);
   };
+  history.pushState({ type: "modal", page: currentPage }, "", "#" + currentPage + "-modal");
   $("modal").showModal();
 }
 
@@ -1693,6 +1731,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 
 // Init
+ensureBaseHistory();
 applyLanguage(data.settings.language || "bn");
 renderAll();
 if (data.settings.pinHash) {
