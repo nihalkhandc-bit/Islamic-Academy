@@ -456,6 +456,7 @@ main { padding-bottom: 84px !important; }
   <button class="nav" data-page="hostel">⌂ <span data-i18n="navHostel">আবাসিক ও মিল</span></button>
   <button class="nav" data-page="notices">⚑ <span data-i18n="navNotices">নোটিশ</span></button>
   <button class="nav" data-page="govServices" type="button">🏛 <span>সরকারি সেবা</span></button>
+  <button class="nav" data-page="boardResults" type="button">🎓 <span>বোর্ড ফলাফল</span></button>
   <button class="nav" data-page="settings">⚙ <span data-i18n="navSettings">সেটিংস</span></button>
   <div class="side-foot">PWA সংস্করণ • v2.0</div>
 </aside>
@@ -705,6 +706,74 @@ main { padding-bottom: 84px !important; }
         <small>everify.bdris.gov.bd</small>
       </a>
     </div>
+  </section>
+
+    <!-- BOARD RESULTS (STANDALONE PAGE v3.9) -->
+  <section class="page hidden" id="boardResults">
+    <div class="page-title"><div><p class="eyebrow">BOARD RESULTS</p><h1>বোর্ড ফলাফল</h1></div></div>
+    <div class="gov-grid-3" style="margin-bottom:16px">
+      <a class="gov-card-3" href="https://eboardresults.com/v2/home?lang=bn" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">📊</span>
+        <b>মার্কশীটসহ ফলাফল</b>
+        <small>eboardresults.com</small>
+      </a>
+      <a class="gov-card-3" href="https://www.educationboardresults.gov.bd/" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">🎓</span>
+        <b>শিক্ষা বোর্ড ফলাফল</b>
+        <small>educationboardresults.gov.bd</small>
+      </a>
+      <a class="gov-card-3" href="https://www.bmeb.gov.bd/" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">🕌</span>
+        <b>মাদরাসা শিক্ষা বোর্ড</b>
+        <small>bmeb.gov.bd</small>
+      </a>
+      <a class="gov-card-3" href="https://www.bteb.gov.bd/" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">🛠</span>
+        <b>কারিগরি শিক্ষা বোর্ড</b>
+        <small>bteb.gov.bd</small>
+      </a>
+      <a class="gov-card-3" href="https://hems.alhaiatululya.org/exam-result" target="_blank" rel="noopener noreferrer">
+        <span class="g-ico">📖</span>
+        <b>দাওরায়ে হাদিস (হাইআতুল উলয়া)</b>
+        <small>hems.alhaiatululya.org</small>
+      </a>
+    </div>
+    <article class="panel">
+      <div class="panel-head"><h2>SMS ফলাফল ফরম্যাট জেনারেটর</h2></div>
+      <div class="fb-acc-body" style="padding:0">
+        <label><span>পরীক্ষা</span>
+          <select id="brExam">
+            <option value="SSC">SSC</option>
+            <option value="HSC">HSC</option>
+            <option value="DAKHIL">DAKHIL (মাদরাসা)</option>
+            <option value="ALIM">ALIM (মাদরাসা)</option>
+            <option value="HTR">দাওরায়ে হাদিস (HTR)</option>
+          </select>
+        </label>
+        <label><span>বোর্ড</span>
+          <select id="brBoard">
+            <option value="CTG">চট্টগ্রাম (CTG)</option>
+            <option value="DHA">ঢাকা (DHA)</option>
+            <option value="RAJ">রাজশাহী (RAJ)</option>
+            <option value="COM">কুমিল্লা (COM)</option>
+            <option value="JES">যশোর (JES)</option>
+            <option value="BAR">বরিশাল (BAR)</option>
+            <option value="SYL">সিলেট (SYL)</option>
+            <option value="DIN">দিনাজপুর (DIN)</option>
+            <option value="MYM">ময়মনসিংহ (MYM)</option>
+            <option value="MAD">মাদরাসা (MAD)</option>
+            <option value="TEC">কারিগরি (TEC)</option>
+          </select>
+        </label>
+        <label><span>বছর</span><input id="brYear" type="number" value="2026"></label>
+        <label><span>রোল নম্বর</span><input id="brRoll" type="number" placeholder="123456"></label>
+        <div id="brSmsPreview" style="padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px dashed #0f6a4a;font-family:monospace;font-size:14px;font-weight:700;color:#065f46">SSC CTG 123456 2026</div>
+        <div class="settings-row">
+          <button type="button" class="primary" id="brCopySmsBtn">কপি করুন</button>
+          <a class="small-btn" id="brSendSmsLink" href="sms:16140?body=SSC%20CTG%20123456%202026">📩 SMS পাঠান (16140)</a>
+        </div>
+      </div>
+    </article>
   </section>
 
   <!-- SETTINGS -->
@@ -1336,6 +1405,14 @@ const TERM_MAP = {
   "সরকারি সেবা": { en: "Gov Services", ar: "الخدمات الحكومية", ur: "سرکاری خدمات", hi: "सरकारी सेवाएं" },
   "NID অনলাইন ডাউনলোড": { en: "NID Online Download", ar: "تحميل الهوية الوطنية", ur: "NID آن لائن ڈاؤن لوڈ", hi: "NID ऑनलाइन डाउनलोड" },
   "মৃত্যু সার্টিফিকেট": { en: "Death Certificate", ar: "شهادة الوفاة", ur: "موت سرٹیفکیٹ", hi: "मृत्यु प्रमाण पत्र" },
+  "বোর্ড ফলাফল": { en: "Board Results", ar: "نتائج الامتحانات", ur: "بورڈ نتائج", hi: "बोर्ड परिणाम" },
+  "মার্কশীটসহ ফলাফল": { en: "Result with Marksheet", ar: "النتيجة مع الدرجات", ur: "مارک شیٹ سمیت نتیجہ", hi: "मार्कशीट सहित परिणाम" },
+  "শিক্ষা বোর্ড ফলাফল": { en: "Education Board Result", ar: "نتائج مجلس التعليم", ur: "ایجوکیشن بورڈ رزلٹ", hi: "शिक्षा बोर्ड परिणाम" },
+  "মাদরাসা শিক্ষা বোর্ড": { en: "Madrasah Board", ar: "مجلس المدارس", ur: "مدرسہ بورڈ", hi: "मदरसा बोर्ड" },
+  "কারিগরি শিক্ষা বোর্ড": { en: "Technical Board", ar: "المجلس الفني", ur: "ٹیکنیکل بورڈ", hi: "तकनीकी बोर्ड" },
+  "SMS ফলাফল ফরম্যাট জেনারেটর": { en: "SMS Result Generator", ar: "مولّد رسالة النتيجة", ur: "SMS رزلٹ جنریٹر", hi: "SMS परिणाम जनरेटर" },
+  "কপি করুন": { en: "Copy", ar: "نسخ", ur: "کاپی کریں", hi: "कॉपी करें" },
+  "দাওরায়ে হাদিস (হাইআতুল উলয়া)": { en: "Dawrah-e-Hadith (Haiatul Ulya)", ar: "دورة الحديث (الهيئة العليا)", ur: "دورہ حدیث (ہیاۃ العلیا)", hi: "दौर-ए-हदीस (हैयातुल उल्या)" },
   "সাধারণ": { en: "General", ar: "عام" },
   "জন": { en: "", ar: "" }
 };
@@ -2983,6 +3060,40 @@ if ($("fbLangSel")) {
 }
 
 
+
+
+// ==================== BOARD RESULTS SMS HELPER (v3.9) ====================
+function updateBoardSms() {
+  const ex = $("brExam")?.value || "SSC";
+  const roll = ($("brRoll")?.value || "123456").trim() || "123456";
+  let msg = "", toNum = "16140";
+  if (ex === "HTR") {
+    msg = `HTR ${roll}`;
+    toNum = "9933";
+  } else {
+    const bd = (ex === "DAKHIL" || ex === "ALIM") ? "MAD" : ($("brBoard")?.value || "CTG");
+    if ((ex === "DAKHIL" || ex === "ALIM") && $("brBoard")) $("brBoard").value = "MAD";
+    const yr = $("brYear")?.value || "2026";
+    msg = `${ex} ${bd} ${roll} ${yr}`;
+  }
+  if ($("brSmsPreview")) $("brSmsPreview").textContent = msg;
+  if ($("brSendSmsLink")) {
+    $("brSendSmsLink").href = `sms:${toNum}?body=${encodeURIComponent(msg)}`;
+    $("brSendSmsLink").textContent = `📩 SMS (${toNum})`;
+  }
+}
+["brExam", "brBoard", "brYear", "brRoll"].forEach(id => {
+  if ($(id)) $(id).addEventListener("input", updateBoardSms);
+  if ($(id)) $(id).addEventListener("change", updateBoardSms);
+});
+if ($("brCopySmsBtn")) {
+  $("brCopySmsBtn").onclick = () => {
+    const txt = $("brSmsPreview")?.textContent || "";
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast("SMS কপি হয়েছে: " + txt)).catch(() => toast(txt));
+    else toast(txt);
+  };
+}
+updateBoardSms();
 
 // Init
 ensureBaseHistory();

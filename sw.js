@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-academy-cache-v3.8";
+const CACHE_NAME = "islamic-academy-cache-v4.0";
 const APP_SHELL = [
   "./",
   "./index.html",
